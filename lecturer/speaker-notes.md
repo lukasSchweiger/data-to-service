@@ -26,9 +26,12 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 - **Klick:** Die Agenda gliedert den Tag in drei Blöcke (*Strategie & Business Case* → *Live-Sensorik & ML-Pipeline* → *Service-Ökonomie & Betrieb*) inkl. Kurzpausen (je 10 Min.) und Mittagspause (12.40 – 13.30). Jede Zeile ist anklickbar und springt direkt zum jeweiligen Block (im Scroll- und Präsentationsmodus).
 - **Kernbotschaft:** Roter Faden des Halbtages: Zuerst *Warum* (Servitization & Business Case bei 0 Daten), dann *Live-Sensorik & ML* (Lüfter-Teststand → 100-Maschinen-Flotte → Rolling Windows / Splits), schliesslich *CHF-Servicekosten & Digital Twin*.
 
-### 3 · Tagesziele — Kennen, Verstehen & Anwenden (`tagesziele`)
-- **Klick:** Die drei Lernziele (*Kennen*, *Verstehen*, *Anwenden*) kurz durchgehen.
-- **Kernbotschaft:** Am Ende des Tages verbinden die Teilnehmenden Geschäftsmodell (*Servitization*), Hardware-Physik (*Arduino / Edge*) und Python-ML-Evaluation (*CHF Service Cost Matrix*) zu einem durchgängigen Bild.
+### 3 · Tagesziele — Aufsteigende Themen-Treppe (`tagesziele`)
+- **Klick:** Die aufsteigende Treppe von links nach rechts durchgehen:
+  1. *01 · Fundament — Servitization & Business Case (Kennen):* Produktverkauf vs. Output-as-a-Service, Risikotransfer & SLA-KPIs als Auslöser für Sensorbedarf (inkl. Servitization-Stufen nach Baines & Lightfoot, Smart Product Stack Ebene 1–5 sowie CRISP-DM / CRISP-ML(Q)).
+  2. *02 · Brücke — Sensorik & ML-Pipeline (Verstehen):* Vom Rohsignal zu FFT-/Zeit-Features, warum 1h-Cloud-Mittelwerte kurze Stösse verpassen, plus Datenqualität, Labeling, Drift & Failure-Modes (Lager, Druck, Temperatur).
+  3. *03 · Zielbild — Service-Ökonomie & Twin (Anwenden):* Vom technischen F1-Score zur CHF-Cost-Matrix & Service-P&L (Predictive Pricing, Fehlalarm-Steuerung) sowie Abgrenzung ML vs. Digital Twin anhand von Live-Sensorik (Arduino Nano 33 BLE Sense Rev2 / Emulator) und In-Browser-Python-Pipeline.
+- **Kernbotschaft:** Jeder Themenblock baut direkt auf dem vorherigen auf: Vertragsrisiko verlangt verlässliche Felddaten, Physik liefert die Signale fürs Modell, und erst die CHF-Service-P&L entscheidet über den sinnvollen Betrieb.
 - **Brücke:** Kurzer Hinweis für Studierende, dass alle interaktiven Werkzeuge direkt im Browser laufen — ohne eigene Installation oder Cloud-Login.
 
 ## 09.10 – 09.55 | Block 1 – Einführung: Servitization (01 / Servitization)

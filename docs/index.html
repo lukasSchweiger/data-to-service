@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=73" />
+  <link rel="stylesheet" href="styles.css?v=74" />
 </head>
 <body>
   <div class="page-container">
@@ -228,26 +228,75 @@
 
               <!-- Slide 3: Tagesziele -->
               <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Tagesziele">
-                <div>
-                  <h2 class="orig-slide-title">Tagesziele: Kennen · Verstehen · Anwenden</h2>
-                  <p class="einstieg-meta">Was Sie am Ende des Tages mitnehmen — von der Servitization-Strategie bis zur eigenen Predictive-Maintenance-Evaluation</p>
-                </div>
+                <h2 class="orig-slide-title">Tagesziele</h2>
 
-                <div class="einstieg-goals-3col">
-                  <div class="einstieg-goal-card">
-                    <div class="einstieg-goal-label">Kennen</div>
-                    <h3 class="einstieg-goal-title">Konzepte &amp; Prozess-Backbone</h3>
-                    <p>Servitization-Stufen (Base, Intermediate, Advanced), Smart Product Stack (Ebene 1–5) sowie CRISP-DM &amp; CRISP-ML(Q) als durchgängiger Projektstandard.</p>
-                  </div>
-                  <div class="einstieg-goal-card">
-                    <div class="einstieg-goal-label">Verstehen</div>
-                    <h3 class="einstieg-goal-title">Physik, Daten &amp; Service-P&amp;L</h3>
-                    <p>Warum Service-Risikotransfer verlässliche Sensorik braucht, weshalb 1h-Mittelwerte Stösse verpassen und wie Fehlalarme vs. Ausfälle (CHF) ML-Modelle steuern.</p>
-                  </div>
-                  <div class="einstieg-goal-card">
-                    <div class="einstieg-goal-label">Anwenden</div>
-                    <h3 class="einstieg-goal-title">Sensor-Teststand bis ML-Evaluation</h3>
-                    <p>Live-Sensordaten am Lüfter-Teststand erfassen &amp; kalibrieren, Feature Engineering / Splits einordnen und Predictive-Maintenance-Modelle in Python evaluieren.</p>
+                <div class="tz-wrap">
+                  <div class="tz-stairs">
+                    <!-- Stufe 1 -->
+                    <div class="tz-step tz-step--1">
+                      <div>
+                        <div class="tz-step-head">
+                          <div>
+                            <span class="tz-step-num">01 · Fundament</span>
+                            <h3 class="tz-step-topic">Servitization &amp; Business Case</h3>
+                          </div>
+                          <span class="tz-level-badge tz-level-badge--vib">Kennen</span>
+                        </div>
+                        <ul class="tz-list">
+                          <li>Produkt vs. Output-as-a-Service</li>
+                          <li>Risikotransfer erfordert Felddaten</li>
+                          <li>SLA-KPIs definieren Sensorbedarf</li>
+                        </ul>
+                      </div>
+                      <div class="tz-step-cue">
+                        <span>Basis</span>
+                        <span>Warum Daten nötig sind →</span>
+                      </div>
+                    </div>
+
+                    <!-- Stufe 2 -->
+                    <div class="tz-step tz-step--2">
+                      <div>
+                        <div class="tz-step-head">
+                          <div>
+                            <span class="tz-step-num">02 · Brücke</span>
+                            <h3 class="tz-step-topic">Sensorik &amp; ML-Pipeline</h3>
+                          </div>
+                          <span class="tz-level-badge tz-level-badge--press">Verstehen</span>
+                        </div>
+                        <ul class="tz-list">
+                          <li>Rohsignal zu FFT- &amp; Zeit-Features</li>
+                          <li>Datenqualität, Labeling &amp; Drift</li>
+                          <li>Failure-Modes: Lager, Druck, Temp.</li>
+                        </ul>
+                      </div>
+                      <div class="tz-step-cue">
+                        <span>Auf 01</span>
+                        <span>Vom Signal zum Modell ↑</span>
+                      </div>
+                    </div>
+
+                    <!-- Stufe 3 -->
+                    <div class="tz-step tz-step--3">
+                      <div>
+                        <div class="tz-step-head">
+                          <div>
+                            <span class="tz-step-num">03 · Zielbild</span>
+                            <h3 class="tz-step-topic">Service-Ökonomie &amp; Twin</h3>
+                          </div>
+                          <span class="tz-level-badge tz-level-badge--temp">Anwenden</span>
+                        </div>
+                        <ul class="tz-list">
+                          <li>F1-Score vs. Cost-Matrix &amp; CHF-P&amp;L</li>
+                          <li>Pricing &amp; Fehlalarm-Steuerung</li>
+                          <li>Wann ML lohnt — wann Digital Twin</li>
+                        </ul>
+                      </div>
+                      <div class="tz-step-cue">
+                        <span>Auf 01+02</span>
+                        <span>Zur Service-P&amp;L ↑</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
