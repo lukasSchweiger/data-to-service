@@ -817,10 +817,46 @@ def extract_note_slugs(md_text: str) -> list[str]:
     return slugs
 
 
-def run_check(in_path: pathlib.Path, out_path: pathlib.Path) -> int:
+NOTES_RELEVANT_PATHS = {
+    "docs/index.html",
+    "lecturer/speaker-notes.md",
+    "lecturer/speaker-notes.html",
+    "lecturer/build_notes.py",
+}
+
+
+def normalize_rel_path(path_str: str) -> str:
+    """Normalize a workspace or CLI path to a repo-relative POSIX string."""
+    cleaned = path_str.strip().replace("\\", "/")
+    if not cleaned:
+        return ""
+    candidate = pathlib.Path(cleaned)
+    if candidate.is_absolute():
+        try:
+            return candidate.resolve().relative_to(REPO_ROOT.resolve()).as_posix()
+        except ValueError:
+            return cleaned
+    while cleaned.startswith("./"):
+        cleaned = cleaned[2:]
+    return cleaned
+
+
+def run_check(
+    in_path: pathlib.Path,
+    out_path: pathlib.Path,
+    changed_files: list[str] | None = None,
+) -> int:
     green: list[str] = []
     yellow: list[str] = []
     red: list[str] = []
+
+    incremental = changed_files is not None
+    if changed_files is not None:
+        changed_set = {norm for p in changed_files if (norm := normalize_rel_path(p))}
+        if not (changed_set & NOTES_RELEVANT_PATHS):
+            print("=== Lecturer Speaker Notes Check (incremental) ===")
+            print("  [SKIP]   No slides or lecturer notes changed.")
+            return 0
 
     if not in_path.exists():
         red.append(f"Missing speaker-notes source: {in_path}")
@@ -834,13 +870,20 @@ def run_check(in_path: pathlib.Path, out_path: pathlib.Path) -> int:
         deck_slug_set = {s["slug"] for s in deck_slides}
         note_slug_set = set(note_slugs)
 
+        covered_count = 0
         for slide in deck_slides:
             if slide["slug"] in note_slug_set:
-                green.append(f"Slide '{slide['tab']}' covered via (`{slide['slug']}`).")
+                covered_count += 1
+                if not incremental:
+                    green.append(f"Slide '{slide['tab']}' covered via (`{slide['slug']}`).")
             else:
                 red.append(
                     f"Slide '{slide['tab']}' in docs/index.html is missing from {in_path.name} (expected slug `{slide['slug']}`)."
                 )
+        if incremental and covered_count > 0:
+            green.append(
+                f"{covered_count}/{len(deck_slides)} slide(s) in docs/index.html covered in {in_path.name}."
+            )
 
         seen_extra: set[str] = set()
         for slug in note_slugs:
@@ -863,7 +906,12 @@ def run_check(in_path: pathlib.Path, out_path: pathlib.Path) -> int:
             else:
                 green.append(f"{out_path.name} is up to date with {in_path.name}.")
 
-    print("=== Lecturer Speaker Notes Check ===")
+    header = (
+        "=== Lecturer Speaker Notes Check (incremental) ==="
+        if incremental
+        else "=== Lecturer Speaker Notes Check ==="
+    )
+    print(header)
     for item in green:
         print(f"  [GREEN]  {item}")
     for item in yellow:
@@ -886,10 +934,16 @@ def main() -> int:
         action="store_true",
         help="Verify all slides in docs/index.html have speaker notes and speaker-notes.html is up to date.",
     )
+    parser.add_argument(
+        "--changed-files",
+        nargs="*",
+        default=None,
+        help="Optional repo-relative changed file paths for incremental pre-push validation.",
+    )
     args = parser.parse_args()
 
     if args.check:
-        return run_check(args.input, args.output)
+        return run_check(args.input, args.output, changed_files=args.changed_files)
 
     if not args.input.exists():
         print(f"Error: missing source file {args.input}", file=sys.stderr)

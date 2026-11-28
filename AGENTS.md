@@ -4,7 +4,7 @@
 
 Because `docs/` is deployed publicly to **GitHub Pages**, every slide graphic and bibliographic citation must pass a provenance and citation check before pushing:
 
-1. **Before running `git push`** (and whenever slide graphics in `docs/assets/slides/` or citations in `docs/index.html` / `docs/references.bib` are added or modified), run:
+1. **Before running `git push`** (and whenever slide graphics in `docs/assets/slides/` or citations in `docs/index.html` / `docs/references.bib` are added or modified), `.git/hooks/pre-push` automatically runs `python .agents/scripts/pre_push_check.py`, checking only files changed since the remote ref. Run the full audit manually at any time:
    ```powershell
    python .agents/skills/copyright-and-citation-audit/scripts/audit_assets.py
    ```
@@ -29,7 +29,7 @@ Whenever a slide in `docs/index.html` includes photos, portraits, logos, icons, 
 Whenever slides, deep dives, labs, or live demos in `docs/index.html` are added, modified, simplified, reordered, or removed, keep the printable/tablet lecturer handout in `lecturer/` synchronized:
 
 1. **Activate `.agents/skills/lecturer-notes-sync/SKILL.md`** and update `lecturer/speaker-notes.md` (including moving any trimmed slide prose, bridges, or discussion prompts into speaker notes rather than losing them).
-2. **Rebuild and validate** the standalone A4/tablet HTML printout before committing or pushing:
+2. **Rebuild and validate** the standalone A4/tablet HTML printout before committing or pushing (checked incrementally on changed files by `.git/hooks/pre-push`, or across the full deck via `--check` / `python .agents/scripts/pre_push_check.py --all`):
    ```powershell
    python lecturer/build_notes.py
    python lecturer/build_notes.py --check
