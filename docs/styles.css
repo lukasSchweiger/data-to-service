@@ -5016,14 +5016,19 @@ body.is-beamer-mode .tz-step--3 {
   }
 }
 
+.orig-slide-panel.is-active[data-slide-folder="assets/slides/vorstellung"] {
+  justify-content: center;
+  gap: clamp(0.95rem, 1.8vw, 1.45rem);
+}
+
 .intro-arc {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: clamp(1rem, 2.2vh, 1.75rem);
   min-height: 0;
-  margin-top: clamp(0.35rem, 0.9vw, 0.75rem);
+  margin-top: 0;
 }
 
 .intro-phases {
@@ -5218,7 +5223,7 @@ body.is-beamer-mode .tz-step--3 {
 }
 
 .intro-bottom-strip {
-  padding-top: 0.4rem;
+  padding-top: 0;
   display: flex;
   align-items: center;
 }
@@ -5235,7 +5240,9 @@ body.is-beamer-mode .tz-step--3 {
 }
 
 .intro-photo-slot {
-  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: clamp(150px, 14vw, 240px);
+  aspect-ratio: auto;
   background: var(--bg-subtle);
   overflow: hidden;
 }
@@ -5259,7 +5266,7 @@ body.is-beamer-mode .tz-step--3 {
 
 body.is-beamer-mode .orig-slide-panel.is-active[data-slide-folder="assets/slides/vorstellung"] {
   justify-content: center;
-  gap: clamp(1rem, 2.5vh, 1.75rem);
+  gap: clamp(0.85rem, 2.2vh, 1.85rem);
 }
 
 body.is-beamer-mode .intro-arc {
@@ -5273,7 +5280,7 @@ body.is-beamer-mode .intro-track {
 }
 
 body.is-beamer-mode .intro-portrait-slot {
-  --portrait-disc: clamp(116px, 14.5vh, 144px);
+  --portrait-disc: clamp(104px, 14vh, 144px);
 }
 
 body.is-beamer-mode .intro-bottom-strip {
@@ -5285,7 +5292,10 @@ body.is-beamer-mode .intro-photo-strip {
 }
 
 body.is-beamer-mode .intro-photo-slot {
-  max-height: clamp(112px, 21vh, 184px);
+  aspect-ratio: auto;
+  width: 100%;
+  height: clamp(128px, 22vh, 255px);
+  max-height: none;
 }
 
 @media (max-width: 820px) {
@@ -5330,6 +5340,10 @@ body.is-beamer-mode .intro-photo-slot {
   .intro-photo-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
+  }
+  .intro-photo-slot {
+    height: auto;
+    aspect-ratio: 16 / 10;
   }
 }
 
