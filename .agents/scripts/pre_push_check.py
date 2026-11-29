@@ -22,6 +22,10 @@ NOTES_SCRIPT = REPO_ROOT / "lecturer" / "build_notes.py"
 ZERO_SHA = "0" * 40
 
 
+class DirectMainPushError(Exception):
+    """Raised when git pre-push attempts to push directly to refs/heads/main."""
+
+
 def run_git(*args: str) -> tuple[int, list[str]]:
     res = subprocess.run(
         ["git", *args],
@@ -87,7 +91,9 @@ def collect_changes_from_stdin() -> tuple[bool, list[str]]:
         parts = line.split()
         if len(parts) < 4:
             continue
-        _local_ref, local_sha, _remote_ref, remote_sha = parts[:4]
+        local_ref, local_sha, remote_ref, remote_sha = parts[:4]
+        if remote_ref == "refs/heads/main":
+            raise DirectMainPushError(local_ref)
         if local_sha == ZERO_SHA:
             continue
         if remote_sha != ZERO_SHA and commit_exists(remote_sha):
@@ -140,7 +146,17 @@ def main() -> int:
             else:
                 force_full = True
         else:
-            force_full, changed_files = collect_changes_from_stdin()
+            try:
+                force_full, changed_files = collect_changes_from_stdin()
+            except DirectMainPushError:
+                print(
+                    "[pre-push] Direct pushes to 'main' are blocked by repository policy.\n"
+                    "[pre-push] Push your feature branch and merge via Pull Request (Squash & Merge keeping commit messages):\n"
+                    "[pre-push]   gh pr create --base main --fill\n"
+                    "[pre-push]   gh pr merge --squash --delete-branch",
+                    file=sys.stderr,
+                )
+                return 1
 
     if force_full:
         print("[pre-push] Running full audit...", flush=True)
