@@ -1,5 +1,20 @@
 # Workspace Rules (`AGENTS.md`)
 
+## Branching, Pull Requests & Squash-Merge Policy
+
+All changes to `main` MUST arrive via Pull Request using **Squash and merge** with full commit messages preserved:
+
+1. **Never push directly to `main`:** Always work on a topic branch (`feat/...`, `fix/...`, `chore/...`, `docs/...`). Direct pushes to `main` are blocked both locally by `.agents/scripts/pre_push_check.py` and remotely by the GitHub branch ruleset on `main`.
+2. **Open a Pull Request:** Push the branch (`git push -u origin <branch>`) and create a PR into `main` with a Conventional Commit title:
+   ```powershell
+   gh pr create --base main --title "<type>(<scope>): <description>" --body "..."
+   ```
+3. **Squash and merge (keeping all commit messages):** Merge using:
+   ```powershell
+   gh pr merge --squash --delete-branch
+   ```
+   Do **not** pass `--body` to `gh pr merge --squash`, so GitHub uses the repository's `PR_TITLE` + `COMMIT_MESSAGES` default and keeps every individual commit message in the merge commit body.
+
 ## Pre-Push Copyright, Provenance & Citation Audit
 
 Because `docs/` is deployed publicly to **GitHub Pages**, every slide graphic and bibliographic citation must pass a provenance and citation check before pushing:
