@@ -5503,6 +5503,25 @@ body.is-beamer-mode .skel-widget-box {
 }
 
 /* --------------------------------------------------------------------------
+   Reusable Info Box Primitive (Arduino Callout Card Standard)
+   -------------------------------------------------------------------------- */
+.info-box {
+  background: var(--bg);
+  border: 1px solid rgba(89, 89, 89, 0.28);
+  border-left: 4px solid var(--info-accent, var(--c-vib));
+  border-radius: 2px;
+  padding: 0.85rem 1.05rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.info-box--interactive:hover,
+.info-box--interactive.is-active {
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+  border-left-color: var(--info-accent, var(--c-vib));
+}
+
+/* --------------------------------------------------------------------------
    Slide 9: CRISP-DM & CRISP-ML(Q) Click-to-Reveal Process Cycle (Option 3B)
    -------------------------------------------------------------------------- */
 .crisp-cycle-layout {
@@ -5576,22 +5595,22 @@ body.is-beamer-mode .skel-widget-box {
 }
 
 .crisp-phase-node .crisp-node-rect {
-  transition: stroke-width 0.16s ease, filter 0.16s ease;
+  fill: #fffbee;
+  stroke: rgba(89, 89, 89, 0.28);
+  stroke-width: 1;
+  transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
 }
 
 .crisp-phase-node:hover .crisp-node-rect,
-.crisp-phase-node:focus-visible .crisp-node-rect {
-  stroke-width: 2.2;
-  filter: drop-shadow(0 4px 10px rgba(61, 61, 61, 0.16));
-}
-
+.crisp-phase-node:focus-visible .crisp-node-rect,
 .crisp-phase-node.is-selected .crisp-node-rect {
-  stroke-width: 2.7;
-  filter: drop-shadow(0 3px 8px rgba(43, 111, 107, 0.18));
+  fill: #f7f2e2;
+  stroke: #3d3d3d;
+  stroke-width: 1.75;
 }
 
 .crisp-phase-node.is-selected .crisp-node-label {
-  fill: #1f1f1f;
+  fill: var(--text-strong);
 }
 
 .crisp-cycle-drawer {
@@ -5600,16 +5619,19 @@ body.is-beamer-mode .skel-widget-box {
   opacity: 0;
   pointer-events: none;
   transform: translateX(14px);
-  border-left: 2px solid var(--crisp-accent, var(--c-vib));
-  padding: 0.35rem 0 0.35rem 1.35rem;
+  background: var(--bg);
+  border: 1px solid rgba(89, 89, 89, 0.28);
+  border-left: 4px solid var(--crisp-accent, var(--c-vib));
+  border-radius: 2px;
+  padding: 1rem 1.2rem;
   display: grid;
   gap: 0.85rem;
   transition: opacity 0.2s ease, transform 0.24s ease;
 }
 
 .crisp-cycle-layout:not(.has-selection) .crisp-cycle-drawer {
-  padding-left: 0;
-  border-left-width: 0;
+  padding: 0;
+  border-width: 0;
 }
 
 .crisp-cycle-layout.has-selection .crisp-cycle-drawer {
@@ -5704,8 +5726,6 @@ body.is-beamer-mode .crisp-cycle-layout.has-selection .crisp-cycle-svg {
     gap: 0.95rem;
   }
   .crisp-cycle-layout.has-selection .crisp-cycle-drawer {
-    border-left: none;
-    border-top: 2px solid var(--crisp-accent, var(--c-vib));
-    padding: 0.85rem 0 0;
+    padding: 0.9rem 1rem;
   }
 }

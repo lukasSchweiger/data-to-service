@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=77" />
+  <link rel="stylesheet" href="styles.css?v=78" />
 </head>
 <body>
   <div class="page-container">
@@ -1478,21 +1478,6 @@
                   <div class="crisp-cycle-stage">
                     <svg class="crisp-cycle-svg" viewBox="0 0 660 520" role="img" aria-label="Interaktiver CRISP-DM und CRISP-ML(Q) Prozesszyklus">
                       <defs>
-                        <filter id="crispNodeShadow" x="-12%" y="-14%" width="124%" height="136%">
-                          <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5c523b" flood-opacity="0.11" />
-                        </filter>
-                        <linearGradient id="crispGradVib" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stop-color="#eef6f4" />
-                          <stop offset="100%" stop-color="#e1eeeb" />
-                        </linearGradient>
-                        <linearGradient id="crispGradPress" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stop-color="#eef4fa" />
-                          <stop offset="100%" stop-color="#e1ebf5" />
-                        </linearGradient>
-                        <linearGradient id="crispGradTemp" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stop-color="#fbf1ec" />
-                          <stop offset="100%" stop-color="#f4e3da" />
-                        </linearGradient>
                         <linearGradient id="crispGradData" x1="0%" y1="0%" x2="100%" y2="0%">
                           <stop offset="0%" stop-color="#e5dcc5" />
                           <stop offset="32%" stop-color="#fffcf2" />
@@ -1559,37 +1544,44 @@
                       </g>
 
                       <g class="crisp-phase-node" data-crisp-phase="monitoring" tabindex="0" role="button" aria-pressed="false" aria-label="Monitoring und Maintenance (CRISP-ML(Q))">
-                        <rect class="crisp-node-rect" x="125" y="181.5" width="132" height="24" rx="12" fill="#fffbee" stroke="#c06038" stroke-width="1.35" filter="url(#crispNodeShadow)" />
-                        <text class="crisp-mon-pill-text" x="191" y="197">Monitoring &amp; Drift</text>
+                        <rect class="crisp-node-rect" x="125" y="181.5" width="132" height="24" rx="2" />
+                        <rect x="125" y="181.5" width="3.5" height="24" fill="#c06038" />
+                        <text class="crisp-mon-pill-text" x="192.5" y="197">Monitoring &amp; Drift</text>
                       </g>
 
-                      <!-- 6 CRISP-DM Phase Nodes (Symmetrically aligned around R=154) -->
+                      <!-- 6 CRISP-DM Phase Nodes (Arduino Callout Standard: #fffbee + 4px left accent bar) -->
                       <g class="crisp-phase-node" data-crisp-phase="business" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 1: Business Understanding">
-                        <rect class="crisp-node-rect" x="176" y="104" width="128" height="46" rx="8" fill="url(#crispGradVib)" stroke="#2b6f6b" stroke-width="1.5" filter="url(#crispNodeShadow)" />
-                        <text class="crisp-node-label" x="240" y="124">Business</text>
-                        <text class="crisp-node-label" x="240" y="140">Understanding</text>
+                        <rect class="crisp-node-rect" x="176" y="104" width="128" height="46" rx="2" />
+                        <rect x="176" y="104" width="4" height="46" fill="#2b6f6b" />
+                        <text class="crisp-node-label" x="242" y="124">Business</text>
+                        <text class="crisp-node-label" x="242" y="140">Understanding</text>
                       </g>
                       <g class="crisp-phase-node" data-crisp-phase="data" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 2: Data Understanding">
-                        <rect class="crisp-node-rect" x="356" y="104" width="128" height="46" rx="8" fill="url(#crispGradPress)" stroke="#3d6b99" stroke-width="1.5" filter="url(#crispNodeShadow)" />
-                        <text class="crisp-node-label" x="420" y="124">Data</text>
-                        <text class="crisp-node-label" x="420" y="140">Understanding</text>
+                        <rect class="crisp-node-rect" x="356" y="104" width="128" height="46" rx="2" />
+                        <rect x="356" y="104" width="4" height="46" fill="#3d6b99" />
+                        <text class="crisp-node-label" x="422" y="124">Data</text>
+                        <text class="crisp-node-label" x="422" y="140">Understanding</text>
                       </g>
                       <g class="crisp-phase-node" data-crisp-phase="prep" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 3: Data Preparation">
-                        <rect class="crisp-node-rect" x="408" y="188" width="128" height="46" rx="8" fill="url(#crispGradPress)" stroke="#3d6b99" stroke-width="1.5" filter="url(#crispNodeShadow)" />
-                        <text class="crisp-node-label" x="472" y="208">Data</text>
-                        <text class="crisp-node-label" x="472" y="224">Preparation</text>
+                        <rect class="crisp-node-rect" x="408" y="188" width="128" height="46" rx="2" />
+                        <rect x="408" y="188" width="4" height="46" fill="#3d6b99" />
+                        <text class="crisp-node-label" x="474" y="208">Data</text>
+                        <text class="crisp-node-label" x="474" y="224">Preparation</text>
                       </g>
                       <g class="crisp-phase-node" data-crisp-phase="modeling" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 4: Modeling">
-                        <rect class="crisp-node-rect" x="408" y="286" width="128" height="46" rx="8" fill="url(#crispGradPress)" stroke="#3d6b99" stroke-width="1.5" filter="url(#crispNodeShadow)" />
-                        <text class="crisp-node-label" x="472" y="314">Modeling</text>
+                        <rect class="crisp-node-rect" x="408" y="286" width="128" height="46" rx="2" />
+                        <rect x="408" y="286" width="4" height="46" fill="#3d6b99" />
+                        <text class="crisp-node-label" x="474" y="314">Modeling</text>
                       </g>
                       <g class="crisp-phase-node" data-crisp-phase="evaluation" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 5: Evaluation">
-                        <rect class="crisp-node-rect" x="266" y="391" width="128" height="46" rx="8" fill="url(#crispGradTemp)" stroke="#c06038" stroke-width="1.5" filter="url(#crispNodeShadow)" />
-                        <text class="crisp-node-label" x="330" y="419">Evaluation</text>
+                        <rect class="crisp-node-rect" x="266" y="391" width="128" height="46" rx="2" />
+                        <rect x="266" y="391" width="4" height="46" fill="#c06038" />
+                        <text class="crisp-node-label" x="332" y="419">Evaluation</text>
                       </g>
                       <g class="crisp-phase-node" data-crisp-phase="deployment" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 6: Deployment">
-                        <rect class="crisp-node-rect" x="112" y="237" width="128" height="46" rx="8" fill="url(#crispGradTemp)" stroke="#c06038" stroke-width="1.5" filter="url(#crispNodeShadow)" />
-                        <text class="crisp-node-label" x="176" y="265">Deployment</text>
+                        <rect class="crisp-node-rect" x="112" y="237" width="128" height="46" rx="2" />
+                        <rect x="112" y="237" width="4" height="46" fill="#c06038" />
+                        <text class="crisp-node-label" x="178" y="265">Deployment</text>
                       </g>
                     </svg>
                   </div>
