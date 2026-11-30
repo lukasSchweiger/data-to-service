@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=78" />
+  <link rel="stylesheet" href="styles.css?v=82" />
 </head>
 <body>
   <div class="page-container">
@@ -1615,80 +1615,489 @@
                 </div>
               </div>
 
-              <!-- Slide 8: Business Case (Swiss Industrial Fan SME, Starting at Zero Data) -->
+              <!-- Slide 8: Business Case (Swiss Industrial Fan SME, Problem Space) -->
               <div class="stage-step-panel orig-slide-panel" data-step="1" data-slide-tab="Business Case">
-                <div>
-                  <h2 class="orig-slide-title">Business Understanding: Schweizer Industrie-Ventilatoren-KMU</h2>
-                </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM Phase 1</span>
-                    <span class="skel-time-badge">~10 min</span>
+                <h2 class="orig-slide-title">Business Case: Problemraum Ventilatoren-KMU</h2>
+
+                <div id="bcDilemmaLayout" class="ex-dive-overview bc-dilemma-layout">
+                  <div class="bc-dilemma-stage">
+                    <svg id="bcDilemmaSvg" class="bc-dilemma-svg" viewBox="0 0 980 318" role="img" aria-label="Isometrische Darstellung des Servitization-Dilemmas: zu spät handeln, offener Problemkorridor oder zu oft pauschal warten">
+                      <!-- Subtle drafting horizontal rules -->
+                      <g opacity="0.22" stroke="rgba(89,89,89,0.28)" stroke-width="0.7">
+                        <line x1="20" y1="264" x2="960" y2="264" stroke-dasharray="2 4" />
+                        <line x1="20" y1="178" x2="960" y2="178" stroke-dasharray="2 4" />
+                        <line x1="20" y1="90" x2="960" y2="90" stroke-dasharray="2 4" />
+                      </g>
+
+                      <!-- POLE 01: ZU SPÄT · REAKTIV -->
+                      <g class="bc-dilemma-pole" data-dive="bc-late" data-bc-pole="late" role="button" tabindex="0" aria-label="Pol 01: Zu spät handeln — Deep Dive öffnen">
+                        <g id="bcIsoLeft"></g>
+
+                        <rect x="216" y="24" width="114" height="44" rx="2" fill="#fffbee" stroke="#c06038" stroke-width="1" />
+                        <text x="273" y="41" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#c06038">STILLSTAND !</text>
+                        <text x="273" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#595959">Notfall + Pönale</text>
+
+                        <!-- Anchored Arduino Callout Plaque -->
+                        <rect class="bc-dilemma-plate" x="24" y="212" width="272" height="48" rx="2" />
+                        <rect x="24" y="212" width="4" height="48" rx="1" fill="#c06038" />
+                        <text x="38" y="230" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c06038">01 · ZU SPÄT · REAKTIV</text>
+                        <text x="38" y="249" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#3d3d3d">Ungeplanter Ausfall trifft P&amp;L</text>
+                      </g>
+
+                      <!-- Opposing Pressure Arrows -->
+                      <g opacity="0.72" pointer-events="none">
+                        <line x1="342" y1="126" x2="394" y2="126" stroke="#c06038" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <path d="M390 121.5 L399 126 L390 130.5 L392.5 126 Z" fill="#c06038" />
+                        <line x1="638" y1="126" x2="586" y2="126" stroke="#88743e" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <path d="M590 121.5 L581 126 L590 130.5 L587.5 126 Z" fill="#88743e" />
+                      </g>
+
+                      <!-- POLE 02: BLINDFLUG-LÜCKE (KERNPROBLEM) -->
+                      <g class="bc-dilemma-pole" data-dive="bc-blind" data-bc-pole="blind" role="button" tabindex="0" aria-label="Pol 02: Blindflug-Lücke bei 0 Felddaten — Deep Dive öffnen">
+                        <g id="bcIsoCenter"></g>
+
+                        <circle cx="490" cy="84" r="21" fill="#fffbee" stroke="#3d6b99" stroke-width="1.6" stroke-dasharray="4 2.5" />
+                        <text x="490" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" fill="#3d6b99">?</text>
+                        <rect x="422" y="16" width="136" height="20" rx="2" fill="#fffbee" stroke="rgba(61,107,153,0.45)" />
+                        <text x="490" y="29" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#3d6b99">GESUCHT · 0 DATEN</text>
+
+                        <!-- Anchored Arduino Callout Plaque -->
+                        <rect class="bc-dilemma-plate" x="346" y="212" width="288" height="48" rx="2" />
+                        <rect x="346" y="212" width="4" height="48" rx="1" fill="#3d6b99" />
+                        <text x="360" y="230" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#3d6b99">02 · BLINDFLUG-LÜCKE (KERNPROBLEM)</text>
+                        <text x="360" y="249" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#3d3d3d">Kein Einblick in Zustand vor Ausfall</text>
+                      </g>
+
+                      <!-- POLE 03: ZU OFT · PAUSCHAL -->
+                      <g class="bc-dilemma-pole" data-dive="bc-often" data-bc-pole="often" role="button" tabindex="0" aria-label="Pol 03: Zu oft pauschal warten — Deep Dive öffnen">
+                        <g id="bcIsoRight"></g>
+
+                        <rect x="646" y="24" width="128" height="44" rx="2" fill="#fffbee" stroke="#88743e" stroke-width="1" />
+                        <text x="710" y="41" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#88743e">FIXES INTERVALL</text>
+                        <text x="710" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#595959">unnötige Anfahrten</text>
+
+                        <!-- Anchored Arduino Callout Plaque -->
+                        <rect class="bc-dilemma-plate" x="684" y="212" width="272" height="48" rx="2" />
+                        <rect x="684" y="212" width="4" height="48" rx="1" fill="#88743e" />
+                        <text x="698" y="230" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#88743e">03 · ZU OFT · PAUSCHAL</text>
+                        <text x="698" y="249" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#3d3d3d">Routinebesuche fressen Marge</text>
+                      </g>
+
+                      <!-- Bottom Continuity Axis -->
+                      <line x1="24" y1="284" x2="948" y2="284" stroke="rgba(89,89,89,0.4)" stroke-width="1.2" />
+                      <path d="M944 279.5 L954 284 L944 288.5 L946.5 284 Z" fill="rgba(89,89,89,0.65)" />
+                      <text x="24" y="305" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="#c06038">Risiko: Stillstand beim Kunden</text>
+                      <text x="490" y="305" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="#3d6b99">Zielkorridor heute ohne Daten nicht steuerbar</text>
+                      <text x="954" y="305" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="#88743e">Kosten: blinde Routinewartung</text>
+                    </svg>
                   </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Ausgangslage (Start bei 0 Daten)</span>
-                      <ul class="skel-list">
-                        <li><strong>Ausgangspunkt ohne Altdaten:</strong> Ein Schweizer Hersteller industrieller Ventilatoren verkauft bisher Anlagen (Base Service) und will Verfügbarkeitsverträge anbieten (Intermediate → Advanced).</li>
-                        <li><strong>Etappe A — Pilot am Prüfstand:</strong> 1 Ventilator + Arduino-Sensorik (heute live im Hörsaal), um zuerst physische Fehlerbilder messbar zu machen.</li>
-                        <li><strong>Etappe B — Zeitsprung +12 Monate:</strong> Nach erfolgreichem Pilot laufen 100 Feldmaschinen mit denselben 5 Sensoren für das Flotten-ML.</li>
-                      </ul>
+                </div>
+
+                <p class="ex-dive-hint">Pol in der Grafik anklicken für den Deep Dive</p>
+
+                <!-- Deep Dive: Business Case Problemraum -->
+                <div class="ex-dive" hidden>
+                  <div class="ex-dive-bar">
+                    <div class="ex-dive-tabs" role="tablist" aria-label="Deep Dive Business Case">
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="bc-late" aria-selected="false">
+                        <span class="ex-tab-short">01 · Zu spät</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">01 · Zu spät · Reaktiv</strong>
+                          <span class="ex-tab-sub">Stillstand &amp; Pönale</span>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="bc-blind" aria-selected="false">
+                        <span class="ex-tab-short">02 · Blindflug</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">02 · Blindflug-Lücke</strong>
+                          <span class="ex-tab-sub">0 Felddaten</span>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="bc-often" aria-selected="false">
+                        <span class="ex-tab-short">03 · Zu oft</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">03 · Zu oft · Pauschal</strong>
+                          <span class="ex-tab-sub">Routinekosten</span>
+                        </span>
+                      </button>
                     </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Visualisierung</span>
-                        <h3 class="skel-widget-title">Zweistufiger Case-Bogen: 0 Daten → Pilot → 100-Maschinen-Flotte</h3>
-                        <p class="skel-widget-desc">Kompakte Case-Karte mit Ausgangssituation, wirtschaftlichem Service-Ziel (ungeplante Stillstände vs. geplante Einsätze) und klarer Brücke zwischen Live-Hardware und Nachmittags-ML.</p>
+                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
+                  </div>
+
+                  <div class="ex-dive-body">
+                    <!-- Pol 01: Zu spät -->
+                    <article class="ex-case bc-dd-case" data-dive="bc-late" role="tabpanel" aria-label="01 Zu spät handeln" hidden>
+                      <div class="info-box bc-dd-lead" style="--bc-accent: var(--c-temp);">
+                        <span class="bc-dd-kicker">01 · ZU SPÄT HANDELN · REAKTIVER AUSFALL</span>
+                        <h3 class="bc-dd-title">Notfall-Einsatz und SLA-Pönale zerstören Marge und Vertrauen</h3>
+                        <p class="bc-dd-sub">Wenn die Wartung erst nach dem Störungsruf startet, trägt das KMU Notfall-Logistik und Vertragsstrafe auf einmal.</p>
                       </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">Start: 0 Datensätze</span>
-                        <span class="skel-pill">Pilot: 1 Lüfter + ABX00069</span>
-                        <span class="skel-pill">Rollout: 100 Maschinen</span>
+
+                      <div class="bc-dd-cols">
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-temp);">
+                          <h4 class="ex-label">Geschäftliche Auswirkung im KMU</h4>
+                          <p class="bc-dd-text">Steht der Ventilator im Kundenwerk unerwartet still, drohen Produktionsunterbruch beim Betreiber sowie teure Ad-hoc-Anfahrten und Vertragsstrafen auf eigener P&amp;L.</p>
+                        </section>
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-temp);">
+                          <h4 class="ex-label">Warum wir das vor jeder Technik klären</h4>
+                          <p class="bc-dd-text">Darum muss Business Understanding zuerst klären, wie hoch reale Ausfallkosten im Vergleich zu präventiven Einsätzen ausfallen.</p>
+                        </section>
                       </div>
-                    </div>
+
+                      <table class="ex-risk bc-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Kundenwirkung</th>
+                            <th scope="col">KMU-P&amp;L-Folge</th>
+                            <th scope="col">Leitfrage vor der Technik</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Linienstopp im Reinraum / Prozess</td>
+                            <td>Express-Techniker + SLA-Pönale</td>
+                            <td>Ab welcher Stillstandsdauer übersteigt eine Pönale mehrere Wartungseinsätze?</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Pol 02: Blindflug -->
+                    <article class="ex-case bc-dd-case" data-dive="bc-blind" role="tabpanel" aria-label="02 Blindflug-Lücke" hidden>
+                      <div class="info-box bc-dd-lead" style="--bc-accent: var(--c-press);">
+                        <span class="bc-dd-kicker">02 · BLINDFLUG-LÜCKE · 0 FELDDATEN</span>
+                        <h3 class="bc-dd-title">Ohne Zustands-Wissen lässt sich der Zielkorridor nicht treffen</h3>
+                        <p class="bc-dd-sub">Zwischen «zu spät» und «zu oft» fehlt dem Service die Sichtbarkeit auf den tatsächlichen Zustand draussen im Feld.</p>
+                      </div>
+
+                      <div class="bc-dd-cols">
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-press);">
+                          <h4 class="ex-label">Geschäftliche Auswirkung im KMU</h4>
+                          <p class="bc-dd-text">Heute kennt das KMU weder Betriebsbelastung noch schleichende Degradation seiner ausgelieferten Anlagen — das Unternehmen entscheidet im Blindflug.</p>
+                        </section>
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-press);">
+                          <h4 class="ex-label">Warum wir das vor jeder Technik klären</h4>
+                          <p class="bc-dd-text">Genau diese Lücke motiviert zunächst die Klärung von Stakeholdern (Folie 9) und Wartungsstrategien (Folie 10), bevor wir Daten erheben.</p>
+                        </section>
+                      </div>
+
+                      <table class="ex-risk bc-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Heutiger Stand</th>
+                            <th scope="col">Fehlende Entscheidungsgrundlage</th>
+                            <th scope="col">Konsequenz im Problemraum</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Übergabe ab Werkstor (Base Service)</td>
+                            <td>Unbekannte Last, Betriebsstunden &amp; Drift</td>
+                            <td>Jede Einsatzplanung schwankt zwischen zu spät (Pol 01) und zu oft (Pol 03)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Pol 03: Zu oft -->
+                    <article class="ex-case bc-dd-case" data-dive="bc-often" role="tabpanel" aria-label="03 Zu oft warten" hidden>
+                      <div class="info-box bc-dd-lead" style="--bc-accent: var(--c-snd);">
+                        <span class="bc-dd-kicker">03 · ZU OFT WARTEN · PAUSCHALES INTERVALL</span>
+                        <h3 class="bc-dd-title">Blinde Routinebesuche überlasten Techniker und erodieren Erlöse</h3>
+                        <p class="bc-dd-sub">Pauschale Kalender-Wartung schützt scheinbar vor Ausfällen, verbraucht aber knappe Servicekapazität an gesunden Anlagen.</p>
+                      </div>
+
+                      <div class="bc-dd-cols">
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-snd);">
+                          <h4 class="ex-label">Geschäftliche Auswirkung im KMU</h4>
+                          <p class="bc-dd-text">Um SLA-Strafen zu vermeiden, schickt man ohne Zustandsdaten oft pauschal alle X Monate einen Techniker — meist zu völlig intakten Anlagen.</p>
+                        </section>
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-snd);">
+                          <h4 class="ex-label">Warum wir das vor jeder Technik klären</h4>
+                          <p class="bc-dd-text">Die Gegenüberstellung zeigt, warum reine Zeitintervalle wirtschaftlich scheitern und wann zustandsbasierte Entscheidungen nötig werden.</p>
+                        </section>
+                      </div>
+
+                      <table class="ex-risk bc-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Operative Folge</th>
+                            <th scope="col">Versteckte Kosten</th>
+                            <th scope="col">Rest-Risiko trotz Aufwand</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Voller Tourenplan mit gesunden Lüftern</td>
+                            <td>Fahrzeit, Pauschale &amp; Teile ohne Bedarf</td>
+                            <td>Schleichende Störung zwischen zwei Terminen bleibt dennoch unbemerkt</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
                   </div>
                 </div>
+
                 <div class="orig-slide-footer">
-                  <span class="orig-slide-citation"></span>
+                  <span class="orig-slide-citation ex-footer-default">CRISP-DM Phase 1 · Problemraum vor Lösungsdesign</span>
                   <span class="orig-slide-num" aria-label="Slide 8">8</span>
                 </div>
               </div>
 
-              <!-- Slide 9: Stakeholder Profiles & Conflicts -->
-              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Stakeholder">
-                <div>
-                  <h2 class="orig-slide-title">Stakeholder-Perspektiven &amp; Zielkonflikte</h2>
-                </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM Phase 1</span>
-                    <span class="skel-time-badge">~10 min</span>
+              <!-- Slide 9: Stakeholder Profiles & Conflicts (3 Personas + 5-Axis Spider + Deltaco FT-532) -->
+              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Stakeholder" data-slide-folder="assets/slides/stakeholder">
+                <h2 class="orig-slide-title">Stakeholder-Perspektiven &amp; Zielkonflikte</h2>
+
+                <div id="stakeholderSpiderLayout" class="ex-dive-overview sh-layout">
+                  <div class="sh-stage">
+                    <svg id="stakeholderSpiderSvg" class="sh-svg" viewBox="0 0 980 374" role="img" aria-label="Drei Stakeholder mit Portraits rund um eine 5-Achsen-Spider-Map mit dem isometrischen Deltaco FT-532 Ventilator im Zentrum">
+                      <!-- Full 3-edge tension triangle (completely clear of central 5-axis Spider Map) -->
+                      <g pointer-events="none">
+                        <line x1="306" y1="44" x2="168" y2="258" stroke="rgba(89,89,89,0.42)" stroke-width="1.3" stroke-dasharray="4 3" />
+                        <path d="M301 43 L310 39 L308 49 L305.5 45 Z" fill="rgba(89,89,89,0.7)" />
+                        <path d="M167 253 L164 263 L174 259 L170 257.5 Z" fill="rgba(89,89,89,0.7)" />
+                        <rect x="96" y="140" width="210" height="22" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                        <text x="201" y="154.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600" fill="#595959">Null Ausfall vs. knappe Techniker</text>
+
+                        <line x1="674" y1="44" x2="812" y2="258" stroke="rgba(89,89,89,0.42)" stroke-width="1.3" stroke-dasharray="4 3" />
+                        <path d="M672 49 L670 39 L679 43 L674.5 45 Z" fill="rgba(89,89,89,0.7)" />
+                        <path d="M806 259 L816 263 L813 253 L810 257.5 Z" fill="rgba(89,89,89,0.7)" />
+                        <rect x="674" y="140" width="210" height="22" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                        <text x="779" y="154.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600" fill="#595959">SLA-Garantie vs. Pönalen-Risiko</text>
+
+                        <line x1="338" y1="304" x2="642" y2="304" stroke="rgba(89,89,89,0.42)" stroke-width="1.3" stroke-dasharray="4 3" />
+                        <path d="M343 299.5 L333 304 L343 308.5 L340.5 304 Z" fill="rgba(89,89,89,0.7)" />
+                        <path d="M637 299.5 L647 304 L637 308.5 L639.5 304 Z" fill="rgba(89,89,89,0.7)" />
+                        <rect x="384" y="293" width="212" height="22" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                        <text x="490" y="307.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600" fill="#595959">Einsatzkosten vs. Service-Marge</text>
+                      </g>
+
+                      <!-- Central 5-axis pentagon spider map (cx=490, cy=188, r_hub=28, r_max=82) -->
+                      <g id="shSpiderMap">
+                        <g id="shWebRings" pointer-events="none"></g>
+                        <g id="shSpiderPolys"></g>
+
+                        <!-- Clean hollow center halo holding the replaceable isometric Deltaco FT-532 SVG -->
+                        <circle cx="490" cy="188" r="28" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" pointer-events="none" />
+                        <image href="assets/slides/stakeholder/deltaco-ft-532.svg" x="470" y="165" width="40" height="48" pointer-events="none" />
+
+                        <g pointer-events="none" font-family="JetBrains Mono, monospace" font-size="8.7" font-weight="700" fill="#3d3d3d">
+                          <text x="490" y="94" text-anchor="middle">VERFÜGBARKEIT</text>
+
+                          <text x="577" y="159" text-anchor="start">SERVICE-</text>
+                          <text x="577" y="170" text-anchor="start">MARGE</text>
+
+                          <text x="545" y="264" text-anchor="start">DIAGNOSE</text>
+                          <text x="545" y="275" text-anchor="start">&amp; FIX</text>
+
+                          <text x="435" y="264" text-anchor="end">WENIG</text>
+                          <text x="435" y="275" text-anchor="end">FEHLALARME</text>
+
+                          <text x="403" y="159" text-anchor="end">VORLAUFZEIT</text>
+                          <text x="403" y="170" text-anchor="end">&amp; PLANBARKEIT</text>
+                        </g>
+
+                        <text id="shSpiderCaption" x="490" y="358" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8a867a">5 Ziel-Dimensionen im Vergleich — Gemeinsamkeiten &amp; Konflikte auf einen Blick</text>
+                      </g>
+
+                      <!-- Persona 1 (Top): Sandra Keller -->
+                      <g class="sh-node" data-dive="sh-kunde" data-sh-role="kunde" role="button" tabindex="0" aria-label="Sandra Keller: Werksleiterin Industriekunde — Deep Dive öffnen">
+                        <rect class="sh-plate" x="316" y="4" width="348" height="66" rx="2" />
+                        <rect x="316" y="4" width="4" height="66" rx="1" fill="#c06038" />
+                        <image href="assets/slides/stakeholder/sandra-keller.svg" x="327" y="14" width="46" height="46" />
+                        <text x="384" y="23" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#c06038">01 · WERKSLEITERIN (KUNDE)</text>
+                        <text x="384" y="41" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Sandra Keller</text>
+                        <text x="384" y="59" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#595959">«Luftstrom muss laufen — kein Ausfall!»</text>
+                      </g>
+
+                      <!-- Persona 2 (Bottom-Left): Marco Brunner -->
+                      <g class="sh-node" data-dive="sh-service" data-sh-role="service" role="button" tabindex="0" aria-label="Marco Brunner: Field Service KMU — Deep Dive öffnen">
+                        <rect class="sh-plate" x="14" y="266" width="316" height="66" rx="2" />
+                        <rect x="14" y="266" width="4" height="66" rx="1" fill="#88743e" />
+                        <image href="assets/slides/stakeholder/marco-brunner.svg" x="25" y="276" width="46" height="46" />
+                        <text x="82" y="285" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#88743e">02 · FIELD SERVICE (KMU)</text>
+                        <text x="82" y="303" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Marco Brunner</text>
+                        <text x="82" y="321" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#595959">«Keine Blindfahrten, klare Vorlaufzeit!»</text>
+                      </g>
+
+                      <!-- Persona 3 (Bottom-Right): Thomas Meier -->
+                      <g class="sh-node" data-dive="sh-gl" data-sh-role="gl" role="button" tabindex="0" aria-label="Thomas Meier: Geschäftsführer KMU — Deep Dive öffnen">
+                        <rect class="sh-plate" x="650" y="266" width="316" height="66" rx="2" />
+                        <rect x="650" y="266" width="4" height="66" rx="1" fill="#2b6f6b" />
+                        <image href="assets/slides/stakeholder/thomas-meier.svg" x="661" y="276" width="46" height="46" />
+                        <text x="718" y="285" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#2b6f6b">03 · GESCHÄFTSFÜHRER (KMU)</text>
+                        <text x="718" y="303" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Thomas Meier</text>
+                        <text x="718" y="321" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#595959">«SLA-Vertrag muss Marge abwerfen!»</text>
+                      </g>
+                    </svg>
                   </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Lernziel</span>
-                      <ul class="skel-list">
-                        <li><strong>Unterschiedliche Erfolgskriterien:</strong> Geschäftsleitung (P&amp;L-Marge), Serviceleitung (First-Time-Fix &amp; Tourenplanung), Technik/F&amp;E (physikalische Ursache) und Industriekunde (garantierter Luftstrom).</li>
-                        <li><strong>Frühe Übersetzung ins Datenprojekt:</strong> Wer keinen Zielkonflikt benennt, optimiert später auf die falsche Metrik (z. B. reine Accuracy statt CHF-Servicekosten).</li>
-                      </ul>
+                </div>
+
+                <p class="ex-dive-hint">Person oder Spider-Profil anklicken für den Deep Dive</p>
+
+                <!-- Deep Dive: Stakeholder-Perspektiven -->
+                <div class="ex-dive" hidden>
+                  <div class="ex-dive-bar">
+                    <div class="ex-dive-tabs" role="tablist" aria-label="Deep Dive Stakeholder">
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-kunde" aria-selected="false">
+                        <span class="ex-tab-short">01 · Sandra Keller</span>
+                        <span class="ex-tab-open">
+                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/sandra-keller.svg" alt="" />
+                          <span class="ex-tab-label">
+                            <strong class="ex-tab-title">Sandra Keller</strong>
+                            <span class="ex-tab-sub">Werksleiterin · Kunde</span>
+                          </span>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-service" aria-selected="false">
+                        <span class="ex-tab-short">02 · Marco Brunner</span>
+                        <span class="ex-tab-open">
+                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/marco-brunner.svg" alt="" />
+                          <span class="ex-tab-label">
+                            <strong class="ex-tab-title">Marco Brunner</strong>
+                            <span class="ex-tab-sub">Field Service · KMU</span>
+                          </span>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-gl" aria-selected="false">
+                        <span class="ex-tab-short">03 · Thomas Meier</span>
+                        <span class="ex-tab-open">
+                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/thomas-meier.svg" alt="" />
+                          <span class="ex-tab-label">
+                            <strong class="ex-tab-title">Thomas Meier</strong>
+                            <span class="ex-tab-sub">Geschäftsführer · KMU</span>
+                          </span>
+                        </span>
+                      </button>
                     </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Interaktion</span>
-                        <h3 class="skel-widget-title">4 klickbare Stakeholder-Karten (Rolle → Frage → KPI)</h3>
-                        <p class="skel-widget-desc">Karten für Geschäftsleitung, Serviceleitung, Konstruktion/F&amp;E und Betreiber zeigen jeweils Kernfrage, Datenbedarf und Toleranz gegenüber Fehlalarmen vs. Ausfällen.</p>
+                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
+                  </div>
+
+                  <div class="ex-dive-body">
+                    <!-- Persona 1: Sandra Keller -->
+                    <article class="ex-case sh-dd-case" data-dive="sh-kunde" role="tabpanel" aria-label="Sandra Keller Perspektive" hidden>
+                      <div class="sh-dd-grid">
+                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-temp);">
+                          <div class="sh-dd-head">
+                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/sandra-keller.svg" alt="Sandra Keller" width="60" height="60" />
+                            <div>
+                              <span class="sh-dd-kicker">01 · INDUSTRIEKUNDE · WERKSLEITERIN</span>
+                              <h3 class="sh-dd-title">Sandra Keller</h3>
+                              <span class="sh-dd-role">Produktion &amp; Reinraum</span>
+                            </div>
+                          </div>
+                          <blockquote class="sh-dd-quote">«Luftstrom muss laufen — kein Ausfall mitten in der Schicht!»</blockquote>
+                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Sandra Keller">
+                            <span class="ex-label">5-Achsen-Profil</span>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:20%"></span></span><span class="sh-dd-val">1/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:40%"></span></span><span class="sh-dd-val">2/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
+                          </div>
+                        </section>
+
+                        <div class="sh-dd-cards">
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
+                            <h4 class="ex-label">Kernfrage im Alltag</h4>
+                            <p class="sh-dd-text">«Läuft unser Prozesslüfter nächste Woche stabil — oder droht mitten in der Schicht ein plötzlicher Stillstand?»</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
+                            <h4 class="ex-label">Gemeinsamkeiten &amp; Schieflage bei Überfokus</h4>
+                            <p class="sh-dd-text">Sandras Fokus auf Verfügbarkeit (5/5) und Vorlaufzeit (4/5) deckt sich bei Planbarkeit mit Marco — kollidiert aber bei Fehlalarm-Toleranz (2/5) und Service-Kosten (1/5).</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
+                            <h4 class="ex-label">Massstab für Erfolg (KPI)</h4>
+                            <p class="sh-dd-text">Ungeplante Ausfallstunden = 0 · planbare Wartung exakt im Produktionsfenster.</p>
+                          </section>
+                        </div>
                       </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">Geschäftsleitung</span>
-                        <span class="skel-pill">Serviceleitung</span>
-                        <span class="skel-pill">Technik / F&amp;E</span>
-                        <span class="skel-pill">Industriekunde</span>
+                    </article>
+
+                    <!-- Persona 2: Marco Brunner -->
+                    <article class="ex-case sh-dd-case" data-dive="sh-service" role="tabpanel" aria-label="Marco Brunner Perspektive" hidden>
+                      <div class="sh-dd-grid">
+                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-snd);">
+                          <div class="sh-dd-head">
+                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/marco-brunner.svg" alt="Marco Brunner" width="60" height="60" />
+                            <div>
+                              <span class="sh-dd-kicker">02 · KMU OPERATIV · FIELD SERVICE</span>
+                              <h3 class="sh-dd-title">Marco Brunner</h3>
+                              <span class="sh-dd-role">Einsatzplanung &amp; Technikteam</span>
+                            </div>
+                          </div>
+                          <blockquote class="sh-dd-quote">«Keine Blindfahrten — wir brauchen Vorlaufzeit und das richtige Teil!»</blockquote>
+                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Marco Brunner">
+                            <span class="ex-label">5-Achsen-Profil</span>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                          </div>
+                        </section>
+
+                        <div class="sh-dd-cards">
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-snd);">
+                            <h4 class="ex-label">Kernfrage im Alltag</h4>
+                            <p class="sh-dd-text">«Welcher Lüfter braucht wirklich einen Einsatz — und welches Ersatzteil packen wir ein, um beim ersten Besuch zu lösen?»</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-snd);">
+                            <h4 class="ex-label">Gemeinsamkeiten &amp; Schieflage bei Überfokus</h4>
+                            <p class="sh-dd-text">Marco braucht hohe Vorlaufzeit (5/5 — gemeinsam mit Sandra), wenig Fehlalarme (5/5) und Diagnose-Tiefe (5/5); zu hohe Meldeschwellen gefährden jedoch Sandras Uptime.</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-snd);">
+                            <h4 class="ex-label">Massstab für Erfolg (KPI)</h4>
+                            <p class="sh-dd-text">First-Time-Fix-Quote · wenig Blindfahrten · gebündelte Tagestouren statt Notfallfahrten.</p>
+                          </section>
+                        </div>
                       </div>
-                    </div>
+                    </article>
+
+                    <!-- Persona 3: Thomas Meier -->
+                    <article class="ex-case sh-dd-case" data-dive="sh-gl" role="tabpanel" aria-label="Thomas Meier Perspektive" hidden>
+                      <div class="sh-dd-grid">
+                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-vib);">
+                          <div class="sh-dd-head">
+                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/thomas-meier.svg" alt="Thomas Meier" width="60" height="60" />
+                            <div>
+                              <span class="sh-dd-kicker">03 · KMU STRATEGIE · GESCHÄFTSFÜHRER</span>
+                              <h3 class="sh-dd-title">Thomas Meier</h3>
+                              <span class="sh-dd-role">Geschäftsleitung &amp; Service-P&amp;L</span>
+                            </div>
+                          </div>
+                          <blockquote class="sh-dd-quote">«Der SLA-Vertrag muss unter dem Strich Marge abwerfen!»</blockquote>
+                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Thomas Meier">
+                            <span class="ex-label">5-Achsen-Profil</span>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                          </div>
+                        </section>
+
+                        <div class="sh-dd-cards">
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
+                            <h4 class="ex-label">Kernfrage im Alltag</h4>
+                            <p class="sh-dd-text">«Rechnet sich der Verfügbarkeitsvertrag unter dem Strich — wenn Wartungsstunden gegen Pönalen stehen?»</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
+                            <h4 class="ex-label">Gemeinsamkeiten &amp; Schieflage bei Überfokus</h4>
+                            <p class="sh-dd-text">Thomas braucht sowohl gute Verfügbarkeit (4/5 — wie Sandra) als auch wenig Blindfahrten (4/5 — wie Marco), um die Service-Marge (5/5) abzusichern.</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
+                            <h4 class="ex-label">Massstab für Erfolg (KPI)</h4>
+                            <p class="sh-dd-text">Netto-Service-Marge in CHF · Verhältnis geplante Einsätze vs. Pönalen-Risiko.</p>
+                          </section>
+                        </div>
+                      </div>
+                    </article>
                   </div>
                 </div>
+
                 <div class="orig-slide-footer">
-                  <span class="orig-slide-citation"></span>
+                  <span class="orig-slide-citation ex-footer-default">CRISP-DM Phase 1 · Drei Personen, fünf Ziel-Dimensionen am gemeinsamen System</span>
                   <span class="orig-slide-num" aria-label="Slide 9">9</span>
                 </div>
               </div>
@@ -2879,7 +3288,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=34"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>

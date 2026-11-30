@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-23 -23 46 46" role="img" aria-label="Portrait Thomas Meier">
+  <defs>
+    <clipPath id="clipThomas">
+      <circle cx="0" cy="0" r="20.5" />
+    </clipPath>
+  </defs>
+  <circle cx="0" cy="0" r="21.5" fill="#f7f2e2" stroke="#2b6f6b" stroke-width="1.6" />
+  <g clip-path="url(#clipThomas)">
+    <path d="M-20,23 C-18,12 -9,9 0,9 C9,9 18,12 20,23 Z" fill="#2b6f6b" />
+    <path d="M-5.5,9 L0,18 L5.5,9 Z" fill="#fffbee" />
+    <rect x="-4" y="5" width="8" height="7" rx="3" fill="#ebc6ad" />
+    <ellipse cx="0" cy="-3" rx="9.3" ry="11" fill="#f0cfb8" />
+    <path d="M-10,-5.5 C-9,-15 9,-15 10,-5.5 C5,-10 -5,-10 -10,-5.5 Z" fill="#595959" />
+    <rect x="-7.2" y="-5.6" width="5.6" height="4.4" rx="1.2" fill="none" stroke="#3d3d3d" stroke-width="1.05" />
+    <rect x="1.6" y="-5.6" width="5.6" height="4.4" rx="1.2" fill="none" stroke="#3d3d3d" stroke-width="1.05" />
+    <line x1="-1.6" y1="-3.5" x2="1.6" y2="-3.5" stroke="#3d3d3d" stroke-width="1.05" />
+    <circle cx="-4.4" cy="-3.4" r="1" fill="#3d3d3d" />
+    <circle cx="4.4" cy="-3.4" r="1" fill="#3d3d3d" />
+    <path d="M-3,2.3 Q0,4.2 3,2.3" fill="none" stroke="#855243" stroke-width="1.1" stroke-linecap="round" />
+  </g>
+</svg>

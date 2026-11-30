@@ -71,13 +71,16 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 - **Kernbotschaft:** CRISP-DM (Wirth & Hipp, 2000) strukturiert jeden Datenprozess iterativ zwischen Fachproblem, Daten und Modell; CRISP-ML(Q) (Studer et al., 2021) ergänzt verbindliche Quality Gates in jeder Phase sowie laufendes Drift-Monitoring nach dem Deployment.
 - **Brücke:** Mit diesem 6-Phasen-Backbone steigen wir direkt in Phase 1 (*Business Understanding*) am konkreten Ventilatoren-Case ein.
 
-### 10 · Business Case — Schweizer Industrie-Ventilatoren-KMU (`business-case`)
-- **Kernbotschaft:** Wir starten bewusst bei **0 Daten**: Ein Schweizer Ventilatoren-KMU will von reinem Anlagenverkauf (*Base*) auf garantierte Verfügbarkeit (*Intermediate/Advanced*) wechseln — zuerst im 1-Geräte-Pilot am Lüfter-Teststand, dann nach +12 Monaten auf 100 vernetzten Feldmaschinen.
-- **Brücke:** Jeder Fehler, den wir heute vormittag am physischen Lüfter auslösen, taucht am Nachmittag im Flotten-Datensatz wieder auf.
+### 10 · Business Case — Problemraum Ventilatoren-KMU (`business-case`)
+- **Klick:** Beliebigen isometrischen Pol (`01 · Zu spät · Reaktiv`, `02 · Blindflug-Lücke`, `03 · Zu oft · Pauschal`) anklicken, um den Vollbild-Deep-Dive (`←`/`→`, `✕ Übersicht` oder `Esc`) zu öffnen.
+- **Kernbotschaft:** Wir starten bewusst rein im **Problemraum** bei **0 Felddaten**: Ein Schweizer Industrie-Ventilatoren-KMU will vom Einmalverkauf (*Base*) auf garantierte Verfügbarkeit (*Intermediate/Advanced*) wechseln — doch ohne Zustands-Sichtbarkeit klemmt das Unternehmen zwischen teurem Notfall-Stillstand/SLA-Pönale (*zu spät*) und margenfressenden Pauschalbesuchen (*zu oft*).
+- **Brücke:** Zuerst klären wir im Problemraum die Stakeholder-Zielkonflikte (Folie 11) und die Wartungslogik (Folie 12), bevor wir ab Block 03 die zweistufige Lösung (1-Geräte-Pilot am Prüfstand → 100-Maschinen-Flotte) aufbauen. Jeder physische Fehler vom Vormittag taucht am Nachmittag im Flotten-Datensatz wieder auf.
 
 ### 11 · Stakeholder — Perspektiven & Zielkonflikte (`stakeholder`)
-- **Klick:** Die vier Perspektiven (Geschäftsleitung, Serviceleitung, Technik/F&E, Industriekunde) kurz einblenden.
-- **Frage:** Welche Metrik zählt für die Serviceleitung (First-Time-Fix, Einsatzplanung) gegenüber der Geschäftsleitung (P&L-Marge) – und wo widersprechen sie sich?
+- **Klick:** Über die drei humanisierten Stakeholder-Stationen (**Sandra Keller** / Werksleiterin Kunde, **Marco Brunner** / Field Service KMU, **Thomas Meier** / Geschäftsführer P&L KMU) oder direkt über die **5-Achsen-Spider-Map** fahren (Hover hebt das jeweilige 5-Achsen-Profil hervor) und per Klick den Vollbild-Deep-Dive mit 5-Achsen-Profil, Kernfrage, Schieflage/Gemeinsamkeiten und KPI-Massstab öffnen (`←`/`→`, `✕ Übersicht` oder `Esc`).
+- **Kernbotschaft:** Die 5-Achsen-Spider-Map rund um den realen *Deltaco FT-532* zeigt zugleich **Gemeinsamkeiten** (Sandra und Marco brauchen beide *Vorlaufzeit & Planbarkeit*) und **Zielkonflikte** (*Verfügbarkeit 5/5* vs. *wenig Fehlalarme 5/5* vs. *Service-Marge 5/5*). Ohne abgestimmte Zielmetrik optimiert das spätere Datenprojekt an den Beteiligten vorbei.
+- **Brücke:** Weil diese Zielkonflikte direkt bestimmen, wann und warum überhaupt gewartet wird, ordnen wir als Nächstes auf Folie 12 die Wartungsstrategien von *Reactive* bis *Predictive* ein.
+- **Frage:** Welche Metrik zählt für Marco Brunner (*First-Time-Fix*, *wenig Blindfahrten*) im Vergleich zu Sandra Keller (*Null Ausfallstunden*) und Thomas Meier (*Netto-Service-Marge in CHF*)?
 
 ### 12 · Wartung — Maintenance Strategien (`wartung`)
 - **Kernbotschaft:** Einordnung von *Reactive*, *Preventive (Age-based)*, *Condition-based* und *Predictive Maintenance* (sowie *Opportunistic* / nicht-ideale Wartung).

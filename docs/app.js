@@ -3148,6 +3148,423 @@ def _execute_crisp_cell(code_str, rows_json):
   }
 
   // -------------------------------------------------------------------------
+  // Slide 10: Business Case Problem-Space Dilemma (Isometric P3 Interactive)
+  // -------------------------------------------------------------------------
+  function initBusinessCaseDilemma() {
+    const layout = document.getElementById('bcDilemmaLayout');
+    const svg = document.getElementById('bcDilemmaSvg');
+    if (!layout || !svg) return;
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const COS30 = 0.8660254;
+    const SIN30 = 0.5;
+
+    function svgEl(tag, attrs, parent) {
+      const node = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
+      }
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    function isoPt(ox, oy, u, v, z, s) {
+      return [
+        +(ox + (u - v) * COS30 * s).toFixed(2),
+        +(oy + (u + v) * SIN30 * s - z * s).toFixed(2),
+      ];
+    }
+
+    function polyPts(pts) {
+      return pts.map((p) => `${p[0]},${p[1]}`).join(' ');
+    }
+
+    function drawIsoBox(parent, ox, oy, u, v, z, du, dv, dz, s, pal) {
+      const topFill = (pal && pal.top) || '#f7f2e2';
+      const leftFill = (pal && pal.left) || '#ebe4d0';
+      const rightFill = (pal && pal.right) || '#dfd6be';
+      const stroke = (pal && pal.stroke) || 'rgba(61,61,61,0.52)';
+      const sw = (pal && pal.sw) || 0.9;
+      const dash = pal && pal.dash;
+
+      [
+        {
+          pts: [
+            isoPt(ox, oy, u, v + dv, z + dz, s),
+            isoPt(ox, oy, u + du, v + dv, z + dz, s),
+            isoPt(ox, oy, u + du, v + dv, z, s),
+            isoPt(ox, oy, u, v + dv, z, s),
+          ],
+          fill: leftFill,
+        },
+        {
+          pts: [
+            isoPt(ox, oy, u + du, v, z + dz, s),
+            isoPt(ox, oy, u + du, v + dv, z + dz, s),
+            isoPt(ox, oy, u + du, v + dv, z, s),
+            isoPt(ox, oy, u + du, v, z, s),
+          ],
+          fill: rightFill,
+        },
+        {
+          pts: [
+            isoPt(ox, oy, u, v, z + dz, s),
+            isoPt(ox, oy, u + du, v, z + dz, s),
+            isoPt(ox, oy, u + du, v + dv, z + dz, s),
+            isoPt(ox, oy, u, v + dv, z + dz, s),
+          ],
+          fill: topFill,
+        },
+      ].forEach((face) => {
+        const attrs = {
+          points: polyPts(face.pts),
+          fill: face.fill,
+          stroke,
+          'stroke-width': sw,
+          'stroke-linejoin': 'round',
+        };
+        if (dash) attrs['stroke-dasharray'] = dash;
+        svgEl('polygon', attrs, parent);
+      });
+    }
+
+    function drawIsoFan(parent, ox, oy, s, opts = {}) {
+      const zBase = opts.zBase || 0;
+      const strokeMain = opts.stroke || '#4a4a4a';
+      const accent = opts.accent || '#595959';
+
+      // Rear-right exhaust chute (drawn before casing)
+      drawIsoBox(parent, ox, oy, 0.55, -0.45, zBase + 1.25, 0.95, 0.55, 0.72, s, {
+        top: '#f7f2e2',
+        left: '#ebe4d0',
+        right: '#dfd6be',
+        stroke: strokeMain,
+        sw: 0.9,
+      });
+
+      // Mounting plinth
+      drawIsoBox(parent, ox, oy, 0, 0, zBase, 2.2, 2.0, 0.34, s, {
+        top: '#f7f2e2',
+        left: '#e6dec8',
+        right: '#d7ceb4',
+        stroke: strokeMain,
+        sw: 0.95,
+      });
+
+      // Volute housing
+      drawIsoBox(parent, ox, oy, 0.25, 0.1, zBase + 0.34, 1.7, 1.55, 1.72, s, {
+        top: '#fffbee',
+        left: '#f3ecd8',
+        right: '#e3dbc3',
+        stroke: strokeMain,
+        sw: 1.05,
+      });
+
+      // True isometric circular intake ring & blades on front-left face (v = 1.66)
+      const uc = 1.1;
+      const zc = zBase + 1.2;
+      const vf = 1.66;
+      const steps = 26;
+      const outerPts = [];
+      const innerPts = [];
+      for (let i = 0; i < steps; i++) {
+        const th = (Math.PI * 2 * i) / steps;
+        outerPts.push(isoPt(ox, oy, uc + 0.64 * Math.cos(th), vf, zc + 0.64 * Math.sin(th), s));
+        innerPts.push(isoPt(ox, oy, uc + 0.48 * Math.cos(th), vf, zc + 0.48 * Math.sin(th), s));
+      }
+      svgEl('polygon', { points: polyPts(outerPts), fill: '#fffbee', stroke: strokeMain, 'stroke-width': 1.05 }, parent);
+      svgEl('polygon', {
+        points: polyPts(innerPts),
+        fill: opts.stopped ? 'rgba(192,96,56,0.12)' : 'rgba(89,89,89,0.09)',
+        stroke: strokeMain,
+        'stroke-width': 0.85,
+      }, parent);
+
+      for (let b = 0; b < 4; b++) {
+        const a0 = b * (Math.PI / 2) + 0.25;
+        const a1 = a0 + 0.62;
+        const bPts = [
+          isoPt(ox, oy, uc + 0.12 * Math.cos(a0), vf, zc + 0.12 * Math.sin(a0), s),
+          isoPt(ox, oy, uc + 0.45 * Math.cos(a0 - 0.15), vf, zc + 0.45 * Math.sin(a0 - 0.15), s),
+          isoPt(ox, oy, uc + 0.45 * Math.cos(a1), vf, zc + 0.45 * Math.sin(a1), s),
+          isoPt(ox, oy, uc + 0.12 * Math.cos(a1), vf, zc + 0.12 * Math.sin(a1), s),
+        ];
+        svgEl('polygon', {
+          points: polyPts(bPts),
+          fill: opts.stopped ? 'rgba(192,96,56,0.28)' : 'rgba(89,89,89,0.22)',
+          stroke: accent,
+          'stroke-width': 0.75,
+        }, parent);
+      }
+
+      const hubPts = [];
+      for (let h = 0; h < 14; h++) {
+        const ah = (Math.PI * 2 * h) / 14;
+        hubPts.push(isoPt(ox, oy, uc + 0.13 * Math.cos(ah), vf, zc + 0.13 * Math.sin(ah), s));
+      }
+      svgEl('polygon', {
+        points: polyPts(hubPts),
+        fill: opts.stopped ? '#c06038' : '#595959',
+        stroke: '#3d3d3d',
+        'stroke-width': 0.7,
+      }, parent);
+    }
+
+    const isoLeft = document.getElementById('bcIsoLeft');
+    if (isoLeft) {
+      drawIsoBox(isoLeft, 152, 132, -0.4, -0.4, 0, 4.5, 3.3, 0.36, 19.2, {
+        top: '#f7f2e2',
+        left: '#e4dcc5',
+        right: '#d3cab0',
+        stroke: '#c06038',
+        sw: 0.95,
+      });
+      drawIsoFan(isoLeft, 152, 132, 19.2, { stroke: '#595959', accent: '#c06038', stopped: true, zBase: 0.36 });
+      drawIsoBox(isoLeft, 152, 132, 2.45, 0.35, 0.36, 1.2, 1.2, 3.8, 19.2, {
+        top: '#c06038',
+        left: '#a44f2c',
+        right: '#873f22',
+        stroke: '#692f17',
+        sw: 0.9,
+      });
+    }
+
+    const isoCenter = document.getElementById('bcIsoCenter');
+    if (isoCenter) {
+      drawIsoBox(isoCenter, 490, 140, -0.4, -0.3, 0, 3.4, 3.0, 0.36, 20, {
+        top: '#fffbee',
+        left: '#f7f2e2',
+        right: '#ebe4d0',
+        stroke: '#3d6b99',
+        sw: 1.05,
+        dash: '4 3',
+      });
+      drawIsoBox(isoCenter, 490, 140, 0.55, 0.45, 0.36, 1.5, 1.5, 1.4, 20, {
+        top: 'none',
+        left: 'none',
+        right: 'none',
+        stroke: '#3d6b99',
+        sw: 1.1,
+        dash: '4 3',
+      });
+    }
+
+    const isoRight = document.getElementById('bcIsoRight');
+    if (isoRight) {
+      drawIsoBox(isoRight, 814, 128, -0.45, -0.45, 0, 4.6, 4.2, 0.36, 17.8, {
+        top: '#f7f2e2',
+        left: '#e6dec8',
+        right: '#d6ccb1',
+        stroke: '#88743e',
+        sw: 0.95,
+      });
+      [
+        { u: 0.2, v: 0.2, h: 1.45 },
+        { u: 2.1, v: 0.2, h: 1.45 },
+        { u: 0.2, v: 1.9, h: 1.45 },
+        { u: 2.1, v: 1.9, h: 1.45 },
+      ].forEach((b) => {
+        drawIsoBox(isoRight, 814, 128, b.u, b.v, 0.36, 1.4, 1.3, b.h, 17.8, {
+          top: '#b89b52',
+          left: '#99803f',
+          right: '#7e6830',
+          stroke: '#5c4b20',
+          sw: 0.85,
+        });
+      });
+    }
+
+    // Overview poles now trigger the shared full-slide .ex-dive panel in docs/case-deep-dive.js.
+  }
+
+  // -------------------------------------------------------------------------
+  // Slide 11: Stakeholder Perspectives (3 Personas + 5-Axis Spider + Deltaco)
+  // -------------------------------------------------------------------------
+  function initStakeholderSpider() {
+    const layout = document.getElementById('stakeholderSpiderLayout');
+    const svg = document.getElementById('stakeholderSpiderSvg');
+    if (!layout || !svg) return;
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const CX = 490;
+    const CY = 188;
+    const R_HUB = 28;
+    const R_MAX = 82;
+    const N_AXES = 5;
+
+    function svgEl(tag, attrs, parent) {
+      const node = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
+      }
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    function spiderPt(axisIdx, val1to5) {
+      const angle = (-90 + axisIdx * (360 / N_AXES)) * (Math.PI / 180);
+      const r = R_HUB + (val1to5 / 5) * (R_MAX - R_HUB);
+      return [+(CX + r * Math.cos(angle)).toFixed(1), +(CY + r * Math.sin(angle)).toFixed(1)];
+    }
+
+    const webHost = document.getElementById('shWebRings');
+    if (webHost) {
+      for (let lv = 1; lv <= 5; lv++) {
+        const ringPts = [];
+        for (let a = 0; a < N_AXES; a++) {
+          ringPts.push(spiderPt(a, lv).join(','));
+        }
+        svgEl(
+          'polygon',
+          {
+            points: ringPts.join(' '),
+            fill: lv === 5 ? '#fffbee' : 'none',
+            'fill-opacity': lv === 5 ? '0.65' : '0',
+            stroke: lv === 5 ? 'rgba(89,89,89,0.28)' : 'rgba(89,89,89,0.16)',
+            'stroke-width': lv === 5 ? '1.05' : '0.85',
+            'stroke-dasharray': lv === 5 ? 'none' : '2.5 3',
+          },
+          webHost
+        );
+      }
+
+      for (let k = 0; k < N_AXES; k++) {
+        const p0 = spiderPt(k, 0);
+        const p1 = spiderPt(k, 5);
+        svgEl(
+          'line',
+          {
+            x1: p0[0],
+            y1: p0[1],
+            x2: p1[0],
+            y2: p1[1],
+            stroke: 'rgba(89,89,89,0.34)',
+            'stroke-width': '1.05',
+          },
+          webHost
+        );
+      }
+    }
+
+    // 5 business dimensions: [Verfügbarkeit, Service-Marge, Diagnose & Fix, Wenig Fehlalarme, Vorlaufzeit & Planbarkeit]
+    const ROLES = {
+      kunde: {
+        accent: '#c06038',
+        diveId: 'sh-kunde',
+        label: 'Sandra Keller',
+        scores: [5, 1, 3, 2, 4],
+        caption: 'Sandra Keller (Rot): Verfügbarkeit 5/5 & Vorlaufzeit 4/5 — wenig Sensibilität für Marge (1/5)',
+      },
+      service: {
+        accent: '#88743e',
+        diveId: 'sh-service',
+        label: 'Marco Brunner',
+        scores: [3, 3, 5, 5, 5],
+        caption: 'Marco Brunner (Ocker): Diagnose, Fehlalarm-Schutz & Vorlaufzeit 5/5 — teilt Planbarkeit mit Sandra',
+      },
+      gl: {
+        accent: '#2b6f6b',
+        diveId: 'sh-gl',
+        label: 'Thomas Meier',
+        scores: [4, 5, 3, 4, 3],
+        caption: 'Thomas Meier (Teal): Service-Marge 5/5 — muss Sandras Uptime (4/5) & Marcos Effizienz (4/5) balancieren',
+      },
+    };
+
+    const polysHost = document.getElementById('shSpiderPolys');
+    if (polysHost) {
+      ['kunde', 'service', 'gl'].forEach((roleKey) => {
+        const role = ROLES[roleKey];
+        const g = svgEl(
+          'g',
+          {
+            class: 'sh-poly-group',
+            'data-dive': role.diveId,
+            'data-sh-role': roleKey,
+            role: 'button',
+            tabindex: '0',
+            'aria-label': `5-Achsen-Profil ${role.label} in Spider Map — Deep Dive öffnen`,
+          },
+          polysHost
+        );
+
+        const coords = role.scores.map((sc, idx) => spiderPt(idx, sc));
+        svgEl(
+          'polygon',
+          {
+            class: 'sh-poly-shape',
+            points: coords.map((c) => `${c[0]},${c[1]}`).join(' '),
+            fill: role.accent,
+            stroke: role.accent,
+            'stroke-linejoin': 'round',
+          },
+          g
+        );
+
+        coords.forEach((c, idx) => {
+          svgEl(
+            'circle',
+            {
+              cx: c[0],
+              cy: c[1],
+              r: role.scores[idx] === 5 ? '3.2' : '2.3',
+              fill: role.accent,
+            },
+            g
+          );
+        });
+      });
+    }
+
+    const stage = layout.querySelector('.sh-stage');
+    const nodes = Array.from(svg.querySelectorAll('.sh-node[data-sh-role]'));
+    const polys = Array.from(svg.querySelectorAll('.sh-poly-group[data-sh-role]'));
+    const captionEl = document.getElementById('shSpiderCaption');
+    const defaultCap = '5 Ziel-Dimensionen im Vergleich — Gemeinsamkeiten & Konflikte auf einen Blick';
+
+    let hoveredRole = null;
+
+    function applyHoverFocus() {
+      svg.classList.toggle('has-emphasis', Boolean(hoveredRole));
+      nodes.forEach((n) => {
+        n.classList.toggle('is-hovered', hoveredRole === n.dataset.shRole);
+      });
+      polys.forEach((p) => {
+        p.classList.toggle('is-emphasized', hoveredRole === p.dataset.shRole);
+      });
+      if (captionEl) {
+        if (hoveredRole && ROLES[hoveredRole]) {
+          captionEl.textContent = ROLES[hoveredRole].caption;
+          captionEl.setAttribute('fill', ROLES[hoveredRole].accent);
+        } else {
+          captionEl.textContent = defaultCap;
+          captionEl.setAttribute('fill', '#8a867a');
+        }
+      }
+    }
+
+    // Hover highlights the person and polygon; clicks / Enter / Space bubble to case-deep-dive.js.
+    nodes.concat(polys).forEach((elItem) => {
+      const r = elItem.dataset.shRole;
+      elItem.addEventListener('mouseenter', () => {
+        hoveredRole = r;
+        applyHoverFocus();
+      });
+      elItem.addEventListener('mouseleave', () => {
+        if (hoveredRole === r) hoveredRole = null;
+        applyHoverFocus();
+      });
+    });
+
+    if (stage) {
+      stage.addEventListener('mouseleave', () => {
+        hoveredRole = null;
+        applyHoverFocus();
+      });
+    }
+  }
+
+  // -------------------------------------------------------------------------
   // Slide 4: Fokus Schweiz (Interactive Swiss Map + Single-Company Spotlight)
   // -------------------------------------------------------------------------
   function initSwissMapSpotlight() {
@@ -3556,6 +3973,8 @@ def _execute_crisp_cell(code_str, rows_json):
 
   // Initial modular section setup, layout & render
   initCrispCycle();
+  initBusinessCaseDilemma();
+  initStakeholderSpider();
   initSwissMapSpotlight();
   initServiceTiers();
   initModularSections();

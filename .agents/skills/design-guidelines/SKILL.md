@@ -75,6 +75,7 @@ Never invent rounded gradient pills or ad-hoc button styles when an existing dec
 ## 4. Folder Tabs & In-Slide Deep Dives
 
 - **Top Deck / Lab Tabs (`.stage-step-btn`, `.lab-substep-btn`, `.ex-dive-tab`, `.folder-tab`):** Bottom-anchored index tabs with a `45°` chamfered top-right corner (`--tab-cut: 10px`) and solid bottom `::before` bridge into the active surface (`--tab-surface`).
+- **Circular Avatar Badges in Active Deep-Dive Tabs (`.ex-tab-logo--avatar` + `.ex-tab-label`):** When a full-slide deep dive represents personas instead of company logos, pair a `24×24` circular `.ex-tab-logo--avatar` (`border-radius: 50%`, `object-fit: cover`, `1 px` `--border`, `--bg` fill) beside a stacked `.ex-tab-label` (`<strong class="ex-tab-title">` + `<span class="ex-tab-sub">`).
 - Follow `.agents/skills/in-slide-deep-dive/SKILL.md` for overview → folder-tab deep dives.
 
 ---
@@ -87,10 +88,19 @@ Never invent rounded gradient pills or ad-hoc button styles when an existing dec
 
 ---
 
-## 6. SVG Diagrams & Flow Arrows
+## 6. SVG Diagrams, Flow Arrows & Warm Swiss Isometric Style
 
 - Match the editorial warmth (`#fffbee` / `#595959`) — avoid default Microsoft/PowerPoint saturated blues and greys.
 - Keep circular process arcs mathematically concentric around a single center (`A r r ...`), use sculpted arrowheads (`M 1.5 2 L 10 6 L 1.5 10 L 3.8 6 Z`), maintain crisp gaps around box borders and pills, and avoid heavy overlapping strokes behind labels.
+- **Warm Swiss `30°` Isometric Standard (e.g. Slide 10 `.bc-dilemma-svg`):**
+  - Use exact `30°` isometric projection (`cos 30° = 0.8660254`, `sin 30° = 0.5`) rendered back-to-front (painter's order).
+  - Shade structural faces strictly with warm cream/parchment tiers: top highlight `#fffbee`, primary top `#f7f2e2`, left-front face `#ebe4d0` / `#e6dec8`, right-front face `#dfd6be` / `#d6ccb1`, and `#3d3d3d` / `#595959` precision strokes (`0.85–1.05 px`, `stroke-linejoin="round"`).
+  - Reserve saturated muted accents (`--c-temp: #c06038`, `--c-snd: #b89b52/#88743e`, `--c-vib: #2b6f6b`, `--c-press: #3d6b99`) for semantic cost pillars, fault highlights, sensor chips, or status beacons; use crisp `#3d6b99` dashed wireframe geometry (`stroke-dasharray="4 3"`) for open/unknown problem-space targets.
+  - Anchor interactive isometric scenes cleanly above Arduino-styled clickable SVG callout plaques (`.bc-dilemma-plate`: `rx="2"`, `#fffbee`, `1 px` border, `4 px` left accent strip; `:hover`/`.is-selected` shifts to `#f7f2e2` + `#3d3d3d` stroke `1.75 px` and subtle `translateY(-3px)` lift, dimming unselected stages to `opacity: 0.35`).
+- **Multi-Profile Spider Map (Hollow Center Halo) & Editorial Persona Portraits (e.g. Slide 11 `.sh-svg`):**
+  - Overlay multiple stakeholder profiles simultaneously on a `5`-axis concentric pentagon web (`fill-opacity: 0.09`, `stroke-width: 1.75 px` at rest; `:hover` / `.is-emphasized` rises to `fill-opacity: 0.24`, `stroke-width: 2.75 px` while non-focused profiles fade to `opacity: 0.16`).
+  - Keep a `#fffbee` circular center halo (`r = 28 px`, `1 px solid rgba(89, 89, 89, 0.28)`) so radial spokes start outside an inset isometric asset (`deltaco-ft-532.svg`) without overlapping strokes.
+  - Pair each persona with a `46×46` circular editorial `.svg` portrait (`#f7f2e2` fill + `1.6 px` domain-accent ring) inside `.sh-node` Arduino plaques stored under `docs/assets/slides/<slide-slug>/`.
 - Verify every new or modified diagram visually in both Normal Mode and Presentation Mode (`P`) at `1280×800` and `1920×1080`.
 
 ---
