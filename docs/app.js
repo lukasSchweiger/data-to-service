@@ -2961,6 +2961,193 @@ def _execute_crisp_cell(code_str, rows_json):
   }, 100);
 
   // -------------------------------------------------------------------------
+  // Slide 9: CRISP-DM & CRISP-ML(Q) Interactive Cycle (Option 3B)
+  // -------------------------------------------------------------------------
+  function initCrispCycle() {
+    const layout = document.getElementById('crispCycleLayout');
+    const drawer = document.getElementById('crispCycleDrawer');
+    if (!layout || !drawer) return;
+
+    const panel = layout.closest('.stage-step-panel');
+    const stage = layout.querySelector('.crisp-cycle-stage');
+    const nodes = Array.from(layout.querySelectorAll('.crisp-phase-node[data-crisp-phase]'));
+    const closeBtn = document.getElementById('crispDrawerClose');
+    const kickerEl = document.getElementById('crispDrawerKicker');
+    const titleEl = document.getElementById('crispDrawerTitle');
+    const taskLabelEl = document.getElementById('crispDrawerTaskLabel');
+    const taskEl = document.getElementById('crispDrawerTask');
+    const gateEl = document.getElementById('crispDrawerGate');
+
+    // Literature-grounded summaries (Wirth & Hipp, 2000; Studer et al., 2021)
+    const PHASES = {
+      business: {
+        kicker: 'Phase 01 · CRISP-DM',
+        color: '#2b6f6b',
+        title: 'Business Understanding',
+        taskLabel: 'Kernaufgabe (CRISP-DM)',
+        task: 'Fachliche Ziele und Rahmenbedingungen erfassen, in ein klar abgegrenztes Daten- oder ML-Problem übersetzen und Erfolgskriterien definieren.',
+        gate: 'Wirtschaftliche und technische Machbarkeit vorab prüfen sowie messbare Business- und Modell-Erfolgskriterien festlegen.',
+      },
+      data: {
+        kicker: 'Phase 02 · CRISP-DM',
+        color: '#3d6b99',
+        title: 'Data Understanding',
+        taskLabel: 'Kernaufgabe (CRISP-DM)',
+        task: 'Erste Datenbestände sammeln, explorativ beschreiben und auf Muster, Zusammenhänge sowie offensichtliche Lücken hin untersuchen.',
+        gate: 'Datenverfügbarkeit, Repräsentativität, Datenqualität und rechtliche Anforderungen systematisch verifizieren.',
+      },
+      prep: {
+        kicker: 'Phase 03 · CRISP-DM',
+        color: '#3d6b99',
+        title: 'Data Preparation',
+        taskLabel: 'Kernaufgabe (CRISP-DM)',
+        task: 'Rohdaten auswählen, bereinigen, transformieren und zu konsistenten Merkmalen (Features) für die Modellierung aufbereiten.',
+        gate: 'Reproduzierbare, versionierte Daten-Pipelines erstellen und Verzerrungen sowie Informationslecks (Data Leakage) ausschliessen.',
+      },
+      modeling: {
+        kicker: 'Phase 04 · CRISP-DM',
+        color: '#3d6b99',
+        title: 'Modeling',
+        taskLabel: 'Kernaufgabe (CRISP-DM)',
+        task: 'Geeignete Verfahren auswählen, trainieren und deren Parameter iterativ im Austausch mit der Datenvorbereitung abstimmen.',
+        gate: 'Mit einfachem Basismodell starten, Experimente lückenlos dokumentieren und gegen Überanpassung (Overfitting) absichern.',
+      },
+      evaluation: {
+        kicker: 'Phase 05 · CRISP-DM',
+        color: '#c06038',
+        title: 'Evaluation',
+        taskLabel: 'Kernaufgabe (CRISP-DM)',
+        task: 'Modellgüte systematisch gegen die ursprünglichen Geschäftsziele prüfen und über Freigabe oder Rücksprung entscheiden.',
+        gate: 'Auf unabhängigen Testdaten validieren sowie Robustheit, Erklärbarkeit und fachliche Risiken vor dem Produktivgang bewerten.',
+      },
+      deployment: {
+        kicker: 'Phase 06 · CRISP-DM',
+        color: '#c06038',
+        title: 'Deployment',
+        taskLabel: 'Kernaufgabe (CRISP-DM)',
+        task: 'Das geprüfte Modell verständlich aufbereiten und zuverlässig in operative Prozesse oder produktive Systeme integrieren.',
+        gate: 'Schrittweise einführen (z. B. Shadow- oder Pilotbetrieb), Zielhardware prüfen und klare Fallback-Mechanismen vorsehen.',
+      },
+      monitoring: {
+        kicker: 'Erweiterung · CRISP-ML(Q)',
+        color: '#c06038',
+        title: 'Monitoring & Maintenance',
+        taskLabel: 'Kernaufgabe (CRISP-ML(Q))',
+        task: 'Leistung des produktiven Modells fortlaufend überwachen, da sich reale Daten und Umweltbedingungen über die Zeit verändern.',
+        gate: 'Daten- und Konzeptdrift (Data/Concept Drift) früh erkennen und definierte Kriterien für gezieltes Neutraining auslösen.',
+      },
+    };
+
+    let selectedPhase = null;
+    let lastTrigger = null;
+
+    function isPanelVisible() {
+      if (!panel || !panel.classList.contains('is-active')) return false;
+      if (document.body.classList.contains('is-beamer-mode')) {
+        const sec = panel.closest('.section-block');
+        const stg = panel.closest('.section-stage');
+        if (sec && !sec.classList.contains('is-beamer-section')) return false;
+        if (stg && !stg.classList.contains('is-beamer-waypoint')) return false;
+      }
+      const r = layout.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
+    }
+
+    function syncNodeStates(key) {
+      nodes.forEach((n) => {
+        const active = key !== null && n.dataset.crispPhase === key;
+        n.classList.toggle('is-selected', active);
+        n.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function selectPhase(key, triggerEl) {
+      const info = PHASES[key];
+      if (!info) return;
+      selectedPhase = key;
+      if (triggerEl) lastTrigger = triggerEl;
+
+      drawer.style.setProperty('--crisp-accent', info.color);
+      drawer.setAttribute('aria-hidden', 'false');
+      if (kickerEl) kickerEl.textContent = info.kicker;
+      if (titleEl) titleEl.textContent = info.title;
+      if (taskLabelEl) taskLabelEl.textContent = info.taskLabel;
+      if (taskEl) taskEl.textContent = info.task;
+      if (gateEl) gateEl.textContent = info.gate;
+
+      layout.classList.add('has-selection');
+      if (panel) panel.classList.add('has-selection');
+      syncNodeStates(key);
+    }
+
+    function clearSelection({ restoreFocus = false } = {}) {
+      if (!selectedPhase) return;
+      const prev = selectedPhase;
+      selectedPhase = null;
+      layout.classList.remove('has-selection');
+      if (panel) panel.classList.remove('has-selection');
+      drawer.setAttribute('aria-hidden', 'true');
+      syncNodeStates(null);
+
+      if (!restoreFocus) return;
+      const target =
+        (lastTrigger && document.contains(lastTrigger) && lastTrigger) ||
+        layout.querySelector(`.crisp-phase-node[data-crisp-phase="${prev}"]`);
+      if (target) target.focus({ preventScroll: true });
+    }
+
+    function togglePhase(key, triggerEl) {
+      if (selectedPhase === key) {
+        clearSelection({ restoreFocus: false });
+      } else {
+        selectPhase(key, triggerEl);
+      }
+    }
+
+    layout.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.crisp-phase-node[data-crisp-phase]');
+      if (trigger && layout.contains(trigger)) {
+        togglePhase(trigger.dataset.crispPhase, trigger);
+        return;
+      }
+      if (stage && stage.contains(e.target) && !e.target.closest('.crisp-phase-node')) {
+        clearSelection({ restoreFocus: false });
+      }
+    });
+
+    layout.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const trigger = e.target.closest('.crisp-phase-node[data-crisp-phase]');
+      if (!trigger || !layout.contains(trigger)) return;
+      e.preventDefault();
+      togglePhase(trigger.dataset.crispPhase, trigger);
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => clearSelection({ restoreFocus: true }));
+    }
+
+    // Capture phase so Esc closes the drawer cleanly before exiting Presentation Mode
+    window.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key !== 'Escape' || !selectedPhase) return;
+        if (!isPanelVisible()) {
+          clearSelection({ restoreFocus: false });
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const popover = document.getElementById('citePopover');
+        if (popover && !popover.hidden) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        clearSelection({ restoreFocus: true });
+      },
+      true
+    );
+  }
+
+  // -------------------------------------------------------------------------
   // Slide 4: Fokus Schweiz (Interactive Swiss Map + Single-Company Spotlight)
   // -------------------------------------------------------------------------
   function initSwissMapSpotlight() {
@@ -3368,6 +3555,7 @@ def _execute_crisp_cell(code_str, rows_json):
   }
 
   // Initial modular section setup, layout & render
+  initCrispCycle();
   initSwissMapSpotlight();
   initServiceTiers();
   initModularSections();

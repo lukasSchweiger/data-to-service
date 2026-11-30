@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=75" />
+  <link rel="stylesheet" href="styles.css?v=77" />
 </head>
 <body>
   <div class="page-container">
@@ -1472,40 +1472,149 @@
             <div class="stage-panels orig-slide-panels">
               <!-- Slide 7: CRISP-DM & CRISP-ML(Q) -->
               <div class="stage-step-panel orig-slide-panel is-active" data-step="0" data-slide-tab="CRISP-DM &amp; ML(Q)">
-                <div>
-                  <h2 class="orig-slide-title">Datennutzung im Industriellen Service — CRISP-DM &amp; CRISP-ML(Q)</h2>
-                </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · Struktur-Backbone</span>
-                    <span class="skel-time-badge">~10 min</span>
+                <h2 class="orig-slide-title">CRISP-DM &amp; CRISP-ML(Q)</h2>
+
+                <div id="crispCycleLayout" class="crisp-cycle-layout">
+                  <div class="crisp-cycle-stage">
+                    <svg class="crisp-cycle-svg" viewBox="0 0 660 520" role="img" aria-label="Interaktiver CRISP-DM und CRISP-ML(Q) Prozesszyklus">
+                      <defs>
+                        <filter id="crispNodeShadow" x="-12%" y="-14%" width="124%" height="136%">
+                          <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5c523b" flood-opacity="0.11" />
+                        </filter>
+                        <linearGradient id="crispGradVib" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#eef6f4" />
+                          <stop offset="100%" stop-color="#e1eeeb" />
+                        </linearGradient>
+                        <linearGradient id="crispGradPress" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#eef4fa" />
+                          <stop offset="100%" stop-color="#e1ebf5" />
+                        </linearGradient>
+                        <linearGradient id="crispGradTemp" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#fbf1ec" />
+                          <stop offset="100%" stop-color="#f4e3da" />
+                        </linearGradient>
+                        <linearGradient id="crispGradData" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#e5dcc5" />
+                          <stop offset="32%" stop-color="#fffcf2" />
+                          <stop offset="72%" stop-color="#f3ebd6" />
+                          <stop offset="100%" stop-color="#dfd4b8" />
+                        </linearGradient>
+                        <marker id="crispArrowMuted" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+                          <path d="M 1.5 2 L 10 6 L 1.5 10 L 3.8 6 Z" fill="#746f63" />
+                        </marker>
+                        <marker id="crispArrowReturn" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+                          <path d="M 1.5 2 L 10 6 L 1.5 10 L 3.8 6 Z" fill="rgba(116, 111, 99, 0.72)" />
+                        </marker>
+                        <marker id="crispArrowTemp" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+                          <path d="M 1.5 2 L 10 6 L 1.5 10 L 3.8 6 Z" fill="#c06038" />
+                        </marker>
+                      </defs>
+
+                      <!-- Outer Clockwise Ring: R=242 centered at (330, 260) -->
+                      <g fill="none" stroke="rgba(89, 83, 70, 0.34)" stroke-width="3.4" stroke-linecap="round">
+                        <path d="M 344.4 18.4 A 242 242 0 0 1 571.6 245.6" />
+                        <path d="M 571.6 274.4 A 242 242 0 0 1 344.4 501.6" />
+                        <path d="M 315.6 501.6 A 242 242 0 0 1 88.4 274.4" />
+                        <path d="M 88.4 245.6 A 242 242 0 0 1 315.6 18.4" />
+                      </g>
+                      <g fill="rgba(89, 83, 70, 0.56)">
+                        <path d="M -7.5,-5.5 L 6,0 L -7.5,5.5 L -3.5,0 Z" transform="translate(330, 18)" />
+                        <path d="M -7.5,-5.5 L 6,0 L -7.5,5.5 L -3.5,0 Z" transform="translate(572, 260) rotate(90)" />
+                        <path d="M -7.5,-5.5 L 6,0 L -7.5,5.5 L -3.5,0 Z" transform="translate(330, 502) rotate(180)" />
+                        <path d="M -7.5,-5.5 L 6,0 L -7.5,5.5 L -3.5,0 Z" transform="translate(88, 260) rotate(270)" />
+                      </g>
+
+                      <!-- Center Data Cylinder (Centered strictly at cx=330, cy=260) -->
+                      <g id="crispDataCylinder" aria-label="Data">
+                        <ellipse cx="330" cy="279" rx="28" ry="7.2" fill="rgba(92, 82, 59, 0.12)" />
+                        <path d="M 303 232 L 303 274 A 27 8.5 0 0 0 357 274 L 357 232" fill="url(#crispGradData)" stroke="rgba(61, 61, 61, 0.36)" stroke-width="1.35" />
+                        <path d="M 303 246.5 A 27 8.5 0 0 0 357 246.5" fill="none" stroke="rgba(61, 61, 61, 0.22)" stroke-width="1.05" />
+                        <path d="M 303 260.5 A 27 8.5 0 0 0 357 260.5" fill="none" stroke="rgba(61, 61, 61, 0.22)" stroke-width="1.05" />
+                        <ellipse cx="330" cy="232" rx="27" ry="8.5" fill="#faf5e6" stroke="rgba(61, 61, 61, 0.4)" stroke-width="1.35" />
+                        <ellipse cx="330" cy="232" rx="23.5" ry="6" fill="none" stroke="rgba(255, 255, 255, 0.55)" stroke-width="0.9" />
+                        <text class="crisp-data-label" x="330" y="299">Data</text>
+                      </g>
+
+                      <!-- Concentric Circular Process Arrows (all sharing center 330, 260) -->
+                      <g fill="none" stroke-linecap="round">
+                        <!-- Business <-> Data Understanding (concentric r=140 / r=127) -->
+                        <path d="M 311.0 121.3 A 140 140 0 0 1 349.0 121.3" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
+                        <path d="M 349.0 134.4 A 127 127 0 0 0 311.0 134.4" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
+                        <!-- Data Understanding -> Data Preparation (concentric R=154) -->
+                        <path d="M 443.6 156.0 A 154 154 0 0 1 462.8 182.0" stroke="#746f63" stroke-width="2.4" marker-end="url(#crispArrowMuted)" />
+                        <!-- Data Preparation <-> Modeling (concentric r=148 / r=135) -->
+                        <path d="M 476.6 240.0 A 148 148 0 0 1 476.6 280.0" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
+                        <path d="M 463.5 280.0 A 135 135 0 0 0 463.5 240.0" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
+                        <!-- Modeling -> Evaluation (concentric R=154) -->
+                        <path d="M 462.8 338.0 A 154 154 0 0 1 400.0 397.2" stroke="#746f63" stroke-width="2.4" marker-end="url(#crispArrowMuted)" />
+                        <!-- Evaluation -> Deployment (concentric R=154) -->
+                        <path d="M 260.0 397.2 A 154 154 0 0 1 178.8 289.0" stroke="#746f63" stroke-width="2.4" marker-end="url(#crispArrowMuted)" />
+
+                        <!-- Evaluation -> Business Understanding (sole non-concentric interior feedback curve) -->
+                        <path d="M 344 385 C 398 318 396 226 294 156" stroke="rgba(116, 111, 99, 0.72)" stroke-width="2.1" marker-end="url(#crispArrowReturn)" />
+
+                        <!-- CRISP-ML(Q) Monitoring & Drift Loop (concentric R=154 split cleanly around pill) -->
+                        <path d="M 178.8 231.0 A 154 154 0 0 1 185.2 207.5" stroke="#c06038" stroke-width="2.1" stroke-dasharray="4 3.5" />
+                        <path d="M 198.7 179.5 A 154 154 0 0 1 216.4 156.0" stroke="#c06038" stroke-width="2.1" stroke-dasharray="4 3.5" marker-end="url(#crispArrowTemp)" />
+                      </g>
+
+                      <g class="crisp-phase-node" data-crisp-phase="monitoring" tabindex="0" role="button" aria-pressed="false" aria-label="Monitoring und Maintenance (CRISP-ML(Q))">
+                        <rect class="crisp-node-rect" x="125" y="181.5" width="132" height="24" rx="12" fill="#fffbee" stroke="#c06038" stroke-width="1.35" filter="url(#crispNodeShadow)" />
+                        <text class="crisp-mon-pill-text" x="191" y="197">Monitoring &amp; Drift</text>
+                      </g>
+
+                      <!-- 6 CRISP-DM Phase Nodes (Symmetrically aligned around R=154) -->
+                      <g class="crisp-phase-node" data-crisp-phase="business" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 1: Business Understanding">
+                        <rect class="crisp-node-rect" x="176" y="104" width="128" height="46" rx="8" fill="url(#crispGradVib)" stroke="#2b6f6b" stroke-width="1.5" filter="url(#crispNodeShadow)" />
+                        <text class="crisp-node-label" x="240" y="124">Business</text>
+                        <text class="crisp-node-label" x="240" y="140">Understanding</text>
+                      </g>
+                      <g class="crisp-phase-node" data-crisp-phase="data" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 2: Data Understanding">
+                        <rect class="crisp-node-rect" x="356" y="104" width="128" height="46" rx="8" fill="url(#crispGradPress)" stroke="#3d6b99" stroke-width="1.5" filter="url(#crispNodeShadow)" />
+                        <text class="crisp-node-label" x="420" y="124">Data</text>
+                        <text class="crisp-node-label" x="420" y="140">Understanding</text>
+                      </g>
+                      <g class="crisp-phase-node" data-crisp-phase="prep" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 3: Data Preparation">
+                        <rect class="crisp-node-rect" x="408" y="188" width="128" height="46" rx="8" fill="url(#crispGradPress)" stroke="#3d6b99" stroke-width="1.5" filter="url(#crispNodeShadow)" />
+                        <text class="crisp-node-label" x="472" y="208">Data</text>
+                        <text class="crisp-node-label" x="472" y="224">Preparation</text>
+                      </g>
+                      <g class="crisp-phase-node" data-crisp-phase="modeling" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 4: Modeling">
+                        <rect class="crisp-node-rect" x="408" y="286" width="128" height="46" rx="8" fill="url(#crispGradPress)" stroke="#3d6b99" stroke-width="1.5" filter="url(#crispNodeShadow)" />
+                        <text class="crisp-node-label" x="472" y="314">Modeling</text>
+                      </g>
+                      <g class="crisp-phase-node" data-crisp-phase="evaluation" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 5: Evaluation">
+                        <rect class="crisp-node-rect" x="266" y="391" width="128" height="46" rx="8" fill="url(#crispGradTemp)" stroke="#c06038" stroke-width="1.5" filter="url(#crispNodeShadow)" />
+                        <text class="crisp-node-label" x="330" y="419">Evaluation</text>
+                      </g>
+                      <g class="crisp-phase-node" data-crisp-phase="deployment" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 6: Deployment">
+                        <rect class="crisp-node-rect" x="112" y="237" width="128" height="46" rx="8" fill="url(#crispGradTemp)" stroke="#c06038" stroke-width="1.5" filter="url(#crispNodeShadow)" />
+                        <text class="crisp-node-label" x="176" y="265">Deployment</text>
+                      </g>
+                    </svg>
                   </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Lernziel</span>
-                      <ul class="skel-list">
-                        <li><strong>CRISP-DM als roter Faden:</strong> Die sechs Phasen strukturieren den gesamten Tag — von Business Understanding bis Deployment.</li>
-                        <li><strong>Warum CRISP-ML(Q) heute dazugehört:</strong> Im laufenden Industrieservice endet das Projekt nicht beim Go-Live; Quality Gates sowie Drift-Monitoring schliessen den Kreis.</li>
-                        <li><strong>Brücke zu Servitization:</strong> Erst das Zusammenspiel aus Service-Ziel und Datenprozess macht Advanced Services kalkulierbar.</li>
-                      </ul>
-                    </div>
-                    <div class="skel-widget-box">
+
+                  <aside id="crispCycleDrawer" class="crisp-cycle-drawer" aria-live="polite" aria-hidden="true">
+                    <div class="crisp-ins-head">
                       <div>
-                        <span class="skel-card-label">Geplante Interaktion (aus sse.lukasschweiger.ch)</span>
-                        <h3 class="skel-widget-title">Interaktiver 6-Phasen-CRISP-DM-Zyklus + CRISP-ML(Q) Quality Gates</h3>
-                        <p class="skel-widget-desc">Klickbarer 3×2-Prozesszyklus mit PdM-Leitfragen je Phase, direktem Sprung in die Ziel-Sektion und zuschaltbarem CRISP-ML(Q) Drift-/Monitoring-Layer nach dem Deployment.</p>
+                        <span id="crispDrawerKicker" class="crisp-ins-kicker"></span>
+                        <h3 id="crispDrawerTitle" class="crisp-ins-title"></h3>
                       </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">1. Business</span>
-                        <span class="skel-pill">2. Data</span>
-                        <span class="skel-pill">3. Prep</span>
-                        <span class="skel-pill">4. Modeling</span>
-                        <span class="skel-pill">5. Eval</span>
-                        <span class="skel-pill">6. Deploy + Drift</span>
-                      </div>
+                      <button id="crispDrawerClose" class="crisp-close-btn" type="button" aria-label="Phaseninfo schliessen">×</button>
                     </div>
-                  </div>
+                    <div class="crisp-ins-row">
+                      <span id="crispDrawerTaskLabel" class="crisp-ins-label">Kernaufgabe (CRISP-DM)</span>
+                      <p id="crispDrawerTask" class="crisp-ins-text"></p>
+                    </div>
+                    <div class="crisp-ins-row">
+                      <span class="crisp-ins-label">Qualitätssicherung · CRISP-ML(Q)</span>
+                      <p id="crispDrawerGate" class="crisp-ins-text"></p>
+                    </div>
+                  </aside>
                 </div>
+
+                <p class="ex-dive-hint">Phase anklicken für Kernaufgabe &amp; Quality Gate</p>
+
                 <div class="orig-slide-footer">
                   <span class="orig-slide-citation">
                     <span data-cite="wirth2000crisp"></span> · <span data-cite="studer2021crispmlq"></span>
@@ -2778,7 +2887,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=28"></script>
+  <script src="app.js?v=30"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>
