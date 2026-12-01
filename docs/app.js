@@ -2607,7 +2607,12 @@ def _execute_crisp_cell(code_str, rows_json):
       updateHudUI();
     }
 
-    function navigateToStop(index, forceScroll = false) {
+    function getActivePanelForStop(stop) {
+      if (!stop || stop.type !== 'stage' || !stop.sectionEl) return null;
+      return stop.sectionEl.querySelector(`.stage-step-panel[data-step="${stop.stepIndex}"]`);
+    }
+
+    function navigateToStop(index, forceScroll = false, dir = 0) {
       if (stops.length === 0) return;
       const clamped = Math.max(0, Math.min(stops.length - 1, index));
       const stop = stops[clamped];
@@ -2615,6 +2620,10 @@ def _execute_crisp_cell(code_str, rows_json):
 
       if (stop.type === 'stage') {
         setStageStep(stop.sectionEl, stop.stepIndex);
+        const nextPanel = getActivePanelForStop(stop);
+        if (isBeamerMode && nextPanel && nextPanel._revealCtrl && dir !== 0) {
+          nextPanel._revealCtrl.setStep(dir > 0 ? 0 : nextPanel._revealCtrl.max);
+        }
       } else if (stop.type === 'lab') {
         setLabStep(stop.sectionEl, stop.labStepIndex || 0);
       }
@@ -2642,15 +2651,37 @@ def _execute_crisp_cell(code_str, rows_json):
 
     function goNextStop() {
       closeCitePopover();
+      if (isBeamerMode) {
+        const activePanel = getActivePanelForStop(stops[currentStopIndex]);
+        if (
+          activePanel &&
+          !activePanel.classList.contains('is-diving') &&
+          activePanel._revealCtrl &&
+          activePanel._revealCtrl.advance()
+        ) {
+          return;
+        }
+      }
       if (currentStopIndex < stops.length - 1) {
-        navigateToStop(currentStopIndex + 1, false);
+        navigateToStop(currentStopIndex + 1, false, 1);
       }
     }
 
     function goPrevStop() {
       closeCitePopover();
+      if (isBeamerMode) {
+        const activePanel = getActivePanelForStop(stops[currentStopIndex]);
+        if (
+          activePanel &&
+          !activePanel.classList.contains('is-diving') &&
+          activePanel._revealCtrl &&
+          activePanel._revealCtrl.retreat()
+        ) {
+          return;
+        }
+      }
       if (currentStopIndex > 0) {
-        navigateToStop(currentStopIndex - 1, false);
+        navigateToStop(currentStopIndex - 1, false, -1);
       }
     }
 
@@ -3716,7 +3747,61 @@ def _execute_crisp_cell(code_str, rows_json):
     });
   }
 
+  // -------------------------------------------------------------------------
+  // Slide 12 (and any [data-reveal-steps] slide): Progressive Click Reveal
+  // -------------------------------------------------------------------------
+  function initSlideStepReveals() {
+    document.querySelectorAll('.stage-step-panel[data-reveal-steps]').forEach((panel) => {
+      const max = Number(panel.dataset.revealSteps || 0);
+      if (max <= 0) return;
+
+      const items = Array.from(panel.querySelectorAll('[data-reveal-step]'));
+      const layout = panel.querySelector('.ex-dive-overview');
+      let step = max;
+
+      function setStep(next) {
+        step = Math.max(0, Math.min(max, next));
+        items.forEach((el) => {
+          const req = Number(el.dataset.revealStep || 1);
+          const hidden = req > step;
+          el.classList.toggle('is-hidden-step', hidden);
+          el.setAttribute('aria-hidden', String(hidden));
+        });
+      }
+
+      function advance() {
+        if (step >= max) return false;
+        setStep(step + 1);
+        return true;
+      }
+
+      function retreat() {
+        if (step <= 0) return false;
+        setStep(step - 1);
+        return true;
+      }
+
+      if (layout) {
+        layout.addEventListener('click', (e) => {
+          if (e.target.closest('[data-dive], button, a')) return;
+          if (step < max) setStep(step + 1);
+        });
+      }
+
+      panel._revealCtrl = {
+        getStep: () => step,
+        setStep,
+        max,
+        advance,
+        retreat,
+      };
+
+      setStep(max);
+    });
+  }
+
   // Initial modular section setup, layout & render
+  initSlideStepReveals();
   initBusinessCaseDilemma();
   initStakeholderSpider();
   initSwissMapSpotlight();

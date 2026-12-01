@@ -83,8 +83,9 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 - **Frage:** Welche Metrik zählt für Marco Brunner (*First-Time-Fix*, *wenig Blindfahrten*) im Vergleich zu Sandra Keller (*Null Ausfallstunden*) und Thomas Meier (*Netto-Service-Marge in CHF*)?
 
 ### 12 · Wartung — Maintenance Strategien (`wartung`)
-- **Kernbotschaft:** Einordnung von *Reactive*, *Preventive (Age-based)*, *Condition-based* und *Predictive Maintenance* (sowie *Opportunistic* / nicht-ideale Wartung).
-- **Brücke:** Ab *Intermediate/Advanced Service* genügt kein starres Zeitintervall mehr – der Wechsel auf Condition/Predictive entscheidet über Kosten und Marge.
+- **Klick:** Im Presentation Mode startet die P-F-Kurve leer bei **Stufe `0/4`** (nur *Deltaco FT-532* + Zustandskurve) und baut die Komplexitätsstufen **`1 → 2 → 3 → 4`** (`Reactive` → `Preventive` → `Condition-based` → `Predictive`) mit jedem Klick / `→` nacheinander auf (im Normalmodus standardmässig vollständig sichtbar; wenn unter `4/4`, baut auch ein Klick ins leere Diagramm die nächste Stufe auf). Klick auf eine beliebige Plakette (`1`–`4`) öffnet den Vollbild-Deep-Dive inklusive **5. Tab `Praxis-Nuance` (`Opportunistic & nicht-ideal`)**.
+- **Kernbotschaft:** Höhere technische Komplexität (`1 → 4`) und höherer Datenbedarf verlängern direkt die nutzbare Vorlaufzeit (`F → P`) — genau diese Vorlaufzeit entscheidet, ob der Field Service noch reagieren kann, ohne dass Blindfahrten oder Pönalen die Marge fressen.
+- **Brücke:** Ab *Intermediate/Advanced Service* genügt kein starres Zeitintervall mehr – der Wechsel auf Condition/Predictive entscheidet über Kosten und Marge. Damit stehen Ziel und Wartungslogik fest → Pause → ab Block 03 klären wir, welche Sensorsignale am realen *Deltaco FT-532* Punkt `P` tatsächlich sichtbar machen.
 
 ## 10.50 – 11.00 | Pause
 
