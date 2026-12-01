@@ -35,6 +35,18 @@ Whenever a slide in `docs/index.html` includes photos, portraits, logos, icons, 
 3. **Folder provenance:** Create `docs/assets/slides/<slide-slug>/README.md` with a `File` + `Source / License` table (e.g., `Own Photo`, `Own SVG`, `Nominative Case-Study Logo`).
 4. **Master index:** Register the folder in the `Current Slide Folders` table in `docs/assets/slides/README.md`.
 
+## Visual Design System & Component Guidelines
+
+Whenever creating or editing slides, UI components, SVG diagrams, or **design-option previews (`__*-options.html`)**, **activate `.agents/skills/design-guidelines/SKILL.md`** and strictly follow the page's unified design language:
+
+1. **Info Boxes & Diagram Callout Nodes (Arduino Standard):** Every info box (HTML cards/drawers using `.info-box` or `.board-callout-card`, and SVG nodes) MUST use the **interactive Arduino board style** — `#fffbee` (`var(--bg)`) page background fill, `1px solid rgba(89, 89, 89, 0.28)` border, `4px` colored left accent strip (`--c-vib`, `--c-press`, `--c-temp`, etc.), and crisp `2px` radius; hover/active states shift to `#f7f2e2` (`var(--bg-subtle)`) with `#3d3d3d` (`var(--text-strong)`) border. Avoid pastel fills inside boxes.
+2. **Buttons & Controls:** Reuse the deck's rectangular monospace `.btn`, `.btn-beamer`, `.btn-pill`, and minimal close buttons (`×` / `✕ Übersicht`).
+3. **Folder Tabs:** Reuse the `45°` chamfered folder tabs (`.stage-step-btn`, `.lab-substep-btn`, `.ex-dive-tab`, `.folder-tab`) with seamless `::before` bottom bridge.
+4. **Slide Headers & Interactive Hints (Section 01 Standard):** Keep `<h2 class="orig-slide-title">` clean with no inline hint beside it; place `<p class="ex-dive-hint">...</p>` centered directly above `.orig-slide-footer` and toggle `.has-selection` on the slide panel so the hint hides while details are open.
+5. **Design Options Rule:** When asked to create multiple visual options, keep every option faithful to these rules (explore layout, flow, and interaction — never break the component style).
+6. **Language:** Always use Swiss German orthography (`ss`, never `ß`).
+7. **New / Undocumented Elements:** Whenever you add a new UI element or visual pattern to the page that is not yet documented in `design-guidelines`, document its exact style in `.agents/skills/design-guidelines/SKILL.md` and **explicitly tell the user in your reply** that it has been added in that style.
+
 ## Reusable In-Slide Deep-Dive Pattern
 
 - **Activate `.agents/skills/in-slide-deep-dive/SKILL.md`** whenever adding interactive drill-down / deep-dive views to a slide in `docs/index.html`, so new slides reuse `docs/case-deep-dive.js`, the chamfered folder-tab UI, active-tab headers, footer citations, and presenter keyboard navigation consistently.

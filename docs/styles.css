@@ -2563,6 +2563,21 @@ body.is-beamer-mode .orig-ex-row {
   height: 20px;
 }
 
+.ex-tab-logo--avatar {
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.ex-tab-label {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
 .ex-tab-title {
   font-size: 0.86rem;
   font-weight: 700;
@@ -5498,6 +5513,687 @@ body.is-beamer-mode .skel-widget-box {
 @media (max-width: 820px) {
   .einstieg-layout,
   .skel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reusable Info Box Primitive (Arduino Callout Card Standard)
+   -------------------------------------------------------------------------- */
+.info-box {
+  background: var(--bg);
+  border: 1px solid rgba(89, 89, 89, 0.28);
+  border-left: 4px solid var(--info-accent, var(--c-vib));
+  border-radius: 2px;
+  padding: 0.85rem 1.05rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.info-box--interactive:hover,
+.info-box--interactive.is-active {
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+  border-left-color: var(--info-accent, var(--c-vib));
+}
+
+/* --------------------------------------------------------------------------
+   Slide 9: CRISP-DM & CRISP-ML(Q) Overview + Full-Slide Deep Dive
+   -------------------------------------------------------------------------- */
+.crisp-cycle-layout {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.crisp-cycle-stage {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crisp-cycle-svg {
+  width: auto;
+  max-width: 100%;
+  max-height: 465px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.crisp-cycle-svg text {
+  font-family: var(--font-sans);
+}
+
+.crisp-node-label {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--text-strong);
+  text-anchor: middle;
+}
+
+.crisp-data-label {
+  font-family: var(--font-mono) !important;
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--text-strong);
+  text-anchor: middle;
+}
+
+.crisp-mon-pill-text {
+  font-family: var(--font-mono) !important;
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--c-temp);
+  text-anchor: middle;
+}
+
+.crisp-phase-node {
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.18s ease;
+}
+
+.crisp-phase-node .crisp-node-rect {
+  fill: #fffbee;
+  stroke: rgba(89, 89, 89, 0.28);
+  stroke-width: 1;
+  transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+}
+
+.crisp-phase-node:hover .crisp-node-rect,
+.crisp-phase-node:focus-visible .crisp-node-rect {
+  fill: #f7f2e2;
+  stroke: #3d3d3d;
+  stroke-width: 1.75;
+}
+
+.crisp-phase-node:hover,
+.crisp-phase-node:focus-visible {
+  transform: translateY(-2px);
+}
+
+.crisp-dive-bar {
+  flex-wrap: nowrap;
+  gap: 0.4rem 0.5rem;
+}
+
+.crisp-dive-bar .ex-dive-close {
+  flex: 0 0 auto;
+}
+
+.crisp-dive-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 0.2rem;
+}
+
+.crisp-dive-tabs .ex-dive-tab {
+  --tab-cut: 7px;
+  font-size: 0.67rem;
+  padding: 0.38rem 0.6rem 0.36rem 0.48rem;
+}
+
+.crisp-dive-tabs .ex-dive-tab.is-active {
+  padding: 0.42rem 0.85rem calc(0.42rem + 1px) 0.64rem;
+}
+
+@media (max-width: 780px) {
+  .crisp-dive-bar {
+    flex-wrap: wrap;
+  }
+  .crisp-dive-tabs {
+    flex-wrap: wrap;
+  }
+}
+
+.crisp-dd-lead {
+  border-left-color: var(--crisp-accent, var(--c-vib));
+  padding: 0.85rem 1.15rem;
+  gap: 0.35rem;
+}
+
+.crisp-dd-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crisp-accent, var(--c-vib));
+}
+
+.crisp-dd-title {
+  margin: 0;
+  font-size: clamp(1.06rem, 1.45vw, 1.26rem);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.24;
+}
+
+.crisp-dd-sub {
+  margin: 0.1rem 0 0;
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+  color: var(--text-muted);
+  line-height: 1.42;
+}
+
+.crisp-dd-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.4vw, 1rem);
+}
+
+.crisp-dd-card {
+  border-left-color: var(--crisp-accent, var(--c-vib));
+  padding: 0.85rem 1.05rem;
+  gap: 0.42rem;
+}
+
+.crisp-dd-text {
+  margin: 0;
+  font-size: clamp(0.86rem, 1.02vw, 0.95rem);
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.crisp-dd-table th,
+.crisp-dd-table td {
+  padding: 0.55rem 0.75rem;
+}
+
+body.is-beamer-mode .crisp-cycle-svg {
+  max-height: clamp(330px, 62vh, 560px);
+}
+
+@media (max-width: 820px) {
+  .crisp-dd-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Slide 10: Business Case Dilemma (Isometric 3-Pole Overview + Full Deep Dive)
+   -------------------------------------------------------------------------- */
+.bc-dilemma-layout {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.bc-dilemma-stage {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bc-dilemma-svg {
+  width: 100%;
+  max-height: 410px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.bc-dilemma-pole {
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.2s ease;
+}
+
+.bc-dilemma-pole .bc-dilemma-plate {
+  fill: #fffbee;
+  stroke: rgba(89, 89, 89, 0.28);
+  stroke-width: 1;
+  transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+}
+
+.bc-dilemma-pole:hover .bc-dilemma-plate,
+.bc-dilemma-pole:focus-visible .bc-dilemma-plate {
+  fill: #f7f2e2;
+  stroke: #3d3d3d;
+  stroke-width: 1.75;
+}
+
+.bc-dilemma-pole:hover,
+.bc-dilemma-pole:focus-visible {
+  transform: translateY(-3px);
+}
+
+.bc-dd-lead {
+  border-left-color: var(--bc-accent, var(--c-press));
+  padding: 0.85rem 1.15rem;
+  gap: 0.35rem;
+}
+
+.bc-dd-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bc-accent, var(--c-press));
+}
+
+.bc-dd-title {
+  margin: 0;
+  font-size: clamp(1.06rem, 1.45vw, 1.26rem);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.24;
+}
+
+.bc-dd-sub {
+  margin: 0.1rem 0 0;
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+  color: var(--text-muted);
+  line-height: 1.42;
+}
+
+.bc-dd-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.4vw, 1rem);
+}
+
+.bc-dd-card {
+  border-left-color: var(--bc-accent, var(--c-press));
+  padding: 0.85rem 1.05rem;
+  gap: 0.42rem;
+}
+
+.bc-dd-text {
+  margin: 0;
+  font-size: clamp(0.86rem, 1.02vw, 0.95rem);
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.bc-dd-table th,
+.bc-dd-table td {
+  padding: 0.55rem 0.75rem;
+}
+
+body.is-beamer-mode .bc-dilemma-svg {
+  max-height: clamp(330px, 60vh, 530px);
+}
+
+@media (max-width: 820px) {
+  .bc-dd-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Slide 11: Stakeholder Perspectives (3 Personas + 5-Axis Spider + Full Deep Dive)
+   -------------------------------------------------------------------------- */
+.sh-layout {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.sh-stage {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sh-svg {
+  width: 100%;
+  max-height: 425px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.sh-node {
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.2s ease;
+}
+
+.sh-node .sh-plate {
+  fill: #fffbee;
+  stroke: rgba(89, 89, 89, 0.28);
+  stroke-width: 1;
+  transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+}
+
+.sh-node:hover .sh-plate,
+.sh-node:focus-visible .sh-plate,
+.sh-node.is-hovered .sh-plate {
+  fill: #f7f2e2;
+  stroke: #3d3d3d;
+  stroke-width: 1.75;
+}
+
+.sh-node:hover,
+.sh-node:focus-visible {
+  transform: translateY(-3px);
+}
+
+.sh-poly-group {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.18s ease;
+}
+
+.sh-poly-shape {
+  fill-opacity: 0.09;
+  stroke-width: 1.75;
+  transition: fill-opacity 0.18s ease, stroke-width 0.18s ease;
+}
+
+.sh-poly-group.is-emphasized .sh-poly-shape {
+  fill-opacity: 0.24;
+  stroke-width: 2.75;
+}
+
+.sh-svg.has-emphasis .sh-poly-group:not(.is-emphasized) {
+  opacity: 0.16;
+}
+
+.sh-dd-grid {
+  display: grid;
+  grid-template-columns: minmax(275px, 0.9fr) minmax(0, 1.35fr);
+  gap: clamp(0.75rem, 1.5vw, 1.1rem);
+  align-items: stretch;
+}
+
+.sh-dd-profile {
+  border-left-color: var(--sh-accent, var(--c-temp));
+  padding: 0.9rem 1.05rem;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.sh-dd-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.sh-dd-avatar {
+  flex: 0 0 auto;
+  display: block;
+  width: 60px;
+  height: 60px;
+}
+
+.sh-dd-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sh-accent, var(--c-temp));
+}
+
+.sh-dd-title {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.04rem, 1.35vw, 1.2rem);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+
+.sh-dd-role {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.sh-dd-quote {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  background: var(--bg-subtle);
+  border-left: 2px solid var(--sh-accent, var(--c-temp));
+  font-size: clamp(0.84rem, 0.98vw, 0.92rem);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--text-strong);
+}
+
+.sh-dd-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.sh-dd-meter {
+  display: grid;
+  grid-template-columns: 7.4rem minmax(0, 1fr) 2.2rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.sh-dd-axis {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.sh-dd-bar {
+  position: relative;
+  height: 7px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.sh-dd-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--sh-accent, var(--c-temp));
+}
+
+.sh-dd-val {
+  text-align: right;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.sh-dd-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sh-dd-card {
+  flex: 1 1 0;
+  border-left-color: var(--sh-accent, var(--c-temp));
+  padding: 0.75rem 1.05rem;
+  gap: 0.32rem;
+  justify-content: center;
+}
+
+.sh-dd-text {
+  margin: 0;
+  font-size: clamp(0.84rem, 1vw, 0.93rem);
+  line-height: 1.44;
+  color: var(--text);
+}
+
+body.is-beamer-mode .sh-svg {
+  max-height: clamp(330px, 60vh, 540px);
+}
+
+@media (max-width: 860px) {
+  .sh-dd-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Slide 12: Maintenance Strategies (W1a P-F Curve + Step Reveal + Full Deep Dive)
+   -------------------------------------------------------------------------- */
+.wartung-pf-layout {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.wartung-pf-svg {
+  width: 100%;
+  max-height: 430px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.wartung-pf-svg [data-reveal-step] {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.wartung-pf-svg [data-reveal-step].is-hidden-step {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+}
+
+.wartung-pf-node {
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.18s ease;
+}
+
+.wartung-pf-node .w-plate {
+  fill: #fffbee;
+  stroke: rgba(89, 89, 89, 0.28);
+  stroke-width: 1;
+  transition: fill 0.16s ease, stroke 0.16s ease, stroke-width 0.16s ease;
+}
+
+.wartung-pf-node:hover .w-plate,
+.wartung-pf-node:focus-visible .w-plate {
+  fill: #f7f2e2;
+  stroke: #3d3d3d;
+  stroke-width: 1.75;
+}
+
+.wartung-pf-node:hover,
+.wartung-pf-node:focus-visible {
+  transform: translateY(-2px);
+}
+
+.wartung-dive-bar {
+  flex-wrap: nowrap;
+  gap: 0.4rem 0.5rem;
+}
+
+.wartung-dive-bar .ex-dive-close {
+  flex: 0 0 auto;
+}
+
+.wartung-dive-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 0.22rem;
+}
+
+.wartung-dive-tabs .ex-dive-tab {
+  --tab-cut: 7px;
+  font-size: 0.68rem;
+  padding: 0.4rem 0.66rem 0.38rem 0.52rem;
+}
+
+.wartung-dive-tabs .ex-dive-tab.is-active {
+  padding: 0.44rem 0.9rem calc(0.44rem + 1px) 0.68rem;
+}
+
+.wartung-dd-lead {
+  border-left-color: var(--w-accent, var(--c-vib));
+  padding: 0.85rem 1.15rem;
+  gap: 0.35rem;
+}
+
+.wartung-dd-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--w-accent, var(--c-vib));
+}
+
+.wartung-dd-title {
+  margin: 0;
+  font-size: clamp(1.06rem, 1.45vw, 1.26rem);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.24;
+}
+
+.wartung-dd-sub {
+  margin: 0.1rem 0 0;
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+  color: var(--text-muted);
+  line-height: 1.42;
+}
+
+.wartung-dd-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.4vw, 1rem);
+}
+
+.wartung-dd-card {
+  border-left-color: var(--w-accent, var(--c-vib));
+  padding: 0.85rem 1.05rem;
+  gap: 0.42rem;
+}
+
+.wartung-dd-text {
+  margin: 0;
+  font-size: clamp(0.86rem, 1.02vw, 0.95rem);
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.wartung-dd-table th,
+.wartung-dd-table td {
+  padding: 0.55rem 0.75rem;
+}
+
+body.is-beamer-mode .wartung-pf-svg {
+  max-height: clamp(350px, 64vh, 570px);
+}
+
+@media (max-width: 780px) {
+  .wartung-dive-bar,
+  .wartung-dive-tabs {
+    flex-wrap: wrap;
+  }
+  .wartung-dd-cols {
     grid-template-columns: 1fr;
   }
 }

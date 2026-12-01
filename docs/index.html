@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=75" />
+  <link rel="stylesheet" href="styles.css?v=86" />
 </head>
 <body>
   <div class="page-container">
@@ -1472,40 +1472,412 @@
             <div class="stage-panels orig-slide-panels">
               <!-- Slide 7: CRISP-DM & CRISP-ML(Q) -->
               <div class="stage-step-panel orig-slide-panel is-active" data-step="0" data-slide-tab="CRISP-DM &amp; ML(Q)">
-                <div>
-                  <h2 class="orig-slide-title">Datennutzung im Industriellen Service — CRISP-DM &amp; CRISP-ML(Q)</h2>
-                </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · Struktur-Backbone</span>
-                    <span class="skel-time-badge">~10 min</span>
+                <h2 class="orig-slide-title">CRISP-DM &amp; CRISP-ML(Q)</h2>
+
+                <div id="crispCycleLayout" class="ex-dive-overview crisp-cycle-layout">
+                  <div class="crisp-cycle-stage">
+                    <svg class="crisp-cycle-svg" viewBox="0 0 660 520" role="img" aria-label="Interaktiver CRISP-DM und CRISP-ML(Q) Prozesszyklus">
+                      <defs>
+                        <linearGradient id="crispGradData" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#e5dcc5" />
+                          <stop offset="32%" stop-color="#fffcf2" />
+                          <stop offset="72%" stop-color="#f3ebd6" />
+                          <stop offset="100%" stop-color="#dfd4b8" />
+                        </linearGradient>
+                        <marker id="crispArrowMuted" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+                          <path d="M 1.5 2 L 10 6 L 1.5 10 L 3.8 6 Z" fill="#746f63" />
+                        </marker>
+                        <marker id="crispArrowReturn" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+                          <path d="M 1.5 2 L 10 6 L 1.5 10 L 3.8 6 Z" fill="rgba(116, 111, 99, 0.72)" />
+                        </marker>
+                        <marker id="crispArrowTemp" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+                          <path d="M 1.5 2 L 10 6 L 1.5 10 L 3.8 6 Z" fill="#c06038" />
+                        </marker>
+                      </defs>
+
+                      <!-- Outer Clockwise Ring: R=242 centered at (330, 260) -->
+                      <g fill="none" stroke="rgba(89, 83, 70, 0.34)" stroke-width="3.4" stroke-linecap="round">
+                        <path d="M 344.4 18.4 A 242 242 0 0 1 571.6 245.6" />
+                        <path d="M 571.6 274.4 A 242 242 0 0 1 344.4 501.6" />
+                        <path d="M 315.6 501.6 A 242 242 0 0 1 88.4 274.4" />
+                        <path d="M 88.4 245.6 A 242 242 0 0 1 315.6 18.4" />
+                      </g>
+                      <g fill="rgba(89, 83, 70, 0.56)">
+                        <path d="M -7.5,-5.5 L 6,0 L -7.5,5.5 L -3.5,0 Z" transform="translate(330, 18)" />
+                        <path d="M -7.5,-5.5 L 6,0 L -7.5,5.5 L -3.5,0 Z" transform="translate(572, 260) rotate(90)" />
+                        <path d="M -7.5,-5.5 L 6,0 L -7.5,5.5 L -3.5,0 Z" transform="translate(330, 502) rotate(180)" />
+                        <path d="M -7.5,-5.5 L 6,0 L -7.5,5.5 L -3.5,0 Z" transform="translate(88, 260) rotate(270)" />
+                      </g>
+
+                      <!-- Center Data Cylinder (Centered strictly at cx=330, cy=260) -->
+                      <g id="crispDataCylinder" aria-label="Data">
+                        <ellipse cx="330" cy="279" rx="28" ry="7.2" fill="rgba(92, 82, 59, 0.12)" />
+                        <path d="M 303 232 L 303 274 A 27 8.5 0 0 0 357 274 L 357 232" fill="url(#crispGradData)" stroke="rgba(61, 61, 61, 0.36)" stroke-width="1.35" />
+                        <path d="M 303 246.5 A 27 8.5 0 0 0 357 246.5" fill="none" stroke="rgba(61, 61, 61, 0.22)" stroke-width="1.05" />
+                        <path d="M 303 260.5 A 27 8.5 0 0 0 357 260.5" fill="none" stroke="rgba(61, 61, 61, 0.22)" stroke-width="1.05" />
+                        <ellipse cx="330" cy="232" rx="27" ry="8.5" fill="#faf5e6" stroke="rgba(61, 61, 61, 0.4)" stroke-width="1.35" />
+                        <ellipse cx="330" cy="232" rx="23.5" ry="6" fill="none" stroke="rgba(255, 255, 255, 0.55)" stroke-width="0.9" />
+                        <text class="crisp-data-label" x="330" y="299">Data</text>
+                      </g>
+
+                      <!-- Concentric Circular Process Arrows (all sharing center 330, 260) -->
+                      <g fill="none" stroke-linecap="round">
+                        <path d="M 311.0 121.3 A 140 140 0 0 1 349.0 121.3" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
+                        <path d="M 349.0 134.4 A 127 127 0 0 0 311.0 134.4" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
+                        <path d="M 443.6 156.0 A 154 154 0 0 1 462.8 182.0" stroke="#746f63" stroke-width="2.4" marker-end="url(#crispArrowMuted)" />
+                        <path d="M 476.6 240.0 A 148 148 0 0 1 476.6 280.0" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
+                        <path d="M 463.5 280.0 A 135 135 0 0 0 463.5 240.0" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
+                        <path d="M 462.8 338.0 A 154 154 0 0 1 400.0 397.2" stroke="#746f63" stroke-width="2.4" marker-end="url(#crispArrowMuted)" />
+                        <path d="M 260.0 397.2 A 154 154 0 0 1 178.8 289.0" stroke="#746f63" stroke-width="2.4" marker-end="url(#crispArrowMuted)" />
+                        <path d="M 344 385 C 398 318 396 226 294 156" stroke="rgba(116, 111, 99, 0.72)" stroke-width="2.1" marker-end="url(#crispArrowReturn)" />
+                        <path d="M 178.8 231.0 A 154 154 0 0 1 185.2 207.5" stroke="#c06038" stroke-width="2.1" stroke-dasharray="4 3.5" />
+                        <path d="M 198.7 179.5 A 154 154 0 0 1 216.4 156.0" stroke="#c06038" stroke-width="2.1" stroke-dasharray="4 3.5" marker-end="url(#crispArrowTemp)" />
+                      </g>
+
+                      <g class="crisp-phase-node" data-dive="crisp-monitoring" tabindex="0" role="button" aria-label="Monitoring und Maintenance (CRISP-ML(Q)) — Deep Dive öffnen">
+                        <rect class="crisp-node-rect" x="125" y="181.5" width="132" height="24" rx="2" />
+                        <rect x="125" y="181.5" width="3.5" height="24" fill="#c06038" />
+                        <text class="crisp-mon-pill-text" x="192.5" y="197">Monitoring &amp; Drift</text>
+                      </g>
+
+                      <!-- 6 CRISP-DM Phase Nodes (Arduino Callout Standard: #fffbee + 4px left accent bar) -->
+                      <g class="crisp-phase-node" data-dive="crisp-business" tabindex="0" role="button" aria-label="Phase 1: Business Understanding — Deep Dive öffnen">
+                        <rect class="crisp-node-rect" x="176" y="104" width="128" height="46" rx="2" />
+                        <rect x="176" y="104" width="4" height="46" fill="#2b6f6b" />
+                        <text class="crisp-node-label" x="242" y="124">Business</text>
+                        <text class="crisp-node-label" x="242" y="140">Understanding</text>
+                      </g>
+                      <g class="crisp-phase-node" data-dive="crisp-data" tabindex="0" role="button" aria-label="Phase 2: Data Understanding — Deep Dive öffnen">
+                        <rect class="crisp-node-rect" x="356" y="104" width="128" height="46" rx="2" />
+                        <rect x="356" y="104" width="4" height="46" fill="#3d6b99" />
+                        <text class="crisp-node-label" x="422" y="124">Data</text>
+                        <text class="crisp-node-label" x="422" y="140">Understanding</text>
+                      </g>
+                      <g class="crisp-phase-node" data-dive="crisp-prep" tabindex="0" role="button" aria-label="Phase 3: Data Preparation — Deep Dive öffnen">
+                        <rect class="crisp-node-rect" x="408" y="188" width="128" height="46" rx="2" />
+                        <rect x="408" y="188" width="4" height="46" fill="#3d6b99" />
+                        <text class="crisp-node-label" x="474" y="208">Data</text>
+                        <text class="crisp-node-label" x="474" y="224">Preparation</text>
+                      </g>
+                      <g class="crisp-phase-node" data-dive="crisp-modeling" tabindex="0" role="button" aria-label="Phase 4: Modeling — Deep Dive öffnen">
+                        <rect class="crisp-node-rect" x="408" y="286" width="128" height="46" rx="2" />
+                        <rect x="408" y="286" width="4" height="46" fill="#3d6b99" />
+                        <text class="crisp-node-label" x="474" y="314">Modeling</text>
+                      </g>
+                      <g class="crisp-phase-node" data-dive="crisp-evaluation" tabindex="0" role="button" aria-label="Phase 5: Evaluation — Deep Dive öffnen">
+                        <rect class="crisp-node-rect" x="266" y="391" width="128" height="46" rx="2" />
+                        <rect x="266" y="391" width="4" height="46" fill="#c06038" />
+                        <text class="crisp-node-label" x="332" y="419">Evaluation</text>
+                      </g>
+                      <g class="crisp-phase-node" data-dive="crisp-deployment" tabindex="0" role="button" aria-label="Phase 6: Deployment — Deep Dive öffnen">
+                        <rect class="crisp-node-rect" x="112" y="237" width="128" height="46" rx="2" />
+                        <rect x="112" y="237" width="4" height="46" fill="#c06038" />
+                        <text class="crisp-node-label" x="178" y="265">Deployment</text>
+                      </g>
+                    </svg>
                   </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Lernziel</span>
-                      <ul class="skel-list">
-                        <li><strong>CRISP-DM als roter Faden:</strong> Die sechs Phasen strukturieren den gesamten Tag — von Business Understanding bis Deployment.</li>
-                        <li><strong>Warum CRISP-ML(Q) heute dazugehört:</strong> Im laufenden Industrieservice endet das Projekt nicht beim Go-Live; Quality Gates sowie Drift-Monitoring schliessen den Kreis.</li>
-                        <li><strong>Brücke zu Servitization:</strong> Erst das Zusammenspiel aus Service-Ziel und Datenprozess macht Advanced Services kalkulierbar.</li>
-                      </ul>
+                </div>
+
+                <p class="ex-dive-hint">Phase anklicken für den Deep Dive (Kernaufgabe &amp; Quality Gate)</p>
+
+                <!-- Deep Dive: CRISP-DM & CRISP-ML(Q) -->
+                <div class="ex-dive" hidden>
+                  <div class="ex-dive-bar crisp-dive-bar">
+                    <div class="ex-dive-tabs crisp-dive-tabs" role="tablist" aria-label="Deep Dive CRISP-DM und CRISP-ML(Q)">
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-business" aria-selected="false">
+                        <span class="ex-tab-short">01 Business</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">01 · Business Understanding</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-data" aria-selected="false">
+                        <span class="ex-tab-short">02 Data</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">02 · Data Understanding</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-prep" aria-selected="false">
+                        <span class="ex-tab-short">03 Prep</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">03 · Data Preparation</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-modeling" aria-selected="false">
+                        <span class="ex-tab-short">04 Model</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">04 · Modeling</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-evaluation" aria-selected="false">
+                        <span class="ex-tab-short">05 Eval</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">05 · Evaluation</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-deployment" aria-selected="false">
+                        <span class="ex-tab-short">06 Deploy</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">06 · Deployment</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-monitoring" aria-selected="false">
+                        <span class="ex-tab-short">ML(Q)</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">Monitoring &amp; Drift</strong>
+                        </span>
+                      </button>
                     </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Interaktion (aus sse.lukasschweiger.ch)</span>
-                        <h3 class="skel-widget-title">Interaktiver 6-Phasen-CRISP-DM-Zyklus + CRISP-ML(Q) Quality Gates</h3>
-                        <p class="skel-widget-desc">Klickbarer 3×2-Prozesszyklus mit PdM-Leitfragen je Phase, direktem Sprung in die Ziel-Sektion und zuschaltbarem CRISP-ML(Q) Drift-/Monitoring-Layer nach dem Deployment.</p>
+                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
+                  </div>
+
+                  <div class="ex-dive-body">
+                    <!-- Phase 01: Business Understanding -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-business" role="tabpanel" aria-label="Phase 01 Business Understanding" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-vib);">
+                        <span class="crisp-dd-kicker">PHASE 01 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Business Understanding</h3>
+                        <p class="crisp-dd-sub">Jedes Datenprojekt startet bei Problemraum, Stakeholdern und klaren Zielmetriken — bevor ein erster Sensor ausgelesen wird.</p>
                       </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">1. Business</span>
-                        <span class="skel-pill">2. Data</span>
-                        <span class="skel-pill">3. Prep</span>
-                        <span class="skel-pill">4. Modeling</span>
-                        <span class="skel-pill">5. Eval</span>
-                        <span class="skel-pill">6. Deploy + Drift</span>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-vib);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Fachliche Ziele und Rahmenbedingungen erfassen, in ein klar abgegrenztes Daten- oder ML-Problem übersetzen und Erfolgskriterien definieren.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-vib);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Wirtschaftliche und technische Machbarkeit vorab prüfen sowie messbare Business- und Modell-Erfolgskriterien festlegen.</p>
+                        </section>
                       </div>
-                    </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Projektziel, Kosten-Nutzen-Bilanz &amp; KPI-Definition</td>
+                            <td>Technisch elegantes Modell, das wirtschaftlich oder betrieblich vorbeizielt</td>
+                            <td>Folien 8–10 (Problemraum, 3 Stakeholder &amp; Wartungslogik)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Phase 02: Data Understanding -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-data" role="tabpanel" aria-label="Phase 02 Data Understanding" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-press);">
+                        <span class="crisp-dd-kicker">PHASE 02 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Data Understanding</h3>
+                        <p class="crisp-dd-sub">Erste Messreihen am physischen System sichten, Signale prüfen und verstehen, welche Fehlerbilder überhaupt messbar sind.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Erste Datenbestände sammeln, explorativ beschreiben und auf Muster, Zusammenhänge sowie offensichtliche Lücken hin untersuchen.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Datenverfügbarkeit, Repräsentativität, Datenqualität und rechtliche Anforderungen systematisch verifizieren.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Explorative Signalprofile &amp; Qualitätsbericht</td>
+                            <td>Fehlende Fehlerklassen, blinde Sensorkanäle oder verzerrte Stichproben</td>
+                            <td>Block 03 (Arduino Nano 33 BLE Sense Pilot am Deltaco FT-532)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Phase 03: Data Preparation -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-prep" role="tabpanel" aria-label="Phase 03 Data Preparation" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-press);">
+                        <span class="crisp-dd-kicker">PHASE 03 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Data Preparation</h3>
+                        <p class="crisp-dd-sub">Aus rohen Zeitreihen entstehen saubere Fenster, bereinigte Labels und verlässliche Merkmale ohne Zeit-Leaks.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Rohdaten auswählen, bereinigen, transformieren und zu konsistenten Merkmalen (Features) für die Modellierung aufbereiten.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Reproduzierbare, versionierte Daten-Pipelines erstellen und Verzerrungen sowie Informationslecks (Data Leakage) ausschliessen.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Feature-Tabelle, Fenster-Pipeline &amp; sauberer Split</td>
+                            <td>Scheinbar perfekte Testgüte durch Data Leakage im Random Split</td>
+                            <td>Block 04 (Time Windows, Event-Labeling &amp; Train/Test Split)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Phase 04: Modeling -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-modeling" role="tabpanel" aria-label="Phase 04 Modeling" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-press);">
+                        <span class="crisp-dd-kicker">PHASE 04 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Modeling</h3>
+                        <p class="crisp-dd-sub">Von einfachen Schwellwerten über Bäume bis zu kompakten Zeitreihenmodellen systematisch vergleichen und kalibrieren.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Geeignete Verfahren auswählen, trainieren und deren Parameter iterativ im Austausch mit der Datenvorbereitung abstimmen.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Mit einfachem Basismodell starten, Experimente lückenlos dokumentieren und gegen Überanpassung (Overfitting) absichern.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Baseline-Benchmark &amp; trainierte Modellkandidaten</td>
+                            <td>Unnötige Komplexität ohne Mehrwert gegenüber robuster Baseline</td>
+                            <td>Block 04 (ML-Methodenvergleich &amp; Schwellwertkalibrierung)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Phase 05: Evaluation -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-evaluation" role="tabpanel" aria-label="Phase 05 Evaluation" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-temp);">
+                        <span class="crisp-dd-kicker">PHASE 05 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Evaluation</h3>
+                        <p class="crisp-dd-sub">Nicht nur F1 oder Accuracy zählen: Falschalarme und verpasste Ausfälle werden direkt in Service-Franken bewertet.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Modellgüte systematisch gegen die ursprünglichen Geschäftsziele prüfen und über Freigabe oder Rücksprung entscheiden.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Auf unabhängigen Testdaten validieren sowie Robustheit, Erklärbarkeit und fachliche Risiken vor dem Produktivgang bewerten.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Confusion Matrix &amp; CHF-Kostenmatrix (FP vs. FN)</td>
+                            <td>Hoher Accuracy-Wert trotz negativer Service-Marge im SLA</td>
+                            <td>Block 05 (Confusion Matrix &amp; Service-Ökonomie)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Phase 06: Deployment -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-deployment" role="tabpanel" aria-label="Phase 06 Deployment" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-temp);">
+                        <span class="crisp-dd-kicker">PHASE 06 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Deployment</h3>
+                        <p class="crisp-dd-sub">Vom isolierten Modell zum eingebetteten oder flottenweiten Service-Entscheid inklusive Digital Twin und klarer Fallback-Regel.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Das geprüfte Modell verständlich aufbereiten und zuverlässig in operative Prozesse oder produktive Systeme integrieren.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Schrittweise einführen (z. B. Shadow- oder Pilotbetrieb), Zielhardware prüfen und klare Fallback-Mechanismen vorsehen.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Produktiver Entscheid-Workflow &amp; Hardware-Check</td>
+                            <td>Ausfälle auf Zielhardware oder ungeprüfte Auto-Einsätze im Feld</td>
+                            <td>Block 05 (Deployment-Muster &amp; Digital Twin im Service)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Extension: Monitoring & Drift -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-monitoring" role="tabpanel" aria-label="CRISP-ML(Q) Monitoring und Drift" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-temp);">
+                        <span class="crisp-dd-kicker">ERWEITERUNG · CRISP-ML(Q) BETRIEB</span>
+                        <h3 class="crisp-dd-title">Monitoring &amp; Maintenance</h3>
+                        <p class="crisp-dd-sub">Nach dem Rollout endet der Zyklus nicht — Verschleiss, neue Betriebsprofile und Flottendrift verlangen laufende Überwachung.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-ML(Q))</h4>
+                          <p class="crisp-dd-text">Leistung des produktiven Modells fortlaufend überwachen, da sich reale Daten und Umweltbedingungen über die Zeit verändern.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Daten- und Konzeptdrift (Data/Concept Drift) früh erkennen und definierte Kriterien für gezieltes Neutraining auslösen.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Drift-Metriken, Retraining-Trigger &amp; Lebenszyklus-Log</td>
+                            <td>Schleichende Fehlalarme oder unbemerkter Güteverlust über Monate</td>
+                            <td>Schliesst den Kreis zurück zu Block 02 (SLA-Marge halten)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
                   </div>
                 </div>
+
                 <div class="orig-slide-footer">
                   <span class="orig-slide-citation">
                     <span data-cite="wirth2000crisp"></span> · <span data-cite="studer2021crispmlq"></span>
@@ -1514,120 +1886,771 @@
                 </div>
               </div>
 
-              <!-- Slide 8: Business Case (Swiss Industrial Fan SME, Starting at Zero Data) -->
+              <!-- Slide 8: Business Case (Swiss Industrial Fan SME, Problem Space) -->
               <div class="stage-step-panel orig-slide-panel" data-step="1" data-slide-tab="Business Case">
-                <div>
-                  <h2 class="orig-slide-title">Business Understanding: Schweizer Industrie-Ventilatoren-KMU</h2>
-                </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM Phase 1</span>
-                    <span class="skel-time-badge">~10 min</span>
+                <h2 class="orig-slide-title">Business Case: Problemraum Ventilatoren-KMU</h2>
+
+                <div id="bcDilemmaLayout" class="ex-dive-overview bc-dilemma-layout">
+                  <div class="bc-dilemma-stage">
+                    <svg id="bcDilemmaSvg" class="bc-dilemma-svg" viewBox="0 0 980 330" role="img" aria-label="Isometrische Darstellung des Servitization-Dilemmas: 1x Eskalationskosten vs. Q1-Q4 Routinekosten bei offenem Blindflug-Korridor">
+                      <!-- Subtle drafting horizontal rules -->
+                      <g opacity="0.22" stroke="rgba(89,89,89,0.28)" stroke-width="0.7">
+                        <line x1="18" y1="268" x2="962" y2="268" stroke-dasharray="2 4" />
+                        <line x1="18" y1="180" x2="962" y2="180" stroke-dasharray="2 4" />
+                        <line x1="18" y1="88" x2="962" y2="88" stroke-dasharray="2 4" />
+                      </g>
+
+                      <!-- POLE 01: ZU SPÄT · REAKTIV -->
+                      <g class="bc-dilemma-pole" data-dive="bc-late" data-bc-pole="late" role="button" tabindex="0" aria-label="Pol 01: Zu spät handeln — Deep Dive öffnen">
+                        <g id="bcIsoLeft"></g>
+
+                        <!-- Leader to red cost spike -->
+                        <line x1="196" y1="60" x2="196" y2="75" stroke="#c06038" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <rect x="166" y="12" width="144" height="48" rx="2" fill="#fffbee" stroke="#c06038" stroke-width="1" />
+                        <rect x="166" y="12" width="4" height="48" rx="1" fill="#c06038" />
+                        <text x="180" y="31" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#c06038">1× CHF +++</text>
+                        <text x="180" y="49" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#595959">Stillstand + Pönale</text>
+
+                        <!-- Anchored Arduino Callout Plaque -->
+                        <rect class="bc-dilemma-plate" x="18" y="212" width="290" height="54" rx="2" />
+                        <rect x="18" y="212" width="4" height="54" rx="1" fill="#c06038" />
+                        <text x="34" y="232" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#c06038">01 · ZU SPÄT · REAKTIV</text>
+                        <text x="34" y="253" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Ungeplanter Ausfall trifft P&amp;L</text>
+                      </g>
+
+                      <!-- Opposing Pressure Arrows -->
+                      <g opacity="0.72" pointer-events="none">
+                        <line x1="328" y1="130" x2="382" y2="130" stroke="#c06038" stroke-width="1.5" stroke-dasharray="3 2" />
+                        <path d="M378 125 L388 130 L378 135 L380.8 130 Z" fill="#c06038" />
+                        <line x1="652" y1="130" x2="598" y2="130" stroke="#88743e" stroke-width="1.5" stroke-dasharray="3 2" />
+                        <path d="M602 125 L592 130 L602 135 L599.2 130 Z" fill="#88743e" />
+                      </g>
+
+                      <!-- POLE 02: BLINDFLUG-LÜCKE (KERNPROBLEM) — HERO FAN CENTER -->
+                      <g class="bc-dilemma-pole" data-dive="bc-blind" data-bc-pole="blind" role="button" tabindex="0" aria-label="Pol 02: Blindflug-Lücke bei 0 Felddaten — Deep Dive öffnen">
+                        <g id="bcIsoCenter"></g>
+
+                        <circle cx="490" cy="108" r="20" fill="#fffbee" fill-opacity="0.94" stroke="#3d6b99" stroke-width="1.6" stroke-dasharray="4 2.5" />
+                        <text x="490" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="21" font-weight="700" fill="#3d6b99">?</text>
+                        <rect x="396" y="12" width="188" height="26" rx="2" fill="#fffbee" stroke="rgba(61,107,153,0.45)" />
+                        <text x="490" y="29" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#3d6b99">GESUCHT · 0 FELDDATEN</text>
+
+                        <!-- Anchored Arduino Callout Plaque -->
+                        <rect class="bc-dilemma-plate" x="344" y="212" width="292" height="54" rx="2" />
+                        <rect x="344" y="212" width="4" height="54" rx="1" fill="#3d6b99" />
+                        <text x="360" y="232" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#3d6b99">02 · BLINDFLUG-LÜCKE (KERNPROBLEM)</text>
+                        <text x="360" y="253" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Kein Einblick in Zustand vor Ausfall</text>
+                      </g>
+
+                      <!-- POLE 03: ZU OFT · PAUSCHAL -->
+                      <g class="bc-dilemma-pole" data-dive="bc-often" data-bc-pole="often" role="button" tabindex="0" aria-label="Pol 03: Zu oft pauschal warten — Deep Dive öffnen">
+                        <g id="bcIsoRight"></g>
+
+                        <!-- 4x CHF recurring cost badge -->
+                        <line x1="724" y1="58" x2="724" y2="92" stroke="#88743e" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <rect x="646" y="12" width="164" height="46" rx="2" fill="#fffbee" stroke="#88743e" stroke-width="1" />
+                        <rect x="646" y="12" width="4" height="46" rx="1" fill="#88743e" />
+                        <text x="660" y="30" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#88743e">4× CHF · INTERVALL</text>
+                        <text x="660" y="47" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#595959">4× Besuch (Q1–Q4)</text>
+
+                        <!-- Anchored Arduino Callout Plaque -->
+                        <rect class="bc-dilemma-plate" x="672" y="212" width="290" height="54" rx="2" />
+                        <rect x="672" y="212" width="4" height="54" rx="1" fill="#88743e" />
+                        <text x="688" y="232" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#88743e">03 · ZU OFT · PAUSCHAL</text>
+                        <text x="688" y="253" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Routinebesuche fressen Marge</text>
+                      </g>
+
+                      <!-- Bottom Continuity Axis -->
+                      <line x1="18" y1="290" x2="954" y2="290" stroke="rgba(89,89,89,0.45)" stroke-width="1.3" />
+                      <path d="M950 285.5 L960 290 L950 294.5 L952.5 290 Z" fill="rgba(89,89,89,0.7)" />
+                      <text x="18" y="314" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#c06038">Risiko: Stillstand beim Kunden</text>
+                      <text x="490" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#3d6b99">Zielkorridor heute ohne Daten nicht steuerbar</text>
+                      <text x="960" y="314" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#88743e">Kosten: blinde Routinewartung</text>
+                    </svg>
                   </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Ausgangslage (Start bei 0 Daten)</span>
-                      <ul class="skel-list">
-                        <li><strong>Ausgangspunkt ohne Altdaten:</strong> Ein Schweizer Hersteller industrieller Ventilatoren verkauft bisher Anlagen (Base Service) und will Verfügbarkeitsverträge anbieten (Intermediate → Advanced).</li>
-                        <li><strong>Etappe A — Pilot am Prüfstand:</strong> 1 Ventilator + Arduino-Sensorik (heute live im Hörsaal), um zuerst physische Fehlerbilder messbar zu machen.</li>
-                        <li><strong>Etappe B — Zeitsprung +12 Monate:</strong> Nach erfolgreichem Pilot laufen 100 Feldmaschinen mit denselben 5 Sensoren für das Flotten-ML.</li>
-                      </ul>
+                </div>
+
+                <p class="ex-dive-hint">Pol in der Grafik anklicken für den Deep Dive</p>
+
+                <!-- Deep Dive: Business Case Problemraum -->
+                <div class="ex-dive" hidden>
+                  <div class="ex-dive-bar">
+                    <div class="ex-dive-tabs" role="tablist" aria-label="Deep Dive Business Case">
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="bc-late" aria-selected="false">
+                        <span class="ex-tab-short">01 · Zu spät</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">01 · Zu spät · Reaktiv</strong>
+                          <span class="ex-tab-sub">Stillstand &amp; Pönale</span>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="bc-blind" aria-selected="false">
+                        <span class="ex-tab-short">02 · Blindflug</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">02 · Blindflug-Lücke</strong>
+                          <span class="ex-tab-sub">0 Felddaten</span>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="bc-often" aria-selected="false">
+                        <span class="ex-tab-short">03 · Zu oft</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">03 · Zu oft · Pauschal</strong>
+                          <span class="ex-tab-sub">Routinekosten</span>
+                        </span>
+                      </button>
                     </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Visualisierung</span>
-                        <h3 class="skel-widget-title">Zweistufiger Case-Bogen: 0 Daten → Pilot → 100-Maschinen-Flotte</h3>
-                        <p class="skel-widget-desc">Kompakte Case-Karte mit Ausgangssituation, wirtschaftlichem Service-Ziel (ungeplante Stillstände vs. geplante Einsätze) und klarer Brücke zwischen Live-Hardware und Nachmittags-ML.</p>
+                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
+                  </div>
+
+                  <div class="ex-dive-body">
+                    <!-- Pol 01: Zu spät -->
+                    <article class="ex-case bc-dd-case" data-dive="bc-late" role="tabpanel" aria-label="01 Zu spät handeln" hidden>
+                      <div class="info-box bc-dd-lead" style="--bc-accent: var(--c-temp);">
+                        <span class="bc-dd-kicker">01 · ZU SPÄT HANDELN · REAKTIVER AUSFALL</span>
+                        <h3 class="bc-dd-title">Notfall-Einsatz und SLA-Pönale zerstören Marge und Vertrauen</h3>
+                        <p class="bc-dd-sub">Wenn die Wartung erst nach dem Störungsruf startet, trägt das KMU Notfall-Logistik und Vertragsstrafe auf einmal.</p>
                       </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">Start: 0 Datensätze</span>
-                        <span class="skel-pill">Pilot: 1 Lüfter + ABX00069</span>
-                        <span class="skel-pill">Rollout: 100 Maschinen</span>
+
+                      <div class="bc-dd-cols">
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-temp);">
+                          <h4 class="ex-label">Geschäftliche Auswirkung im KMU</h4>
+                          <p class="bc-dd-text">Steht der Ventilator im Kundenwerk unerwartet still, drohen Produktionsunterbruch beim Betreiber sowie teure Ad-hoc-Anfahrten und Vertragsstrafen auf eigener P&amp;L.</p>
+                        </section>
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-temp);">
+                          <h4 class="ex-label">Warum wir das vor jeder Technik klären</h4>
+                          <p class="bc-dd-text">Darum muss Business Understanding zuerst klären, wie hoch reale Ausfallkosten im Vergleich zu präventiven Einsätzen ausfallen.</p>
+                        </section>
                       </div>
-                    </div>
+
+                      <table class="ex-risk bc-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Kundenwirkung</th>
+                            <th scope="col">KMU-P&amp;L-Folge</th>
+                            <th scope="col">Leitfrage vor der Technik</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Linienstopp im Reinraum / Prozess</td>
+                            <td>Express-Techniker + SLA-Pönale</td>
+                            <td>Ab welcher Stillstandsdauer übersteigt eine Pönale mehrere Wartungseinsätze?</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Pol 02: Blindflug -->
+                    <article class="ex-case bc-dd-case" data-dive="bc-blind" role="tabpanel" aria-label="02 Blindflug-Lücke" hidden>
+                      <div class="info-box bc-dd-lead" style="--bc-accent: var(--c-press);">
+                        <span class="bc-dd-kicker">02 · BLINDFLUG-LÜCKE · 0 FELDDATEN</span>
+                        <h3 class="bc-dd-title">Ohne Zustands-Wissen lässt sich der Zielkorridor nicht treffen</h3>
+                        <p class="bc-dd-sub">Zwischen «zu spät» und «zu oft» fehlt dem Service die Sichtbarkeit auf den tatsächlichen Zustand draussen im Feld.</p>
+                      </div>
+
+                      <div class="bc-dd-cols">
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-press);">
+                          <h4 class="ex-label">Geschäftliche Auswirkung im KMU</h4>
+                          <p class="bc-dd-text">Heute kennt das KMU weder Betriebsbelastung noch schleichende Degradation seiner ausgelieferten Anlagen — das Unternehmen entscheidet im Blindflug.</p>
+                        </section>
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-press);">
+                          <h4 class="ex-label">Warum wir das vor jeder Technik klären</h4>
+                          <p class="bc-dd-text">Genau diese Lücke motiviert zunächst die Klärung von Stakeholdern (Folie 9) und Wartungsstrategien (Folie 10), bevor wir Daten erheben.</p>
+                        </section>
+                      </div>
+
+                      <table class="ex-risk bc-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Heutiger Stand</th>
+                            <th scope="col">Fehlende Entscheidungsgrundlage</th>
+                            <th scope="col">Konsequenz im Problemraum</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Übergabe ab Werkstor (Base Service)</td>
+                            <td>Unbekannte Last, Betriebsstunden &amp; Drift</td>
+                            <td>Jede Einsatzplanung schwankt zwischen zu spät (Pol 01) und zu oft (Pol 03)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Pol 03: Zu oft -->
+                    <article class="ex-case bc-dd-case" data-dive="bc-often" role="tabpanel" aria-label="03 Zu oft warten" hidden>
+                      <div class="info-box bc-dd-lead" style="--bc-accent: var(--c-snd);">
+                        <span class="bc-dd-kicker">03 · ZU OFT WARTEN · PAUSCHALES INTERVALL</span>
+                        <h3 class="bc-dd-title">Blinde Routinebesuche überlasten Techniker und erodieren Erlöse</h3>
+                        <p class="bc-dd-sub">Pauschale Kalender-Wartung schützt scheinbar vor Ausfällen, verbraucht aber knappe Servicekapazität an gesunden Anlagen.</p>
+                      </div>
+
+                      <div class="bc-dd-cols">
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-snd);">
+                          <h4 class="ex-label">Geschäftliche Auswirkung im KMU</h4>
+                          <p class="bc-dd-text">Um SLA-Strafen zu vermeiden, schickt man ohne Zustandsdaten oft pauschal alle X Monate einen Techniker — meist zu völlig intakten Anlagen.</p>
+                        </section>
+                        <section class="info-box bc-dd-card" style="--bc-accent: var(--c-snd);">
+                          <h4 class="ex-label">Warum wir das vor jeder Technik klären</h4>
+                          <p class="bc-dd-text">Die Gegenüberstellung zeigt, warum reine Zeitintervalle wirtschaftlich scheitern und wann zustandsbasierte Entscheidungen nötig werden.</p>
+                        </section>
+                      </div>
+
+                      <table class="ex-risk bc-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Operative Folge</th>
+                            <th scope="col">Versteckte Kosten</th>
+                            <th scope="col">Rest-Risiko trotz Aufwand</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Voller Tourenplan mit gesunden Lüftern</td>
+                            <td>Fahrzeit, Pauschale &amp; Teile ohne Bedarf</td>
+                            <td>Schleichende Störung zwischen zwei Terminen bleibt dennoch unbemerkt</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
                   </div>
                 </div>
+
                 <div class="orig-slide-footer">
-                  <span class="orig-slide-citation"></span>
+                  <span class="orig-slide-citation ex-footer-default">CRISP-DM Phase 1 · Problemraum vor Lösungsdesign</span>
                   <span class="orig-slide-num" aria-label="Slide 8">8</span>
                 </div>
               </div>
 
-              <!-- Slide 9: Stakeholder Profiles & Conflicts -->
-              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Stakeholder">
-                <div>
-                  <h2 class="orig-slide-title">Stakeholder-Perspektiven &amp; Zielkonflikte</h2>
-                </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM Phase 1</span>
-                    <span class="skel-time-badge">~10 min</span>
+              <!-- Slide 9: Stakeholder Profiles & Conflicts (3 Personas + 5-Axis Spider + Deltaco FT-532) -->
+              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Stakeholder" data-slide-folder="assets/slides/stakeholder">
+                <h2 class="orig-slide-title">Stakeholder-Perspektiven &amp; Zielkonflikte</h2>
+
+                <div id="stakeholderSpiderLayout" class="ex-dive-overview sh-layout">
+                  <div class="sh-stage">
+                    <svg id="stakeholderSpiderSvg" class="sh-svg" viewBox="0 0 980 374" role="img" aria-label="Drei Stakeholder mit Portraits rund um eine 5-Achsen-Spider-Map mit dem isometrischen Deltaco FT-532 Ventilator im Zentrum">
+                      <!-- Full 3-edge tension triangle (completely clear of central 5-axis Spider Map) -->
+                      <g pointer-events="none">
+                        <line x1="306" y1="44" x2="168" y2="258" stroke="rgba(89,89,89,0.42)" stroke-width="1.3" stroke-dasharray="4 3" />
+                        <path d="M301 43 L310 39 L308 49 L305.5 45 Z" fill="rgba(89,89,89,0.7)" />
+                        <path d="M167 253 L164 263 L174 259 L170 257.5 Z" fill="rgba(89,89,89,0.7)" />
+                        <rect x="96" y="140" width="210" height="22" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                        <text x="201" y="154.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600" fill="#595959">Null Ausfall vs. knappe Techniker</text>
+
+                        <line x1="674" y1="44" x2="812" y2="258" stroke="rgba(89,89,89,0.42)" stroke-width="1.3" stroke-dasharray="4 3" />
+                        <path d="M672 49 L670 39 L679 43 L674.5 45 Z" fill="rgba(89,89,89,0.7)" />
+                        <path d="M806 259 L816 263 L813 253 L810 257.5 Z" fill="rgba(89,89,89,0.7)" />
+                        <rect x="674" y="140" width="210" height="22" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                        <text x="779" y="154.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600" fill="#595959">SLA-Garantie vs. Pönalen-Risiko</text>
+
+                        <line x1="338" y1="304" x2="642" y2="304" stroke="rgba(89,89,89,0.42)" stroke-width="1.3" stroke-dasharray="4 3" />
+                        <path d="M343 299.5 L333 304 L343 308.5 L340.5 304 Z" fill="rgba(89,89,89,0.7)" />
+                        <path d="M637 299.5 L647 304 L637 308.5 L639.5 304 Z" fill="rgba(89,89,89,0.7)" />
+                        <rect x="384" y="293" width="212" height="22" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                        <text x="490" y="307.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600" fill="#595959">Einsatzkosten vs. Service-Marge</text>
+                      </g>
+
+                      <!-- Central 5-axis pentagon spider map (cx=490, cy=188, r_hub=28, r_max=82) -->
+                      <g id="shSpiderMap">
+                        <g id="shWebRings" pointer-events="none"></g>
+                        <g id="shSpiderPolys"></g>
+
+                        <!-- Clean hollow center halo holding the replaceable isometric Deltaco FT-532 SVG -->
+                        <circle cx="490" cy="188" r="28" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" pointer-events="none" />
+                        <image href="assets/slides/stakeholder/deltaco-ft-532.svg" x="470" y="165" width="40" height="48" pointer-events="none" />
+
+                        <g pointer-events="none" font-family="JetBrains Mono, monospace" font-size="8.7" font-weight="700" fill="#3d3d3d">
+                          <text x="490" y="94" text-anchor="middle">VERFÜGBARKEIT</text>
+
+                          <text x="577" y="159" text-anchor="start">SERVICE-</text>
+                          <text x="577" y="170" text-anchor="start">MARGE</text>
+
+                          <text x="545" y="264" text-anchor="start">DIAGNOSE</text>
+                          <text x="545" y="275" text-anchor="start">&amp; FIX</text>
+
+                          <text x="435" y="264" text-anchor="end">WENIG</text>
+                          <text x="435" y="275" text-anchor="end">FEHLALARME</text>
+
+                          <text x="403" y="159" text-anchor="end">VORLAUFZEIT</text>
+                          <text x="403" y="170" text-anchor="end">&amp; PLANBARKEIT</text>
+                        </g>
+
+                        <text id="shSpiderCaption" x="490" y="358" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8a867a">5 Ziel-Dimensionen im Vergleich — Gemeinsamkeiten &amp; Konflikte auf einen Blick</text>
+                      </g>
+
+                      <!-- Persona 1 (Top): Sandra Keller -->
+                      <g class="sh-node" data-dive="sh-kunde" data-sh-role="kunde" role="button" tabindex="0" aria-label="Sandra Keller: Werksleiterin Industriekunde — Deep Dive öffnen">
+                        <rect class="sh-plate" x="316" y="4" width="348" height="66" rx="2" />
+                        <rect x="316" y="4" width="4" height="66" rx="1" fill="#c06038" />
+                        <image href="assets/slides/stakeholder/sandra-keller.svg" x="327" y="14" width="46" height="46" />
+                        <text x="384" y="23" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#c06038">01 · WERKSLEITERIN (KUNDE)</text>
+                        <text x="384" y="41" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Sandra Keller</text>
+                        <text x="384" y="59" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#595959">«Luftstrom muss laufen — kein Ausfall!»</text>
+                      </g>
+
+                      <!-- Persona 2 (Bottom-Left): Marco Brunner -->
+                      <g class="sh-node" data-dive="sh-service" data-sh-role="service" role="button" tabindex="0" aria-label="Marco Brunner: Field Service KMU — Deep Dive öffnen">
+                        <rect class="sh-plate" x="14" y="266" width="316" height="66" rx="2" />
+                        <rect x="14" y="266" width="4" height="66" rx="1" fill="#88743e" />
+                        <image href="assets/slides/stakeholder/marco-brunner.svg" x="25" y="276" width="46" height="46" />
+                        <text x="82" y="285" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#88743e">02 · FIELD SERVICE (KMU)</text>
+                        <text x="82" y="303" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Marco Brunner</text>
+                        <text x="82" y="321" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#595959">«Keine Blindfahrten, klare Vorlaufzeit!»</text>
+                      </g>
+
+                      <!-- Persona 3 (Bottom-Right): Thomas Meier -->
+                      <g class="sh-node" data-dive="sh-gl" data-sh-role="gl" role="button" tabindex="0" aria-label="Thomas Meier: Geschäftsführer KMU — Deep Dive öffnen">
+                        <rect class="sh-plate" x="650" y="266" width="316" height="66" rx="2" />
+                        <rect x="650" y="266" width="4" height="66" rx="1" fill="#2b6f6b" />
+                        <image href="assets/slides/stakeholder/thomas-meier.svg" x="661" y="276" width="46" height="46" />
+                        <text x="718" y="285" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#2b6f6b">03 · GESCHÄFTSFÜHRER (KMU)</text>
+                        <text x="718" y="303" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Thomas Meier</text>
+                        <text x="718" y="321" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#595959">«SLA-Vertrag muss Marge abwerfen!»</text>
+                      </g>
+                    </svg>
                   </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Lernziel</span>
-                      <ul class="skel-list">
-                        <li><strong>Unterschiedliche Erfolgskriterien:</strong> Geschäftsleitung (P&amp;L-Marge), Serviceleitung (First-Time-Fix &amp; Tourenplanung), Technik/F&amp;E (physikalische Ursache) und Industriekunde (garantierter Luftstrom).</li>
-                        <li><strong>Frühe Übersetzung ins Datenprojekt:</strong> Wer keinen Zielkonflikt benennt, optimiert später auf die falsche Metrik (z. B. reine Accuracy statt CHF-Servicekosten).</li>
-                      </ul>
+                </div>
+
+                <p class="ex-dive-hint">Person oder Spider-Profil anklicken für den Deep Dive</p>
+
+                <!-- Deep Dive: Stakeholder-Perspektiven -->
+                <div class="ex-dive" hidden>
+                  <div class="ex-dive-bar">
+                    <div class="ex-dive-tabs" role="tablist" aria-label="Deep Dive Stakeholder">
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-kunde" aria-selected="false">
+                        <span class="ex-tab-short">01 · Sandra Keller</span>
+                        <span class="ex-tab-open">
+                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/sandra-keller.svg" alt="" />
+                          <span class="ex-tab-label">
+                            <strong class="ex-tab-title">Sandra Keller</strong>
+                            <span class="ex-tab-sub">Werksleiterin · Kunde</span>
+                          </span>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-service" aria-selected="false">
+                        <span class="ex-tab-short">02 · Marco Brunner</span>
+                        <span class="ex-tab-open">
+                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/marco-brunner.svg" alt="" />
+                          <span class="ex-tab-label">
+                            <strong class="ex-tab-title">Marco Brunner</strong>
+                            <span class="ex-tab-sub">Field Service · KMU</span>
+                          </span>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-gl" aria-selected="false">
+                        <span class="ex-tab-short">03 · Thomas Meier</span>
+                        <span class="ex-tab-open">
+                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/thomas-meier.svg" alt="" />
+                          <span class="ex-tab-label">
+                            <strong class="ex-tab-title">Thomas Meier</strong>
+                            <span class="ex-tab-sub">Geschäftsführer · KMU</span>
+                          </span>
+                        </span>
+                      </button>
                     </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Interaktion</span>
-                        <h3 class="skel-widget-title">4 klickbare Stakeholder-Karten (Rolle → Frage → KPI)</h3>
-                        <p class="skel-widget-desc">Karten für Geschäftsleitung, Serviceleitung, Konstruktion/F&amp;E und Betreiber zeigen jeweils Kernfrage, Datenbedarf und Toleranz gegenüber Fehlalarmen vs. Ausfällen.</p>
+                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
+                  </div>
+
+                  <div class="ex-dive-body">
+                    <!-- Persona 1: Sandra Keller -->
+                    <article class="ex-case sh-dd-case" data-dive="sh-kunde" role="tabpanel" aria-label="Sandra Keller Perspektive" hidden>
+                      <div class="sh-dd-grid">
+                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-temp);">
+                          <div class="sh-dd-head">
+                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/sandra-keller.svg" alt="Sandra Keller" width="60" height="60" />
+                            <div>
+                              <span class="sh-dd-kicker">01 · INDUSTRIEKUNDE · WERKSLEITERIN</span>
+                              <h3 class="sh-dd-title">Sandra Keller</h3>
+                              <span class="sh-dd-role">Produktion &amp; Reinraum</span>
+                            </div>
+                          </div>
+                          <blockquote class="sh-dd-quote">«Luftstrom muss laufen — kein Ausfall mitten in der Schicht!»</blockquote>
+                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Sandra Keller">
+                            <span class="ex-label">5-Achsen-Profil</span>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:20%"></span></span><span class="sh-dd-val">1/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:40%"></span></span><span class="sh-dd-val">2/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
+                          </div>
+                        </section>
+
+                        <div class="sh-dd-cards">
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
+                            <h4 class="ex-label">Kernfrage im Alltag</h4>
+                            <p class="sh-dd-text">«Läuft unser Prozesslüfter nächste Woche stabil — oder droht mitten in der Schicht ein plötzlicher Stillstand?»</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
+                            <h4 class="ex-label">Gemeinsamkeiten &amp; Schieflage bei Überfokus</h4>
+                            <p class="sh-dd-text">Sandras Fokus auf Verfügbarkeit (5/5) und Vorlaufzeit (4/5) deckt sich bei Planbarkeit mit Marco — kollidiert aber bei Fehlalarm-Toleranz (2/5) und Service-Kosten (1/5).</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
+                            <h4 class="ex-label">Massstab für Erfolg (KPI)</h4>
+                            <p class="sh-dd-text">Ungeplante Ausfallstunden = 0 · planbare Wartung exakt im Produktionsfenster.</p>
+                          </section>
+                        </div>
                       </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">Geschäftsleitung</span>
-                        <span class="skel-pill">Serviceleitung</span>
-                        <span class="skel-pill">Technik / F&amp;E</span>
-                        <span class="skel-pill">Industriekunde</span>
+                    </article>
+
+                    <!-- Persona 2: Marco Brunner -->
+                    <article class="ex-case sh-dd-case" data-dive="sh-service" role="tabpanel" aria-label="Marco Brunner Perspektive" hidden>
+                      <div class="sh-dd-grid">
+                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-snd);">
+                          <div class="sh-dd-head">
+                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/marco-brunner.svg" alt="Marco Brunner" width="60" height="60" />
+                            <div>
+                              <span class="sh-dd-kicker">02 · KMU OPERATIV · FIELD SERVICE</span>
+                              <h3 class="sh-dd-title">Marco Brunner</h3>
+                              <span class="sh-dd-role">Einsatzplanung &amp; Technikteam</span>
+                            </div>
+                          </div>
+                          <blockquote class="sh-dd-quote">«Keine Blindfahrten — wir brauchen Vorlaufzeit und das richtige Teil!»</blockquote>
+                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Marco Brunner">
+                            <span class="ex-label">5-Achsen-Profil</span>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                          </div>
+                        </section>
+
+                        <div class="sh-dd-cards">
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-snd);">
+                            <h4 class="ex-label">Kernfrage im Alltag</h4>
+                            <p class="sh-dd-text">«Welcher Lüfter braucht wirklich einen Einsatz — und welches Ersatzteil packen wir ein, um beim ersten Besuch zu lösen?»</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-snd);">
+                            <h4 class="ex-label">Gemeinsamkeiten &amp; Schieflage bei Überfokus</h4>
+                            <p class="sh-dd-text">Marco braucht hohe Vorlaufzeit (5/5 — gemeinsam mit Sandra), wenig Fehlalarme (5/5) und Diagnose-Tiefe (5/5); zu hohe Meldeschwellen gefährden jedoch Sandras Uptime.</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-snd);">
+                            <h4 class="ex-label">Massstab für Erfolg (KPI)</h4>
+                            <p class="sh-dd-text">First-Time-Fix-Quote · wenig Blindfahrten · gebündelte Tagestouren statt Notfallfahrten.</p>
+                          </section>
+                        </div>
                       </div>
-                    </div>
+                    </article>
+
+                    <!-- Persona 3: Thomas Meier -->
+                    <article class="ex-case sh-dd-case" data-dive="sh-gl" role="tabpanel" aria-label="Thomas Meier Perspektive" hidden>
+                      <div class="sh-dd-grid">
+                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-vib);">
+                          <div class="sh-dd-head">
+                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/thomas-meier.svg" alt="Thomas Meier" width="60" height="60" />
+                            <div>
+                              <span class="sh-dd-kicker">03 · KMU STRATEGIE · GESCHÄFTSFÜHRER</span>
+                              <h3 class="sh-dd-title">Thomas Meier</h3>
+                              <span class="sh-dd-role">Geschäftsleitung &amp; Service-P&amp;L</span>
+                            </div>
+                          </div>
+                          <blockquote class="sh-dd-quote">«Der SLA-Vertrag muss unter dem Strich Marge abwerfen!»</blockquote>
+                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Thomas Meier">
+                            <span class="ex-label">5-Achsen-Profil</span>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                          </div>
+                        </section>
+
+                        <div class="sh-dd-cards">
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
+                            <h4 class="ex-label">Kernfrage im Alltag</h4>
+                            <p class="sh-dd-text">«Rechnet sich der Verfügbarkeitsvertrag unter dem Strich — wenn Wartungsstunden gegen Pönalen stehen?»</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
+                            <h4 class="ex-label">Gemeinsamkeiten &amp; Schieflage bei Überfokus</h4>
+                            <p class="sh-dd-text">Thomas braucht sowohl gute Verfügbarkeit (4/5 — wie Sandra) als auch wenig Blindfahrten (4/5 — wie Marco), um die Service-Marge (5/5) abzusichern.</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
+                            <h4 class="ex-label">Massstab für Erfolg (KPI)</h4>
+                            <p class="sh-dd-text">Netto-Service-Marge in CHF · Verhältnis geplante Einsätze vs. Pönalen-Risiko.</p>
+                          </section>
+                        </div>
+                      </div>
+                    </article>
                   </div>
                 </div>
+
                 <div class="orig-slide-footer">
-                  <span class="orig-slide-citation"></span>
+                  <span class="orig-slide-citation ex-footer-default">CRISP-DM Phase 1 · Drei Personen, fünf Ziel-Dimensionen am gemeinsamen System</span>
                   <span class="orig-slide-num" aria-label="Slide 9">9</span>
                 </div>
               </div>
 
-              <!-- Slide 10: Maintenance Strategies -->
-              <div class="stage-step-panel orig-slide-panel" data-step="3" data-slide-tab="Wartung">
-                <div>
-                  <h2 class="orig-slide-title">Maintenance Strategien: Von Reactive bis Predictive</h2>
+              <!-- Slide 10: Maintenance Strategies (Option W1a P-F Curve + Step Reveal + Full Deep Dive) -->
+              <div class="stage-step-panel orig-slide-panel" data-step="3" data-slide-tab="Wartung" data-reveal-steps="4">
+                <h2 class="orig-slide-title">Maintenance Strategien: Von Reactive bis Predictive</h2>
+
+                <div id="wartungPfLayout" class="ex-dive-overview wartung-pf-layout">
+                  <svg id="wartungPfSvg" class="wartung-pf-svg" viewBox="0 0 980 396" role="img" aria-label="P-F-Kurve am Deltaco FT-532 mit Komplexitätsstufen 1 bis 4 von Reactive bis Predictive">
+                    <!-- Axes -->
+                    <line x1="92" y1="22" x2="92" y2="342" stroke="rgba(89,89,89,0.52)" stroke-width="1.6" />
+                    <polygon points="92,14 87.5,24 96.5,24" fill="rgba(89,89,89,0.68)" />
+                    <line x1="92" y1="342" x2="950" y2="342" stroke="rgba(89,89,89,0.52)" stroke-width="1.6" />
+                    <polygon points="958,342 948,337.5 948,346.5" fill="rgba(89,89,89,0.68)" />
+
+                    <text x="82" y="34" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#3d3d3d">100%</text>
+                    <text x="82" y="51" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#595959">Zustand</text>
+                    <text x="82" y="298" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#c06038">AUSFALL</text>
+                    <text x="950" y="370" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="#595959">Betriebszeit / Degradation →</text>
+
+                    <!-- Always-visible baseline guide & curve + Deltaco FT-532 -->
+                    <line x1="92" y1="78" x2="940" y2="78" stroke="rgba(89,89,89,0.14)" stroke-dasharray="3 3" />
+                    <line x1="92" y1="294" x2="778" y2="294" stroke="rgba(192,96,56,0.22)" stroke-dasharray="3 3" />
+                    <image href="assets/fan/deltaco-ft-532-badge.svg" x="96" y="22" width="58" height="66" />
+                    <path d="M154,78 L410,80 C430,80 444,88 454,96 C526,110 582,154 618,194 C676,250 732,284 778,294" fill="none" stroke="#3d3d3d" stroke-width="2.8" stroke-linecap="round" />
+
+                    <!-- REVEAL STEP 1: Reactive -->
+                    <g data-reveal-step="1">
+                      <line x1="778" y1="294" x2="778" y2="342" stroke="rgba(192,96,56,0.45)" stroke-width="1.2" stroke-dasharray="3 3" />
+                      <g class="wartung-pf-node" data-dive="w-reactive" role="button" tabindex="0" aria-label="Stufe 1 Reactive Maintenance — Deep Dive öffnen">
+                        <line x1="750" y1="274" x2="778" y2="294" stroke="#c06038" stroke-width="1.4" />
+                        <circle cx="778" cy="294" r="6.5" fill="#c06038" stroke="#fffbee" stroke-width="1.6" />
+                        <text x="794" y="298" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#c06038">F · STILLSTAND</text>
+                        <rect class="w-plate" x="656" y="198" width="312" height="76" rx="2" />
+                        <rect x="656" y="198" width="4" height="76" rx="1" fill="#c06038" />
+                        <text x="682" y="246" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700" fill="#c06038">1</text>
+                        <line x1="704" y1="208" x2="704" y2="264" stroke="rgba(89,89,89,0.22)" />
+                        <text x="716" y="220" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#c06038">REACTIVE · STUFE 1/4</text>
+                        <text x="716" y="241" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700" fill="#3d3d3d">Eingriff erst bei Ausfall F</text>
+                        <g transform="translate(716, 253)">
+                          <rect x="0" y="0" width="15" height="7" rx="1" fill="#c06038" />
+                          <rect x="18" y="0" width="15" height="7" rx="1" fill="rgba(89,89,89,0.18)" />
+                          <rect x="36" y="0" width="15" height="7" rx="1" fill="rgba(89,89,89,0.18)" />
+                          <rect x="54" y="0" width="15" height="7" rx="1" fill="rgba(89,89,89,0.18)" />
+                          <text x="78" y="6.8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#595959">0 Felddaten nötig</text>
+                        </g>
+                      </g>
+                    </g>
+
+                    <!-- REVEAL STEP 2: Preventive (Age-based) -->
+                    <g data-reveal-step="2">
+                      <g stroke="#88743e" stroke-width="1.5" stroke-dasharray="3 2.5" opacity="0.82">
+                        <line x1="204" y1="78" x2="204" y2="146" />
+                        <line x1="274" y1="78" x2="274" y2="208" />
+                        <line x1="344" y1="78" x2="344" y2="146" />
+                      </g>
+                      <circle cx="204" cy="78" r="4.2" fill="#88743e" />
+                      <circle cx="274" cy="78" r="4.2" fill="#88743e" />
+                      <circle cx="344" cy="78" r="4.2" fill="#88743e" />
+                      <g class="wartung-pf-node" data-dive="w-preventive" role="button" tabindex="0" aria-label="Stufe 2 Preventive Maintenance — Deep Dive öffnen">
+                        <rect class="w-plate" x="126" y="208" width="306" height="76" rx="2" />
+                        <rect x="126" y="208" width="4" height="76" rx="1" fill="#88743e" />
+                        <text x="152" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700" fill="#88743e">2</text>
+                        <line x1="174" y1="218" x2="174" y2="274" stroke="rgba(89,89,89,0.22)" />
+                        <text x="186" y="230" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#88743e">PREVENTIVE · STUFE 2/4</text>
+                        <text x="186" y="251" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700" fill="#3d3d3d">Fixes Intervall nach Zeit</text>
+                        <g transform="translate(186, 263)">
+                          <rect x="0" y="0" width="15" height="7" rx="1" fill="#88743e" />
+                          <rect x="18" y="0" width="15" height="7" rx="1" fill="#88743e" />
+                          <rect x="36" y="0" width="15" height="7" rx="1" fill="rgba(89,89,89,0.18)" />
+                          <rect x="54" y="0" width="15" height="7" rx="1" fill="rgba(89,89,89,0.18)" />
+                          <text x="78" y="6.8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#595959">Stammdaten &amp; Zeit</text>
+                        </g>
+                      </g>
+                    </g>
+
+                    <!-- REVEAL STEP 3: Condition-based -->
+                    <g data-reveal-step="3">
+                      <line x1="92" y1="194" x2="618" y2="194" stroke="rgba(61,107,153,0.45)" stroke-width="1.2" stroke-dasharray="4 3" />
+                      <text x="104" y="185" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#3d6b99">ALARM-SCHWELLWERT (CBM)</text>
+                      <g class="wartung-pf-node" data-dive="w-condition" role="button" tabindex="0" aria-label="Stufe 3 Condition-based Maintenance — Deep Dive öffnen">
+                        <line x1="618" y1="194" x2="656" y2="152" stroke="#3d6b99" stroke-width="1.4" />
+                        <circle cx="618" cy="194" r="6.5" fill="#3d6b99" stroke="#fffbee" stroke-width="1.6" />
+                        <rect class="w-plate" x="656" y="106" width="312" height="76" rx="2" />
+                        <rect x="656" y="106" width="4" height="76" rx="1" fill="#3d6b99" />
+                        <text x="682" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700" fill="#3d6b99">3</text>
+                        <line x1="704" y1="116" x2="704" y2="172" stroke="rgba(89,89,89,0.22)" />
+                        <text x="716" y="128" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#3d6b99">CONDITION-BASED · STUFE 3/4</text>
+                        <text x="716" y="149" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700" fill="#3d3d3d">Alarm bei Schwellwert</text>
+                        <g transform="translate(716, 161)">
+                          <rect x="0" y="0" width="15" height="7" rx="1" fill="#3d6b99" />
+                          <rect x="18" y="0" width="15" height="7" rx="1" fill="#3d6b99" />
+                          <rect x="36" y="0" width="15" height="7" rx="1" fill="#3d6b99" />
+                          <rect x="54" y="0" width="15" height="7" rx="1" fill="rgba(89,89,89,0.18)" />
+                          <text x="78" y="6.8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#595959">Live-Sensorik + Limite</text>
+                        </g>
+                      </g>
+                    </g>
+
+                    <!-- REVEAL STEP 4: Predictive + P->F Lead Time span -->
+                    <g data-reveal-step="4">
+                      <path d="M454,96 C526,110 582,154 618,194 C676,250 732,284 778,294 L778,342 L454,342 Z" fill="rgba(43,111,107,0.06)" />
+                      <line x1="454" y1="96" x2="454" y2="342" stroke="rgba(43,111,107,0.4)" stroke-width="1.2" stroke-dasharray="3 3" />
+                      <line x1="460" y1="326" x2="772" y2="326" stroke="#2b6f6b" stroke-width="1.5" />
+                      <path d="M465 322 L456 326 L465 330 Z" fill="#2b6f6b" />
+                      <path d="M767 322 L776 326 L767 330 Z" fill="#2b6f6b" />
+                      <rect x="490" y="313" width="252" height="25" rx="2" fill="#fffbee" stroke="rgba(43,111,107,0.45)" />
+                      <text x="616" y="330" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#2b6f6b">VORLAUFZEIT P → F (LEAD TIME)</text>
+                      <g class="wartung-pf-node" data-dive="w-predictive" role="button" tabindex="0" aria-label="Stufe 4 Predictive Maintenance — Deep Dive öffnen">
+                        <line x1="454" y1="84" x2="454" y2="96" stroke="#2b6f6b" stroke-width="1.4" />
+                        <circle cx="454" cy="96" r="6.5" fill="#2b6f6b" stroke="#fffbee" stroke-width="1.6" />
+                        <text x="440" y="112" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#2b6f6b">P</text>
+                        <rect class="w-plate" x="408" y="10" width="316" height="74" rx="2" />
+                        <rect x="408" y="10" width="4" height="74" rx="1" fill="#2b6f6b" />
+                        <text x="434" y="57" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700" fill="#2b6f6b">4</text>
+                        <line x1="456" y1="20" x2="456" y2="74" stroke="rgba(89,89,89,0.22)" />
+                        <text x="468" y="31" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#2b6f6b">PREDICTIVE · STUFE 4/4</text>
+                        <text x="468" y="52" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700" fill="#3d3d3d">Früh-Muster &amp; Trend ab P</text>
+                        <g transform="translate(468, 64)">
+                          <rect x="0" y="0" width="15" height="7" rx="1" fill="#2b6f6b" />
+                          <rect x="18" y="0" width="15" height="7" rx="1" fill="#2b6f6b" />
+                          <rect x="36" y="0" width="15" height="7" rx="1" fill="#2b6f6b" />
+                          <rect x="54" y="0" width="15" height="7" rx="1" fill="#2b6f6b" />
+                          <text x="78" y="6.8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#595959">Zeitreihen + ML-Modell</text>
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
                 </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · Entscheidungslogik</span>
-                    <span class="skel-time-badge">~15 min</span>
+
+                <p class="ex-dive-hint">Stufe 1–4 anklicken für Deep Dive (inkl. Opportunistic &amp; nicht-ideale Wartung)</p>
+
+                <!-- Deep Dive: Maintenance Strategien -->
+                <div class="ex-dive" hidden>
+                  <div class="ex-dive-bar wartung-dive-bar">
+                    <div class="ex-dive-tabs wartung-dive-tabs" role="tablist" aria-label="Deep Dive Maintenance Strategien">
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="w-reactive" aria-selected="false">
+                        <span class="ex-tab-short">1 · Reactive</span>
+                        <span class="ex-tab-open"><strong class="ex-tab-title">1 · Reactive (Run-to-Failure)</strong></span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="w-preventive" aria-selected="false">
+                        <span class="ex-tab-short">2 · Preventive</span>
+                        <span class="ex-tab-open"><strong class="ex-tab-title">2 · Preventive (Age-based)</strong></span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="w-condition" aria-selected="false">
+                        <span class="ex-tab-short">3 · Condition</span>
+                        <span class="ex-tab-open"><strong class="ex-tab-title">3 · Condition-based (CBM)</strong></span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="w-predictive" aria-selected="false">
+                        <span class="ex-tab-short">4 · Predictive</span>
+                        <span class="ex-tab-open"><strong class="ex-tab-title">4 · Predictive (PdM)</strong></span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="w-opportunistic" aria-selected="false">
+                        <span class="ex-tab-short">Praxis-Nuance</span>
+                        <span class="ex-tab-open"><strong class="ex-tab-title">Opportunistic &amp; nicht-ideal</strong></span>
+                      </button>
+                    </div>
+                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
                   </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Lernziel</span>
-                      <ul class="skel-list">
-                        <li><strong>Vier Reifegrade einordnen:</strong> Reactive (Run-to-Failure), Preventive / Age-based (fixe Intervalle), Condition-based (Schwellwerte) und Predictive Maintenance (Vorlaufzeit aus Mustern).</li>
-                        <li><strong>Opportunistic &amp; nicht-ideale Wartung:</strong> Warum Servicefenster in der Realität gebündelt werden und Wartung manchmal selbst neue Fehler einführt.</li>
-                        <li><strong>Kopplung an Slide 8:</strong> Ab Intermediate/Advanced Service entscheidet der Übergang zu Condition- &amp; Predictive Maintenance über die Marge.</li>
-                      </ul>
-                    </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Visualisierung</span>
-                        <h3 class="skel-widget-title">P-F-Kurve &amp; Reifegrad-Vergleich (Kosten vs. Datenbedarf)</h3>
-                        <p class="skel-widget-desc">Interaktiver Vergleich der Strategien entlang Lebenszykluskosten, erforderlicher Sensorik und Vorlaufzeit (Lead Time) bis zum Ausfall.</p>
+
+                  <div class="ex-dive-body">
+                    <article class="ex-case wartung-dd-case" data-dive="w-reactive" role="tabpanel" aria-label="Stufe 1 Reactive" hidden>
+                      <div class="info-box wartung-dd-lead" style="--w-accent: var(--c-temp);">
+                        <span class="wartung-dd-kicker">KOMPLEXITÄT 1/4 · 0 FELDDATEN · AUSFALL ALS TRIGGER</span>
+                        <h3 class="wartung-dd-title">Stufe 1 · Reactive Maintenance (Run-to-Failure)</h3>
+                        <p class="wartung-dd-sub">Wartung startet erst nach dem physischen Stillstand beim Kunden.</p>
                       </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">Reactive</span>
-                        <span class="skel-pill">Age-based</span>
-                        <span class="skel-pill">Condition-based</span>
-                        <span class="skel-pill">Predictive</span>
+                      <div class="wartung-dd-cols">
+                        <section class="info-box wartung-dd-card" style="--w-accent: var(--c-temp);">
+                          <h4 class="ex-label">Auslöser &amp; Einsatzlogik</h4>
+                          <p class="wartung-dd-text">Keinerlei Vorwarnung: Erst der Anruf von Sandra Keller («Lüfter steht!») löst einen Ad-hoc-Notfalleinsatz aus.</p>
+                        </section>
+                        <section class="info-box wartung-dd-card" style="--w-accent: var(--c-temp);">
+                          <h4 class="ex-label">Datenbedarf &amp; Service-Folge</h4>
+                          <p class="wartung-dd-text">0 Felddaten nötig, aber höchste Ausfall-, Express- und Pönalenkosten (Base Service → unhaltbar bei SLA-Verträgen).</p>
+                        </section>
                       </div>
-                    </div>
+                      <table class="ex-risk wartung-dd-table">
+                        <thead><tr><th scope="col">Vorlaufzeit</th><th scope="col">Datenbedarf</th><th scope="col">Rolle im Business Case</th></tr></thead>
+                        <tbody><tr><td>0 s Vorlaufzeit</td><td>Keine Sensorik nötig</td><td>Katastrophal für Intermediate / Advanced SLA</td></tr></tbody>
+                      </table>
+                    </article>
+
+                    <article class="ex-case wartung-dd-case" data-dive="w-preventive" role="tabpanel" aria-label="Stufe 2 Preventive" hidden>
+                      <div class="info-box wartung-dd-lead" style="--w-accent: var(--c-snd);">
+                        <span class="wartung-dd-kicker">KOMPLEXITÄT 2/4 · KALENDER / STAMMDATEN</span>
+                        <h3 class="wartung-dd-title">Stufe 2 · Preventive / Age-based Maintenance</h3>
+                        <p class="wartung-dd-sub">Wartung erfolgt in festen Intervallen — unabhängig vom wahren Zustand.</p>
+                      </div>
+                      <div class="wartung-dd-cols">
+                        <section class="info-box wartung-dd-card" style="--w-accent: var(--c-snd);">
+                          <h4 class="ex-label">Auslöser &amp; Einsatzlogik</h4>
+                          <p class="wartung-dd-text">Fixer Kalender oder Zählerstand (z. B. alle 6 Monate), selbst wenn der Deltaco FT-532 noch völlig ruhig läuft.</p>
+                        </section>
+                        <section class="info-box wartung-dd-card" style="--w-accent: var(--c-snd);">
+                          <h4 class="ex-label">Datenbedarf &amp; Service-Folge</h4>
+                          <p class="wartung-dd-text">Nur Stammdaten/Zeit nötig; verhindert manche Ausfälle, erzeugt aber teure Blindfahrten und unnötigen Teiletausch.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk wartung-dd-table">
+                        <thead><tr><th scope="col">Vorlaufzeit</th><th scope="col">Datenbedarf</th><th scope="col">Rolle im Business Case</th></tr></thead>
+                        <tbody><tr><td>Planbar, aber blind</td><td>Stammdaten &amp; Kalender</td><td>Erodiert Marge bei heterogener Flottenlast</td></tr></tbody>
+                      </table>
+                    </article>
+
+                    <article class="ex-case wartung-dd-case" data-dive="w-condition" role="tabpanel" aria-label="Stufe 3 Condition-based" hidden>
+                      <div class="info-box wartung-dd-lead" style="--w-accent: var(--c-press);">
+                        <span class="wartung-dd-kicker">KOMPLEXITÄT 3/4 · LIVE-SENSORIK + SCHWELLWERT</span>
+                        <h3 class="wartung-dd-title">Stufe 3 · Condition-based Maintenance (CBM)</h3>
+                        <p class="wartung-dd-sub">Laufende Sensorwerte prüfen gegen technische Grenzwerte.</p>
+                      </div>
+                      <div class="wartung-dd-cols">
+                        <section class="info-box wartung-dd-card" style="--w-accent: var(--c-press);">
+                          <h4 class="ex-label">Auslöser &amp; Einsatzlogik</h4>
+                          <p class="wartung-dd-text">Sobald z. B. Vibration (BMI270) oder Stromaufnahme/Druck einen definierten Schwellwert übersteigt, löst eine Meldung aus.</p>
+                        </section>
+                        <section class="info-box wartung-dd-card" style="--w-accent: var(--c-press);">
+                          <h4 class="ex-label">Datenbedarf &amp; Service-Folge</h4>
+                          <p class="wartung-dd-text">Benötigt Feldsensorik &amp; Übertragung; spart unnötige Routinebesuche, bietet aber je nach Schwelle noch knappe Vorlaufzeit.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk wartung-dd-table">
+                        <thead><tr><th scope="col">Vorlaufzeit</th><th scope="col">Datenbedarf</th><th scope="col">Rolle im Business Case</th></tr></thead>
+                        <tbody><tr><td>Mittlere Vorlaufzeit</td><td>Live-Sensorik + Schwellwert</td><td>Solider Einstieg für Intermediate Service</td></tr></tbody>
+                      </table>
+                    </article>
+
+                    <article class="ex-case wartung-dd-case" data-dive="w-predictive" role="tabpanel" aria-label="Stufe 4 Predictive" hidden>
+                      <div class="info-box wartung-dd-lead" style="--w-accent: var(--c-vib);">
+                        <span class="wartung-dd-kicker">KOMPLEXITÄT 4/4 · ZEITREIHEN + ML-MODELL</span>
+                        <h3 class="wartung-dd-title">Stufe 4 · Predictive Maintenance (PdM)</h3>
+                        <p class="wartung-dd-sub">ML-Modelle erkennen Degradationsmuster früh vor dem kritischen Schwellwert.</p>
+                      </div>
+                      <div class="wartung-dd-cols">
+                        <section class="info-box wartung-dd-card" style="--w-accent: var(--c-vib);">
+                          <h4 class="ex-label">Auslöser &amp; Einsatzlogik</h4>
+                          <p class="wartung-dd-text">Mehrdimensionale Muster (Unwucht + Luftstrom + Temperatur über Zeitfenster) liefern Tage/Wochen Vorlauf vor Punkt F.</p>
+                        </section>
+                        <section class="info-box wartung-dd-card" style="--w-accent: var(--c-vib);">
+                          <h4 class="ex-label">Datenbedarf &amp; Service-Folge</h4>
+                          <p class="wartung-dd-text">Erfordert Flottenhistorie, Feature Engineering (Time Windows) &amp; kalibrierte Kostenmatrix — maximiert First-Time-Fix &amp; Marge.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk wartung-dd-table">
+                        <thead><tr><th scope="col">Vorlaufzeit</th><th scope="col">Datenbedarf</th><th scope="col">Rolle im Business Case</th></tr></thead>
+                        <tbody><tr><td>Maximale Vorlaufzeit</td><td>Zeitreihen + ML-Modell</td><td>Schlüssel für Advanced Outcome-SLAs</td></tr></tbody>
+                      </table>
+                    </article>
+
+                    <article class="ex-case wartung-dd-case" data-dive="w-opportunistic" role="tabpanel" aria-label="Opportunistic und nicht-ideale Wartung" hidden>
+                      <div class="info-box wartung-dd-lead" style="--w-accent: var(--c-mag);">
+                        <span class="wartung-dd-kicker">PRAXIS-REALITÄT · BÜNDELUNG &amp; WARTUNGSFEHLER</span>
+                        <h3 class="wartung-dd-title">Opportunistic &amp; nicht-ideale Wartung</h3>
+                        <p class="wartung-dd-sub">Reale Wartung ist nie perfekt: Anfahrten werden gebündelt und unnötige Eingriffe bergen Risiken.</p>
+                      </div>
+                      <div class="wartung-dd-cols">
+                        <section class="info-box wartung-dd-card" style="--w-accent: var(--c-mag);">
+                          <h4 class="ex-label">Opportunistic Maintenance</h4>
+                          <p class="wartung-dd-text">Steht ein Techniker ohnehin beim Kunden oder fällt eine Anlage aus, werden benachbarte Lüfter im selben Fenster mitgewartet.</p>
+                        </section>
+                        <section class="info-box wartung-dd-card" style="--w-accent: var(--c-mag);">
+                          <h4 class="ex-label">Nicht-ideale Wartung</h4>
+                          <p class="wartung-dd-text">Jeder unnötige Eingriff (wie bei blindem Age-based!) kostet nicht nur Geld, sondern kann durch Montagefehler neue Störungen einführen.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk wartung-dd-table">
+                        <thead><tr><th scope="col">Operativer Hebel</th><th scope="col">Typisches Risiko</th><th scope="col">Folge für Daten &amp; ML</th></tr></thead>
+                        <tbody><tr><td>Geplante Tourenbündelung</td><td>Neue Defekte durch unnötiges Öffnen</td><td>Warum Fehlalarme (FP) im Modell doppelt schaden</td></tr></tbody>
+                      </table>
+                    </article>
                   </div>
                 </div>
+
                 <div class="orig-slide-footer">
-                  <span class="orig-slide-citation"></span>
+                  <span class="orig-slide-citation ex-footer-default">CRISP-DM Phase 1 · Steigender Datenbedarf von Stufe 1 → 4 verlängert die Vorlaufzeit</span>
                   <span class="orig-slide-num" aria-label="Slide 10">10</span>
                 </div>
               </div>
@@ -2778,7 +3801,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=28"></script>
+  <script src="app.js?v=43"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>

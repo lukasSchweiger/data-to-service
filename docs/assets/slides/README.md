@@ -25,6 +25,7 @@ All replaceable slide graphics live here in **one folder per slide** so you can 
 | [`warum-servitization/`](./warum-servitization/README.md) | Warum setzen Hersteller auf Servitization? | `wirtschaftliche-perspektive.svg`, `oekologische-perspektive.svg`, `markt-und-soziale-perspektive.svg`, `technologische-perspektive.svg`, `wissens-perspektive.svg` |
 | [`praxisbeispiele/`](./praxisbeispiele/README.md) | Wie sieht Servitization in der Praxis aus? | `rolls-royce-total-care.svg`, `xerox-pay-per-copy.svg`, `hilti-fleet-management.svg`, `philips-pay-per-lux.svg` |
 | [`fokus-schweiz/`](./fokus-schweiz/README.md) | Servitization in der Schweiz: KMU & Industrie | 12 Swiss company `.svg` logos (`elite-sa.svg` … `schindler.svg`) |
+| [`stakeholder/`](./stakeholder/README.md) | Stakeholder-Perspektiven & Zielkonflikte | `sandra-keller.svg`, `marco-brunner.svg`, `thomas-meier.svg`, `deltaco-ft-532.svg` |
 
 ## Adding, Reordering, or Editing Slides
 

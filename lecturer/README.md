@@ -15,3 +15,14 @@ Dozentenseitiges Regieblatt und A4-/Tablet-Handout für **Tag 4: CAS Smart Servi
    - **Notizspalte** einblenden, falls Platz für handschriftliche Notizen auf dem Tablet/Papier gewünscht ist.
    - **Schriftgrösse: Kompakt / Tablet** umschalten.
    - Über **Drucken / PDF (A4)** (`Ctrl+P`) direkt auf Papier drucken oder als PDF für GoodNotes / Notability exportieren.
+
+## Wiederverwendbarer Asset-Katalog (`lecturer/asset-catalog.html`)
+
+Eine **rein lokale, offline-fähige Übersicht** aller kanonischen Deltaco-FT-532-Ansichten (`FAN-FL`, `FAN-FR`, `FAN-RR`, `FAN-BADGE`) mit Skalierungs-Check (`36–206 px`) und semantischen Layer-Hooks. Weil die Datei unter `lecturer/` statt `docs/` liegt, wird sie **nicht** auf GitHub Pages veröffentlicht:
+
+1. **Direkt öffnen:** `lecturer/asset-catalog.html` per Doppelklick (`file://`) im Browser öffnen und die gewünschte Asset-ID per **Ref kopieren** direkt ablesen.
+2. **Nach Änderungen neu bauen:**
+   ```powershell
+   python lecturer/build_deltaco_fan.py
+   ```
+   Aktualisiert gleichzeitig alle 4 Master-SVGs in `docs/assets/fan/`, die kompakte Slide-11-Kopie in `docs/assets/slides/stakeholder/deltaco-ft-532.svg` sowie `lecturer/asset-catalog.html`.

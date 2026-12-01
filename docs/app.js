@@ -2607,7 +2607,12 @@ def _execute_crisp_cell(code_str, rows_json):
       updateHudUI();
     }
 
-    function navigateToStop(index, forceScroll = false) {
+    function getActivePanelForStop(stop) {
+      if (!stop || stop.type !== 'stage' || !stop.sectionEl) return null;
+      return stop.sectionEl.querySelector(`.stage-step-panel[data-step="${stop.stepIndex}"]`);
+    }
+
+    function navigateToStop(index, forceScroll = false, dir = 0) {
       if (stops.length === 0) return;
       const clamped = Math.max(0, Math.min(stops.length - 1, index));
       const stop = stops[clamped];
@@ -2615,6 +2620,10 @@ def _execute_crisp_cell(code_str, rows_json):
 
       if (stop.type === 'stage') {
         setStageStep(stop.sectionEl, stop.stepIndex);
+        const nextPanel = getActivePanelForStop(stop);
+        if (isBeamerMode && nextPanel && nextPanel._revealCtrl && dir !== 0) {
+          nextPanel._revealCtrl.setStep(dir > 0 ? 0 : nextPanel._revealCtrl.max);
+        }
       } else if (stop.type === 'lab') {
         setLabStep(stop.sectionEl, stop.labStepIndex || 0);
       }
@@ -2642,15 +2651,37 @@ def _execute_crisp_cell(code_str, rows_json):
 
     function goNextStop() {
       closeCitePopover();
+      if (isBeamerMode) {
+        const activePanel = getActivePanelForStop(stops[currentStopIndex]);
+        if (
+          activePanel &&
+          !activePanel.classList.contains('is-diving') &&
+          activePanel._revealCtrl &&
+          activePanel._revealCtrl.advance()
+        ) {
+          return;
+        }
+      }
       if (currentStopIndex < stops.length - 1) {
-        navigateToStop(currentStopIndex + 1, false);
+        navigateToStop(currentStopIndex + 1, false, 1);
       }
     }
 
     function goPrevStop() {
       closeCitePopover();
+      if (isBeamerMode) {
+        const activePanel = getActivePanelForStop(stops[currentStopIndex]);
+        if (
+          activePanel &&
+          !activePanel.classList.contains('is-diving') &&
+          activePanel._revealCtrl &&
+          activePanel._revealCtrl.retreat()
+        ) {
+          return;
+        }
+      }
       if (currentStopIndex > 0) {
-        navigateToStop(currentStopIndex - 1, false);
+        navigateToStop(currentStopIndex - 1, false, -1);
       }
     }
 
@@ -2959,6 +2990,501 @@ def _execute_crisp_cell(code_str, rows_json):
       ingestFrame(generateSimulatedFrame());
     }
   }, 100);
+
+  // Slide 9 (CRISP-DM & CRISP-ML(Q)) deep dive is now handled by docs/case-deep-dive.js.
+
+  // -------------------------------------------------------------------------
+  // Slide 10: Business Case Problem-Space Dilemma (Isometric P3 Interactive)
+  // -------------------------------------------------------------------------
+  function initBusinessCaseDilemma() {
+    const layout = document.getElementById('bcDilemmaLayout');
+    const svg = document.getElementById('bcDilemmaSvg');
+    if (!layout || !svg) return;
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const COS30 = 0.8660254;
+    const SIN30 = 0.5;
+
+    function svgEl(tag, attrs, parent) {
+      const node = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
+      }
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    function isoPt(ox, oy, u, v, z, s) {
+      return [
+        +(ox + (u - v) * COS30 * s).toFixed(2),
+        +(oy + (u + v) * SIN30 * s - z * s).toFixed(2),
+      ];
+    }
+
+    function polyPts(pts) {
+      return pts.map((p) => `${p[0]},${p[1]}`).join(' ');
+    }
+
+    function drawIsoBox(parent, ox, oy, u, v, z, du, dv, dz, s, pal) {
+      const topFill = (pal && pal.top) || '#f7f2e2';
+      const leftFill = (pal && pal.left) || '#ebe4d0';
+      const rightFill = (pal && pal.right) || '#dfd6be';
+      const stroke = (pal && pal.stroke) || 'rgba(61,61,61,0.52)';
+      const sw = (pal && pal.sw) || 0.9;
+      const dash = pal && pal.dash;
+
+      [
+        {
+          pts: [
+            isoPt(ox, oy, u, v + dv, z + dz, s),
+            isoPt(ox, oy, u + du, v + dv, z + dz, s),
+            isoPt(ox, oy, u + du, v + dv, z, s),
+            isoPt(ox, oy, u, v + dv, z, s),
+          ],
+          fill: leftFill,
+        },
+        {
+          pts: [
+            isoPt(ox, oy, u + du, v, z + dz, s),
+            isoPt(ox, oy, u + du, v + dv, z + dz, s),
+            isoPt(ox, oy, u + du, v + dv, z, s),
+            isoPt(ox, oy, u + du, v, z, s),
+          ],
+          fill: rightFill,
+        },
+        {
+          pts: [
+            isoPt(ox, oy, u, v, z + dz, s),
+            isoPt(ox, oy, u + du, v, z + dz, s),
+            isoPt(ox, oy, u + du, v + dv, z + dz, s),
+            isoPt(ox, oy, u, v + dv, z + dz, s),
+          ],
+          fill: topFill,
+        },
+      ].forEach((face) => {
+        const attrs = {
+          points: polyPts(face.pts),
+          fill: face.fill,
+          stroke,
+          'stroke-width': sw,
+          'stroke-linejoin': 'round',
+        };
+        if (dash) attrs['stroke-dasharray'] = dash;
+        svgEl('polygon', attrs, parent);
+      });
+    }
+
+    const isoLeft = document.getElementById('bcIsoLeft');
+    if (isoLeft) {
+      drawIsoBox(isoLeft, 146, 138, -0.4, -0.4, 0, 4.5, 3.3, 0.36, 19.2, {
+        top: '#f7f2e2',
+        left: '#e4dcc5',
+        right: '#d3cab0',
+        stroke: '#c06038',
+        sw: 0.95,
+      });
+      // Enlarged Deltaco FT-532 on the left plinth behind the red cost pillar
+      svgEl(
+        'image',
+        {
+          href: 'assets/fan/deltaco-ft-532-front-left.svg',
+          x: 82,
+          y: 58,
+          width: 96,
+          height: 110,
+          preserveAspectRatio: 'xMidYMid meet',
+        },
+        isoLeft
+      );
+      // Terracotta vibration ripples + warning triangle cue ("failing machine")
+      svgEl(
+        'path',
+        {
+          d: 'M 85 78 A 38 38 0 0 0 82 106',
+          fill: 'none',
+          stroke: '#c06038',
+          'stroke-width': '1.6',
+          'stroke-linecap': 'round',
+        },
+        isoLeft
+      );
+      svgEl(
+        'path',
+        {
+          d: 'M 78 73 A 46 46 0 0 0 74 110',
+          fill: 'none',
+          stroke: '#c06038',
+          'stroke-width': '1.35',
+          'stroke-linecap': 'round',
+          opacity: '0.78',
+        },
+        isoLeft
+      );
+      svgEl(
+        'polygon',
+        {
+          points: '88,52 75,74 101,74',
+          fill: '#fffbee',
+          stroke: '#c06038',
+          'stroke-width': '1.45',
+          'stroke-linejoin': 'round',
+        },
+        isoLeft
+      );
+      svgEl(
+        'line',
+        {
+          x1: '88',
+          y1: '59',
+          x2: '88',
+          y2: '67',
+          stroke: '#c06038',
+          'stroke-width': '1.9',
+          'stroke-linecap': 'round',
+        },
+        isoLeft
+      );
+      svgEl('circle', { cx: '88', cy: '70.5', r: '1.2', fill: '#c06038' }, isoLeft);
+
+      drawIsoBox(isoLeft, 146, 138, 2.55, 0.35, 0.36, 1.15, 1.15, 3.75, 19.2, {
+        top: '#c06038',
+        left: '#a44f2c',
+        right: '#873f22',
+        stroke: '#692f17',
+        sw: 0.9,
+      });
+    }
+
+    const isoCenter = document.getElementById('bcIsoCenter');
+    if (isoCenter) {
+      // Hero center: dashed cream-and-blue plinth + ghosted Deltaco FT-532 inside scan brackets
+      drawIsoBox(isoCenter, 490, 136, -0.6, -0.5, 0, 4.2, 3.6, 0.36, 19.5, {
+        top: '#fffbee',
+        left: '#f7f2e2',
+        right: '#ebe4d0',
+        stroke: '#3d6b99',
+        sw: 1.05,
+        dash: '4 3',
+      });
+      svgEl(
+        'image',
+        {
+          href: 'assets/fan/deltaco-ft-532-front-left.svg',
+          x: 438,
+          y: 56,
+          width: 104,
+          height: 118,
+          preserveAspectRatio: 'xMidYMid meet',
+          opacity: '0.36',
+          style: 'filter: grayscale(100%) contrast(0.95)',
+        },
+        isoCenter
+      );
+      [
+        'M 434 66 L 434 50 L 450 50',
+        'M 530 50 L 546 50 L 546 66',
+        'M 434 160 L 434 176 L 450 176',
+        'M 530 176 L 546 176 L 546 160',
+      ].forEach((dStr) => {
+        svgEl(
+          'path',
+          {
+            d: dStr,
+            fill: 'none',
+            stroke: '#3d6b99',
+            'stroke-width': '1.35',
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+            opacity: '0.78',
+          },
+          isoCenter
+        );
+      });
+    }
+
+    const isoRight = document.getElementById('bcIsoRight');
+    if (isoRight) {
+      const ox = 708;
+      const oy = 112;
+      const sc = 14.5;
+      drawIsoBox(isoRight, ox, oy, -0.3, -3.6, 0, 10.7, 5.25, 0.36, sc, {
+        top: '#f7f2e2',
+        left: '#e6dec8',
+        right: '#d6ccb1',
+        stroke: '#88743e',
+        sw: 0.95,
+      });
+      const uBars = [0.2, 2.35, 4.5, 6.65];
+      // Enlarged healthy Deltaco FT-532 standing solidly inside the rear-right cream terrace
+      svgEl(
+        'image',
+        {
+          href: 'assets/fan/deltaco-ft-532-front-left.svg',
+          x: 786,
+          y: 60,
+          width: 92,
+          height: 106,
+          preserveAspectRatio: 'xMidYMid meet',
+        },
+        isoRight
+      );
+      // Deep-teal "OK" status mini-plaque contrasting healthy machine vs. 4x routine CHF costs
+      svgEl(
+        'rect',
+        {
+          x: '868',
+          y: '58',
+          width: '46',
+          height: '21',
+          rx: '2',
+          fill: '#fffbee',
+          stroke: '#2b6f6b',
+          'stroke-width': '1.15',
+        },
+        isoRight
+      );
+      svgEl(
+        'rect',
+        {
+          x: '868',
+          y: '58',
+          width: '3.5',
+          height: '21',
+          rx: '1',
+          fill: '#2b6f6b',
+        },
+        isoRight
+      );
+      const okTxt = svgEl(
+        'text',
+        {
+          x: '893',
+          y: '72',
+          'text-anchor': 'middle',
+          'font-family': 'JetBrains Mono, monospace',
+          'font-size': '9.5',
+          'font-weight': '700',
+          fill: '#2b6f6b',
+        },
+        isoRight
+      );
+      okTxt.textContent = '✓ OK';
+
+      uBars.forEach((uPos, idx) => {
+        drawIsoBox(isoRight, ox, oy, uPos, 0.25, 0.36, 1.35, 1.0, 1.7, sc, {
+          top: '#b89b52',
+          left: '#99803f',
+          right: '#7e6830',
+          stroke: '#5c4b20',
+          sw: 0.85,
+        });
+        const lblPt = isoPt(ox, oy, uPos + 0.675, 2.45, 0, sc);
+        const t = svgEl(
+          'text',
+          {
+            x: lblPt[0],
+            y: lblPt[1],
+            'text-anchor': 'middle',
+            'font-family': 'JetBrains Mono, monospace',
+            'font-size': '10.5',
+            'font-weight': '700',
+            fill: '#88743e',
+          },
+          isoRight
+        );
+        t.textContent = `Q${idx + 1}`;
+      });
+    }
+
+    // Overview poles now trigger the shared full-slide .ex-dive panel in docs/case-deep-dive.js.
+  }
+
+  // -------------------------------------------------------------------------
+  // Slide 11: Stakeholder Perspectives (3 Personas + 5-Axis Spider + Deltaco)
+  // -------------------------------------------------------------------------
+  function initStakeholderSpider() {
+    const layout = document.getElementById('stakeholderSpiderLayout');
+    const svg = document.getElementById('stakeholderSpiderSvg');
+    if (!layout || !svg) return;
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const CX = 490;
+    const CY = 188;
+    const R_HUB = 28;
+    const R_MAX = 82;
+    const N_AXES = 5;
+
+    function svgEl(tag, attrs, parent) {
+      const node = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
+      }
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    function spiderPt(axisIdx, val1to5) {
+      const angle = (-90 + axisIdx * (360 / N_AXES)) * (Math.PI / 180);
+      const r = R_HUB + (val1to5 / 5) * (R_MAX - R_HUB);
+      return [+(CX + r * Math.cos(angle)).toFixed(1), +(CY + r * Math.sin(angle)).toFixed(1)];
+    }
+
+    const webHost = document.getElementById('shWebRings');
+    if (webHost) {
+      for (let lv = 1; lv <= 5; lv++) {
+        const ringPts = [];
+        for (let a = 0; a < N_AXES; a++) {
+          ringPts.push(spiderPt(a, lv).join(','));
+        }
+        svgEl(
+          'polygon',
+          {
+            points: ringPts.join(' '),
+            fill: lv === 5 ? '#fffbee' : 'none',
+            'fill-opacity': lv === 5 ? '0.65' : '0',
+            stroke: lv === 5 ? 'rgba(89,89,89,0.28)' : 'rgba(89,89,89,0.16)',
+            'stroke-width': lv === 5 ? '1.05' : '0.85',
+            'stroke-dasharray': lv === 5 ? 'none' : '2.5 3',
+          },
+          webHost
+        );
+      }
+
+      for (let k = 0; k < N_AXES; k++) {
+        const p0 = spiderPt(k, 0);
+        const p1 = spiderPt(k, 5);
+        svgEl(
+          'line',
+          {
+            x1: p0[0],
+            y1: p0[1],
+            x2: p1[0],
+            y2: p1[1],
+            stroke: 'rgba(89,89,89,0.34)',
+            'stroke-width': '1.05',
+          },
+          webHost
+        );
+      }
+    }
+
+    // 5 business dimensions: [Verfügbarkeit, Service-Marge, Diagnose & Fix, Wenig Fehlalarme, Vorlaufzeit & Planbarkeit]
+    const ROLES = {
+      kunde: {
+        accent: '#c06038',
+        diveId: 'sh-kunde',
+        label: 'Sandra Keller',
+        scores: [5, 1, 3, 2, 4],
+        caption: 'Sandra Keller (Rot): Verfügbarkeit 5/5 & Vorlaufzeit 4/5 — wenig Sensibilität für Marge (1/5)',
+      },
+      service: {
+        accent: '#88743e',
+        diveId: 'sh-service',
+        label: 'Marco Brunner',
+        scores: [3, 3, 5, 5, 5],
+        caption: 'Marco Brunner (Ocker): Diagnose, Fehlalarm-Schutz & Vorlaufzeit 5/5 — teilt Planbarkeit mit Sandra',
+      },
+      gl: {
+        accent: '#2b6f6b',
+        diveId: 'sh-gl',
+        label: 'Thomas Meier',
+        scores: [4, 5, 3, 4, 3],
+        caption: 'Thomas Meier (Teal): Service-Marge 5/5 — muss Sandras Uptime (4/5) & Marcos Effizienz (4/5) balancieren',
+      },
+    };
+
+    const polysHost = document.getElementById('shSpiderPolys');
+    if (polysHost) {
+      ['kunde', 'service', 'gl'].forEach((roleKey) => {
+        const role = ROLES[roleKey];
+        const g = svgEl(
+          'g',
+          {
+            class: 'sh-poly-group',
+            'data-dive': role.diveId,
+            'data-sh-role': roleKey,
+            role: 'button',
+            tabindex: '0',
+            'aria-label': `5-Achsen-Profil ${role.label} in Spider Map — Deep Dive öffnen`,
+          },
+          polysHost
+        );
+
+        const coords = role.scores.map((sc, idx) => spiderPt(idx, sc));
+        svgEl(
+          'polygon',
+          {
+            class: 'sh-poly-shape',
+            points: coords.map((c) => `${c[0]},${c[1]}`).join(' '),
+            fill: role.accent,
+            stroke: role.accent,
+            'stroke-linejoin': 'round',
+          },
+          g
+        );
+
+        coords.forEach((c, idx) => {
+          svgEl(
+            'circle',
+            {
+              cx: c[0],
+              cy: c[1],
+              r: role.scores[idx] === 5 ? '3.2' : '2.3',
+              fill: role.accent,
+            },
+            g
+          );
+        });
+      });
+    }
+
+    const stage = layout.querySelector('.sh-stage');
+    const nodes = Array.from(svg.querySelectorAll('.sh-node[data-sh-role]'));
+    const polys = Array.from(svg.querySelectorAll('.sh-poly-group[data-sh-role]'));
+    const captionEl = document.getElementById('shSpiderCaption');
+    const defaultCap = '5 Ziel-Dimensionen im Vergleich — Gemeinsamkeiten & Konflikte auf einen Blick';
+
+    let hoveredRole = null;
+
+    function applyHoverFocus() {
+      svg.classList.toggle('has-emphasis', Boolean(hoveredRole));
+      nodes.forEach((n) => {
+        n.classList.toggle('is-hovered', hoveredRole === n.dataset.shRole);
+      });
+      polys.forEach((p) => {
+        p.classList.toggle('is-emphasized', hoveredRole === p.dataset.shRole);
+      });
+      if (captionEl) {
+        if (hoveredRole && ROLES[hoveredRole]) {
+          captionEl.textContent = ROLES[hoveredRole].caption;
+          captionEl.setAttribute('fill', ROLES[hoveredRole].accent);
+        } else {
+          captionEl.textContent = defaultCap;
+          captionEl.setAttribute('fill', '#8a867a');
+        }
+      }
+    }
+
+    // Hover highlights the person and polygon; clicks / Enter / Space bubble to case-deep-dive.js.
+    nodes.concat(polys).forEach((elItem) => {
+      const r = elItem.dataset.shRole;
+      elItem.addEventListener('mouseenter', () => {
+        hoveredRole = r;
+        applyHoverFocus();
+      });
+      elItem.addEventListener('mouseleave', () => {
+        if (hoveredRole === r) hoveredRole = null;
+        applyHoverFocus();
+      });
+    });
+
+    if (stage) {
+      stage.addEventListener('mouseleave', () => {
+        hoveredRole = null;
+        applyHoverFocus();
+      });
+    }
+  }
 
   // -------------------------------------------------------------------------
   // Slide 4: Fokus Schweiz (Interactive Swiss Map + Single-Company Spotlight)
@@ -3367,7 +3893,63 @@ def _execute_crisp_cell(code_str, rows_json):
     });
   }
 
+  // -------------------------------------------------------------------------
+  // Slide 12 (and any [data-reveal-steps] slide): Progressive Click Reveal
+  // -------------------------------------------------------------------------
+  function initSlideStepReveals() {
+    document.querySelectorAll('.stage-step-panel[data-reveal-steps]').forEach((panel) => {
+      const max = Number(panel.dataset.revealSteps || 0);
+      if (max <= 0) return;
+
+      const items = Array.from(panel.querySelectorAll('[data-reveal-step]'));
+      const layout = panel.querySelector('.ex-dive-overview');
+      let step = max;
+
+      function setStep(next) {
+        step = Math.max(0, Math.min(max, next));
+        items.forEach((el) => {
+          const req = Number(el.dataset.revealStep || 1);
+          const hidden = req > step;
+          el.classList.toggle('is-hidden-step', hidden);
+          el.setAttribute('aria-hidden', String(hidden));
+        });
+      }
+
+      function advance() {
+        if (step >= max) return false;
+        setStep(step + 1);
+        return true;
+      }
+
+      function retreat() {
+        if (step <= 0) return false;
+        setStep(step - 1);
+        return true;
+      }
+
+      if (layout) {
+        layout.addEventListener('click', (e) => {
+          if (e.target.closest('[data-dive], button, a')) return;
+          if (step < max) setStep(step + 1);
+        });
+      }
+
+      panel._revealCtrl = {
+        getStep: () => step,
+        setStep,
+        max,
+        advance,
+        retreat,
+      };
+
+      setStep(max);
+    });
+  }
+
   // Initial modular section setup, layout & render
+  initSlideStepReveals();
+  initBusinessCaseDilemma();
+  initStakeholderSpider();
   initSwissMapSpotlight();
   initServiceTiers();
   initModularSections();
