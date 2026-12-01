@@ -3076,27 +3076,77 @@ def _execute_crisp_cell(code_str, rows_json):
 
     const isoLeft = document.getElementById('bcIsoLeft');
     if (isoLeft) {
-      drawIsoBox(isoLeft, 152, 132, -0.4, -0.4, 0, 4.5, 3.3, 0.36, 19.2, {
+      drawIsoBox(isoLeft, 146, 138, -0.4, -0.4, 0, 4.5, 3.3, 0.36, 19.2, {
         top: '#f7f2e2',
         left: '#e4dcc5',
         right: '#d3cab0',
         stroke: '#c06038',
         sw: 0.95,
       });
-      // Place our reusable isometric Deltaco FT-532 asset on the left plinth behind the cost pillar
+      // Enlarged Deltaco FT-532 on the left plinth behind the red cost pillar
       svgEl(
         'image',
         {
           href: 'assets/fan/deltaco-ft-532-front-left.svg',
-          x: 96,
-          y: 66,
-          width: 84,
-          height: 96,
+          x: 82,
+          y: 58,
+          width: 96,
+          height: 110,
           preserveAspectRatio: 'xMidYMid meet',
         },
         isoLeft
       );
-      drawIsoBox(isoLeft, 152, 132, 2.45, 0.35, 0.36, 1.2, 1.2, 3.8, 19.2, {
+      // Terracotta vibration ripples + warning triangle cue ("failing machine")
+      svgEl(
+        'path',
+        {
+          d: 'M 85 78 A 38 38 0 0 0 82 106',
+          fill: 'none',
+          stroke: '#c06038',
+          'stroke-width': '1.6',
+          'stroke-linecap': 'round',
+        },
+        isoLeft
+      );
+      svgEl(
+        'path',
+        {
+          d: 'M 78 73 A 46 46 0 0 0 74 110',
+          fill: 'none',
+          stroke: '#c06038',
+          'stroke-width': '1.35',
+          'stroke-linecap': 'round',
+          opacity: '0.78',
+        },
+        isoLeft
+      );
+      svgEl(
+        'polygon',
+        {
+          points: '88,52 75,74 101,74',
+          fill: '#fffbee',
+          stroke: '#c06038',
+          'stroke-width': '1.45',
+          'stroke-linejoin': 'round',
+        },
+        isoLeft
+      );
+      svgEl(
+        'line',
+        {
+          x1: '88',
+          y1: '59',
+          x2: '88',
+          y2: '67',
+          stroke: '#c06038',
+          'stroke-width': '1.9',
+          'stroke-linecap': 'round',
+        },
+        isoLeft
+      );
+      svgEl('circle', { cx: '88', cy: '70.5', r: '1.2', fill: '#c06038' }, isoLeft);
+
+      drawIsoBox(isoLeft, 146, 138, 2.55, 0.35, 0.36, 1.15, 1.15, 3.75, 19.2, {
         top: '#c06038',
         left: '#a44f2c',
         right: '#873f22',
@@ -3107,7 +3157,8 @@ def _execute_crisp_cell(code_str, rows_json):
 
     const isoCenter = document.getElementById('bcIsoCenter');
     if (isoCenter) {
-      drawIsoBox(isoCenter, 490, 140, -0.4, -0.3, 0, 3.4, 3.0, 0.36, 20, {
+      // Hero center: dashed cream-and-blue plinth + ghosted Deltaco FT-532 inside scan brackets
+      drawIsoBox(isoCenter, 490, 136, -0.6, -0.5, 0, 4.2, 3.6, 0.36, 19.5, {
         top: '#fffbee',
         left: '#f7f2e2',
         right: '#ebe4d0',
@@ -3115,38 +3166,133 @@ def _execute_crisp_cell(code_str, rows_json):
         sw: 1.05,
         dash: '4 3',
       });
-      drawIsoBox(isoCenter, 490, 140, 0.55, 0.45, 0.36, 1.5, 1.5, 1.4, 20, {
-        top: 'none',
-        left: 'none',
-        right: 'none',
-        stroke: '#3d6b99',
-        sw: 1.1,
-        dash: '4 3',
+      svgEl(
+        'image',
+        {
+          href: 'assets/fan/deltaco-ft-532-front-left.svg',
+          x: 438,
+          y: 56,
+          width: 104,
+          height: 118,
+          preserveAspectRatio: 'xMidYMid meet',
+          opacity: '0.36',
+          style: 'filter: grayscale(100%) contrast(0.95)',
+        },
+        isoCenter
+      );
+      [
+        'M 434 66 L 434 50 L 450 50',
+        'M 530 50 L 546 50 L 546 66',
+        'M 434 160 L 434 176 L 450 176',
+        'M 530 176 L 546 176 L 546 160',
+      ].forEach((dStr) => {
+        svgEl(
+          'path',
+          {
+            d: dStr,
+            fill: 'none',
+            stroke: '#3d6b99',
+            'stroke-width': '1.35',
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+            opacity: '0.78',
+          },
+          isoCenter
+        );
       });
     }
 
     const isoRight = document.getElementById('bcIsoRight');
     if (isoRight) {
-      drawIsoBox(isoRight, 814, 128, -0.45, -0.45, 0, 4.6, 4.2, 0.36, 17.8, {
+      const ox = 708;
+      const oy = 112;
+      const sc = 14.5;
+      drawIsoBox(isoRight, ox, oy, -0.3, -3.6, 0, 10.7, 5.25, 0.36, sc, {
         top: '#f7f2e2',
         left: '#e6dec8',
         right: '#d6ccb1',
         stroke: '#88743e',
         sw: 0.95,
       });
-      [
-        { u: 0.2, v: 0.2, h: 1.45 },
-        { u: 2.1, v: 0.2, h: 1.45 },
-        { u: 0.2, v: 1.9, h: 1.45 },
-        { u: 2.1, v: 1.9, h: 1.45 },
-      ].forEach((b) => {
-        drawIsoBox(isoRight, 814, 128, b.u, b.v, 0.36, 1.4, 1.3, b.h, 17.8, {
+      const uBars = [0.2, 2.35, 4.5, 6.65];
+      // Enlarged healthy Deltaco FT-532 standing solidly inside the rear-right cream terrace
+      svgEl(
+        'image',
+        {
+          href: 'assets/fan/deltaco-ft-532-front-left.svg',
+          x: 786,
+          y: 60,
+          width: 92,
+          height: 106,
+          preserveAspectRatio: 'xMidYMid meet',
+        },
+        isoRight
+      );
+      // Deep-teal "OK" status mini-plaque contrasting healthy machine vs. 4x routine CHF costs
+      svgEl(
+        'rect',
+        {
+          x: '868',
+          y: '58',
+          width: '46',
+          height: '21',
+          rx: '2',
+          fill: '#fffbee',
+          stroke: '#2b6f6b',
+          'stroke-width': '1.15',
+        },
+        isoRight
+      );
+      svgEl(
+        'rect',
+        {
+          x: '868',
+          y: '58',
+          width: '3.5',
+          height: '21',
+          rx: '1',
+          fill: '#2b6f6b',
+        },
+        isoRight
+      );
+      const okTxt = svgEl(
+        'text',
+        {
+          x: '893',
+          y: '72',
+          'text-anchor': 'middle',
+          'font-family': 'JetBrains Mono, monospace',
+          'font-size': '9.5',
+          'font-weight': '700',
+          fill: '#2b6f6b',
+        },
+        isoRight
+      );
+      okTxt.textContent = '✓ OK';
+
+      uBars.forEach((uPos, idx) => {
+        drawIsoBox(isoRight, ox, oy, uPos, 0.25, 0.36, 1.35, 1.0, 1.7, sc, {
           top: '#b89b52',
           left: '#99803f',
           right: '#7e6830',
           stroke: '#5c4b20',
           sw: 0.85,
         });
+        const lblPt = isoPt(ox, oy, uPos + 0.675, 2.45, 0, sc);
+        const t = svgEl(
+          'text',
+          {
+            x: lblPt[0],
+            y: lblPt[1],
+            'text-anchor': 'middle',
+            'font-family': 'JetBrains Mono, monospace',
+            'font-size': '10.5',
+            'font-weight': '700',
+            fill: '#88743e',
+          },
+          isoRight
+        );
+        t.textContent = `Q${idx + 1}`;
       });
     }
 

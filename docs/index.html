@@ -1892,74 +1892,80 @@
 
                 <div id="bcDilemmaLayout" class="ex-dive-overview bc-dilemma-layout">
                   <div class="bc-dilemma-stage">
-                    <svg id="bcDilemmaSvg" class="bc-dilemma-svg" viewBox="0 0 980 318" role="img" aria-label="Isometrische Darstellung des Servitization-Dilemmas: zu spät handeln, offener Problemkorridor oder zu oft pauschal warten">
+                    <svg id="bcDilemmaSvg" class="bc-dilemma-svg" viewBox="0 0 980 330" role="img" aria-label="Isometrische Darstellung des Servitization-Dilemmas: 1x Eskalationskosten vs. Q1-Q4 Routinekosten bei offenem Blindflug-Korridor">
                       <!-- Subtle drafting horizontal rules -->
                       <g opacity="0.22" stroke="rgba(89,89,89,0.28)" stroke-width="0.7">
-                        <line x1="20" y1="264" x2="960" y2="264" stroke-dasharray="2 4" />
-                        <line x1="20" y1="178" x2="960" y2="178" stroke-dasharray="2 4" />
-                        <line x1="20" y1="90" x2="960" y2="90" stroke-dasharray="2 4" />
+                        <line x1="18" y1="268" x2="962" y2="268" stroke-dasharray="2 4" />
+                        <line x1="18" y1="180" x2="962" y2="180" stroke-dasharray="2 4" />
+                        <line x1="18" y1="88" x2="962" y2="88" stroke-dasharray="2 4" />
                       </g>
 
                       <!-- POLE 01: ZU SPÄT · REAKTIV -->
                       <g class="bc-dilemma-pole" data-dive="bc-late" data-bc-pole="late" role="button" tabindex="0" aria-label="Pol 01: Zu spät handeln — Deep Dive öffnen">
                         <g id="bcIsoLeft"></g>
 
-                        <rect x="216" y="24" width="114" height="44" rx="2" fill="#fffbee" stroke="#c06038" stroke-width="1" />
-                        <text x="273" y="41" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#c06038">STILLSTAND !</text>
-                        <text x="273" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#595959">Notfall + Pönale</text>
+                        <!-- Leader to red cost spike -->
+                        <line x1="196" y1="60" x2="196" y2="75" stroke="#c06038" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <rect x="166" y="12" width="144" height="48" rx="2" fill="#fffbee" stroke="#c06038" stroke-width="1" />
+                        <rect x="166" y="12" width="4" height="48" rx="1" fill="#c06038" />
+                        <text x="180" y="31" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#c06038">1× CHF +++</text>
+                        <text x="180" y="49" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#595959">Stillstand + Pönale</text>
 
                         <!-- Anchored Arduino Callout Plaque -->
-                        <rect class="bc-dilemma-plate" x="24" y="212" width="272" height="48" rx="2" />
-                        <rect x="24" y="212" width="4" height="48" rx="1" fill="#c06038" />
-                        <text x="38" y="230" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#c06038">01 · ZU SPÄT · REAKTIV</text>
-                        <text x="38" y="249" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#3d3d3d">Ungeplanter Ausfall trifft P&amp;L</text>
+                        <rect class="bc-dilemma-plate" x="18" y="212" width="290" height="54" rx="2" />
+                        <rect x="18" y="212" width="4" height="54" rx="1" fill="#c06038" />
+                        <text x="34" y="232" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#c06038">01 · ZU SPÄT · REAKTIV</text>
+                        <text x="34" y="253" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Ungeplanter Ausfall trifft P&amp;L</text>
                       </g>
 
                       <!-- Opposing Pressure Arrows -->
                       <g opacity="0.72" pointer-events="none">
-                        <line x1="342" y1="126" x2="394" y2="126" stroke="#c06038" stroke-width="1.4" stroke-dasharray="3 2" />
-                        <path d="M390 121.5 L399 126 L390 130.5 L392.5 126 Z" fill="#c06038" />
-                        <line x1="638" y1="126" x2="586" y2="126" stroke="#88743e" stroke-width="1.4" stroke-dasharray="3 2" />
-                        <path d="M590 121.5 L581 126 L590 130.5 L587.5 126 Z" fill="#88743e" />
+                        <line x1="328" y1="130" x2="382" y2="130" stroke="#c06038" stroke-width="1.5" stroke-dasharray="3 2" />
+                        <path d="M378 125 L388 130 L378 135 L380.8 130 Z" fill="#c06038" />
+                        <line x1="652" y1="130" x2="598" y2="130" stroke="#88743e" stroke-width="1.5" stroke-dasharray="3 2" />
+                        <path d="M602 125 L592 130 L602 135 L599.2 130 Z" fill="#88743e" />
                       </g>
 
-                      <!-- POLE 02: BLINDFLUG-LÜCKE (KERNPROBLEM) -->
+                      <!-- POLE 02: BLINDFLUG-LÜCKE (KERNPROBLEM) — HERO FAN CENTER -->
                       <g class="bc-dilemma-pole" data-dive="bc-blind" data-bc-pole="blind" role="button" tabindex="0" aria-label="Pol 02: Blindflug-Lücke bei 0 Felddaten — Deep Dive öffnen">
                         <g id="bcIsoCenter"></g>
 
-                        <circle cx="490" cy="84" r="21" fill="#fffbee" stroke="#3d6b99" stroke-width="1.6" stroke-dasharray="4 2.5" />
-                        <text x="490" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" fill="#3d6b99">?</text>
-                        <rect x="422" y="16" width="136" height="20" rx="2" fill="#fffbee" stroke="rgba(61,107,153,0.45)" />
-                        <text x="490" y="29" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#3d6b99">GESUCHT · 0 DATEN</text>
+                        <circle cx="490" cy="108" r="20" fill="#fffbee" fill-opacity="0.94" stroke="#3d6b99" stroke-width="1.6" stroke-dasharray="4 2.5" />
+                        <text x="490" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="21" font-weight="700" fill="#3d6b99">?</text>
+                        <rect x="396" y="12" width="188" height="26" rx="2" fill="#fffbee" stroke="rgba(61,107,153,0.45)" />
+                        <text x="490" y="29" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#3d6b99">GESUCHT · 0 FELDDATEN</text>
 
                         <!-- Anchored Arduino Callout Plaque -->
-                        <rect class="bc-dilemma-plate" x="346" y="212" width="288" height="48" rx="2" />
-                        <rect x="346" y="212" width="4" height="48" rx="1" fill="#3d6b99" />
-                        <text x="360" y="230" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#3d6b99">02 · BLINDFLUG-LÜCKE (KERNPROBLEM)</text>
-                        <text x="360" y="249" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#3d3d3d">Kein Einblick in Zustand vor Ausfall</text>
+                        <rect class="bc-dilemma-plate" x="344" y="212" width="292" height="54" rx="2" />
+                        <rect x="344" y="212" width="4" height="54" rx="1" fill="#3d6b99" />
+                        <text x="360" y="232" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#3d6b99">02 · BLINDFLUG-LÜCKE (KERNPROBLEM)</text>
+                        <text x="360" y="253" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Kein Einblick in Zustand vor Ausfall</text>
                       </g>
 
                       <!-- POLE 03: ZU OFT · PAUSCHAL -->
                       <g class="bc-dilemma-pole" data-dive="bc-often" data-bc-pole="often" role="button" tabindex="0" aria-label="Pol 03: Zu oft pauschal warten — Deep Dive öffnen">
                         <g id="bcIsoRight"></g>
 
-                        <rect x="646" y="24" width="128" height="44" rx="2" fill="#fffbee" stroke="#88743e" stroke-width="1" />
-                        <text x="710" y="41" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#88743e">FIXES INTERVALL</text>
-                        <text x="710" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#595959">unnötige Anfahrten</text>
+                        <!-- 4x CHF recurring cost badge -->
+                        <line x1="724" y1="58" x2="724" y2="92" stroke="#88743e" stroke-width="1.2" stroke-dasharray="2.5 2" />
+                        <rect x="646" y="12" width="164" height="46" rx="2" fill="#fffbee" stroke="#88743e" stroke-width="1" />
+                        <rect x="646" y="12" width="4" height="46" rx="1" fill="#88743e" />
+                        <text x="660" y="30" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#88743e">4× CHF · INTERVALL</text>
+                        <text x="660" y="47" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#595959">4× Besuch (Q1–Q4)</text>
 
                         <!-- Anchored Arduino Callout Plaque -->
-                        <rect class="bc-dilemma-plate" x="684" y="212" width="272" height="48" rx="2" />
-                        <rect x="684" y="212" width="4" height="48" rx="1" fill="#88743e" />
-                        <text x="698" y="230" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#88743e">03 · ZU OFT · PAUSCHAL</text>
-                        <text x="698" y="249" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#3d3d3d">Routinebesuche fressen Marge</text>
+                        <rect class="bc-dilemma-plate" x="672" y="212" width="290" height="54" rx="2" />
+                        <rect x="672" y="212" width="4" height="54" rx="1" fill="#88743e" />
+                        <text x="688" y="232" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#88743e">03 · ZU OFT · PAUSCHAL</text>
+                        <text x="688" y="253" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Routinebesuche fressen Marge</text>
                       </g>
 
                       <!-- Bottom Continuity Axis -->
-                      <line x1="24" y1="284" x2="948" y2="284" stroke="rgba(89,89,89,0.4)" stroke-width="1.2" />
-                      <path d="M944 279.5 L954 284 L944 288.5 L946.5 284 Z" fill="rgba(89,89,89,0.65)" />
-                      <text x="24" y="305" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="#c06038">Risiko: Stillstand beim Kunden</text>
-                      <text x="490" y="305" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="#3d6b99">Zielkorridor heute ohne Daten nicht steuerbar</text>
-                      <text x="954" y="305" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="#88743e">Kosten: blinde Routinewartung</text>
+                      <line x1="18" y1="290" x2="954" y2="290" stroke="rgba(89,89,89,0.45)" stroke-width="1.3" />
+                      <path d="M950 285.5 L960 290 L950 294.5 L952.5 290 Z" fill="rgba(89,89,89,0.7)" />
+                      <text x="18" y="314" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#c06038">Risiko: Stillstand beim Kunden</text>
+                      <text x="490" y="314" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#3d6b99">Zielkorridor heute ohne Daten nicht steuerbar</text>
+                      <text x="960" y="314" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#88743e">Kosten: blinde Routinewartung</text>
                     </svg>
                   </div>
                 </div>
@@ -3795,7 +3801,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=37"></script>
+  <script src="app.js?v=43"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>
