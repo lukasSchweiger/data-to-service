@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=82" />
+  <link rel="stylesheet" href="styles.css?v=84" />
 </head>
 <body>
   <div class="page-container">
@@ -1474,7 +1474,7 @@
               <div class="stage-step-panel orig-slide-panel is-active" data-step="0" data-slide-tab="CRISP-DM &amp; ML(Q)">
                 <h2 class="orig-slide-title">CRISP-DM &amp; CRISP-ML(Q)</h2>
 
-                <div id="crispCycleLayout" class="crisp-cycle-layout">
+                <div id="crispCycleLayout" class="ex-dive-overview crisp-cycle-layout">
                   <div class="crisp-cycle-stage">
                     <svg class="crisp-cycle-svg" viewBox="0 0 660 520" role="img" aria-label="Interaktiver CRISP-DM und CRISP-ML(Q) Prozesszyklus">
                       <defs>
@@ -1522,90 +1522,361 @@
 
                       <!-- Concentric Circular Process Arrows (all sharing center 330, 260) -->
                       <g fill="none" stroke-linecap="round">
-                        <!-- Business <-> Data Understanding (concentric r=140 / r=127) -->
                         <path d="M 311.0 121.3 A 140 140 0 0 1 349.0 121.3" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
                         <path d="M 349.0 134.4 A 127 127 0 0 0 311.0 134.4" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
-                        <!-- Data Understanding -> Data Preparation (concentric R=154) -->
                         <path d="M 443.6 156.0 A 154 154 0 0 1 462.8 182.0" stroke="#746f63" stroke-width="2.4" marker-end="url(#crispArrowMuted)" />
-                        <!-- Data Preparation <-> Modeling (concentric r=148 / r=135) -->
                         <path d="M 476.6 240.0 A 148 148 0 0 1 476.6 280.0" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
                         <path d="M 463.5 280.0 A 135 135 0 0 0 463.5 240.0" stroke="#746f63" stroke-width="2.2" marker-end="url(#crispArrowMuted)" />
-                        <!-- Modeling -> Evaluation (concentric R=154) -->
                         <path d="M 462.8 338.0 A 154 154 0 0 1 400.0 397.2" stroke="#746f63" stroke-width="2.4" marker-end="url(#crispArrowMuted)" />
-                        <!-- Evaluation -> Deployment (concentric R=154) -->
                         <path d="M 260.0 397.2 A 154 154 0 0 1 178.8 289.0" stroke="#746f63" stroke-width="2.4" marker-end="url(#crispArrowMuted)" />
-
-                        <!-- Evaluation -> Business Understanding (sole non-concentric interior feedback curve) -->
                         <path d="M 344 385 C 398 318 396 226 294 156" stroke="rgba(116, 111, 99, 0.72)" stroke-width="2.1" marker-end="url(#crispArrowReturn)" />
-
-                        <!-- CRISP-ML(Q) Monitoring & Drift Loop (concentric R=154 split cleanly around pill) -->
                         <path d="M 178.8 231.0 A 154 154 0 0 1 185.2 207.5" stroke="#c06038" stroke-width="2.1" stroke-dasharray="4 3.5" />
                         <path d="M 198.7 179.5 A 154 154 0 0 1 216.4 156.0" stroke="#c06038" stroke-width="2.1" stroke-dasharray="4 3.5" marker-end="url(#crispArrowTemp)" />
                       </g>
 
-                      <g class="crisp-phase-node" data-crisp-phase="monitoring" tabindex="0" role="button" aria-pressed="false" aria-label="Monitoring und Maintenance (CRISP-ML(Q))">
+                      <g class="crisp-phase-node" data-dive="crisp-monitoring" tabindex="0" role="button" aria-label="Monitoring und Maintenance (CRISP-ML(Q)) — Deep Dive öffnen">
                         <rect class="crisp-node-rect" x="125" y="181.5" width="132" height="24" rx="2" />
                         <rect x="125" y="181.5" width="3.5" height="24" fill="#c06038" />
                         <text class="crisp-mon-pill-text" x="192.5" y="197">Monitoring &amp; Drift</text>
                       </g>
 
                       <!-- 6 CRISP-DM Phase Nodes (Arduino Callout Standard: #fffbee + 4px left accent bar) -->
-                      <g class="crisp-phase-node" data-crisp-phase="business" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 1: Business Understanding">
+                      <g class="crisp-phase-node" data-dive="crisp-business" tabindex="0" role="button" aria-label="Phase 1: Business Understanding — Deep Dive öffnen">
                         <rect class="crisp-node-rect" x="176" y="104" width="128" height="46" rx="2" />
                         <rect x="176" y="104" width="4" height="46" fill="#2b6f6b" />
                         <text class="crisp-node-label" x="242" y="124">Business</text>
                         <text class="crisp-node-label" x="242" y="140">Understanding</text>
                       </g>
-                      <g class="crisp-phase-node" data-crisp-phase="data" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 2: Data Understanding">
+                      <g class="crisp-phase-node" data-dive="crisp-data" tabindex="0" role="button" aria-label="Phase 2: Data Understanding — Deep Dive öffnen">
                         <rect class="crisp-node-rect" x="356" y="104" width="128" height="46" rx="2" />
                         <rect x="356" y="104" width="4" height="46" fill="#3d6b99" />
                         <text class="crisp-node-label" x="422" y="124">Data</text>
                         <text class="crisp-node-label" x="422" y="140">Understanding</text>
                       </g>
-                      <g class="crisp-phase-node" data-crisp-phase="prep" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 3: Data Preparation">
+                      <g class="crisp-phase-node" data-dive="crisp-prep" tabindex="0" role="button" aria-label="Phase 3: Data Preparation — Deep Dive öffnen">
                         <rect class="crisp-node-rect" x="408" y="188" width="128" height="46" rx="2" />
                         <rect x="408" y="188" width="4" height="46" fill="#3d6b99" />
                         <text class="crisp-node-label" x="474" y="208">Data</text>
                         <text class="crisp-node-label" x="474" y="224">Preparation</text>
                       </g>
-                      <g class="crisp-phase-node" data-crisp-phase="modeling" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 4: Modeling">
+                      <g class="crisp-phase-node" data-dive="crisp-modeling" tabindex="0" role="button" aria-label="Phase 4: Modeling — Deep Dive öffnen">
                         <rect class="crisp-node-rect" x="408" y="286" width="128" height="46" rx="2" />
                         <rect x="408" y="286" width="4" height="46" fill="#3d6b99" />
                         <text class="crisp-node-label" x="474" y="314">Modeling</text>
                       </g>
-                      <g class="crisp-phase-node" data-crisp-phase="evaluation" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 5: Evaluation">
+                      <g class="crisp-phase-node" data-dive="crisp-evaluation" tabindex="0" role="button" aria-label="Phase 5: Evaluation — Deep Dive öffnen">
                         <rect class="crisp-node-rect" x="266" y="391" width="128" height="46" rx="2" />
                         <rect x="266" y="391" width="4" height="46" fill="#c06038" />
                         <text class="crisp-node-label" x="332" y="419">Evaluation</text>
                       </g>
-                      <g class="crisp-phase-node" data-crisp-phase="deployment" tabindex="0" role="button" aria-pressed="false" aria-label="Phase 6: Deployment">
+                      <g class="crisp-phase-node" data-dive="crisp-deployment" tabindex="0" role="button" aria-label="Phase 6: Deployment — Deep Dive öffnen">
                         <rect class="crisp-node-rect" x="112" y="237" width="128" height="46" rx="2" />
                         <rect x="112" y="237" width="4" height="46" fill="#c06038" />
                         <text class="crisp-node-label" x="178" y="265">Deployment</text>
                       </g>
                     </svg>
                   </div>
-
-                  <aside id="crispCycleDrawer" class="crisp-cycle-drawer" aria-live="polite" aria-hidden="true">
-                    <div class="crisp-ins-head">
-                      <div>
-                        <span id="crispDrawerKicker" class="crisp-ins-kicker"></span>
-                        <h3 id="crispDrawerTitle" class="crisp-ins-title"></h3>
-                      </div>
-                      <button id="crispDrawerClose" class="crisp-close-btn" type="button" aria-label="Phaseninfo schliessen">×</button>
-                    </div>
-                    <div class="crisp-ins-row">
-                      <span id="crispDrawerTaskLabel" class="crisp-ins-label">Kernaufgabe (CRISP-DM)</span>
-                      <p id="crispDrawerTask" class="crisp-ins-text"></p>
-                    </div>
-                    <div class="crisp-ins-row">
-                      <span class="crisp-ins-label">Qualitätssicherung · CRISP-ML(Q)</span>
-                      <p id="crispDrawerGate" class="crisp-ins-text"></p>
-                    </div>
-                  </aside>
                 </div>
 
-                <p class="ex-dive-hint">Phase anklicken für Kernaufgabe &amp; Quality Gate</p>
+                <p class="ex-dive-hint">Phase anklicken für den Deep Dive (Kernaufgabe &amp; Quality Gate)</p>
+
+                <!-- Deep Dive: CRISP-DM & CRISP-ML(Q) -->
+                <div class="ex-dive" hidden>
+                  <div class="ex-dive-bar crisp-dive-bar">
+                    <div class="ex-dive-tabs crisp-dive-tabs" role="tablist" aria-label="Deep Dive CRISP-DM und CRISP-ML(Q)">
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-business" aria-selected="false">
+                        <span class="ex-tab-short">01 Business</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">01 · Business Understanding</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-data" aria-selected="false">
+                        <span class="ex-tab-short">02 Data</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">02 · Data Understanding</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-prep" aria-selected="false">
+                        <span class="ex-tab-short">03 Prep</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">03 · Data Preparation</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-modeling" aria-selected="false">
+                        <span class="ex-tab-short">04 Model</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">04 · Modeling</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-evaluation" aria-selected="false">
+                        <span class="ex-tab-short">05 Eval</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">05 · Evaluation</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-deployment" aria-selected="false">
+                        <span class="ex-tab-short">06 Deploy</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">06 · Deployment</strong>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="crisp-monitoring" aria-selected="false">
+                        <span class="ex-tab-short">ML(Q)</span>
+                        <span class="ex-tab-open">
+                          <strong class="ex-tab-title">Monitoring &amp; Drift</strong>
+                        </span>
+                      </button>
+                    </div>
+                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
+                  </div>
+
+                  <div class="ex-dive-body">
+                    <!-- Phase 01: Business Understanding -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-business" role="tabpanel" aria-label="Phase 01 Business Understanding" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-vib);">
+                        <span class="crisp-dd-kicker">PHASE 01 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Business Understanding</h3>
+                        <p class="crisp-dd-sub">Jedes Datenprojekt startet bei Problemraum, Stakeholdern und klaren Zielmetriken — bevor ein erster Sensor ausgelesen wird.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-vib);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Fachliche Ziele und Rahmenbedingungen erfassen, in ein klar abgegrenztes Daten- oder ML-Problem übersetzen und Erfolgskriterien definieren.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-vib);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Wirtschaftliche und technische Machbarkeit vorab prüfen sowie messbare Business- und Modell-Erfolgskriterien festlegen.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Projektziel, Kosten-Nutzen-Bilanz &amp; KPI-Definition</td>
+                            <td>Technisch elegantes Modell, das wirtschaftlich oder betrieblich vorbeizielt</td>
+                            <td>Folien 8–10 (Problemraum, 3 Stakeholder &amp; Wartungslogik)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Phase 02: Data Understanding -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-data" role="tabpanel" aria-label="Phase 02 Data Understanding" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-press);">
+                        <span class="crisp-dd-kicker">PHASE 02 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Data Understanding</h3>
+                        <p class="crisp-dd-sub">Erste Messreihen am physischen System sichten, Signale prüfen und verstehen, welche Fehlerbilder überhaupt messbar sind.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Erste Datenbestände sammeln, explorativ beschreiben und auf Muster, Zusammenhänge sowie offensichtliche Lücken hin untersuchen.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Datenverfügbarkeit, Repräsentativität, Datenqualität und rechtliche Anforderungen systematisch verifizieren.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Explorative Signalprofile &amp; Qualitätsbericht</td>
+                            <td>Fehlende Fehlerklassen, blinde Sensorkanäle oder verzerrte Stichproben</td>
+                            <td>Block 03 (Arduino Nano 33 BLE Sense Pilot am Deltaco FT-532)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Phase 03: Data Preparation -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-prep" role="tabpanel" aria-label="Phase 03 Data Preparation" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-press);">
+                        <span class="crisp-dd-kicker">PHASE 03 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Data Preparation</h3>
+                        <p class="crisp-dd-sub">Aus rohen Zeitreihen entstehen saubere Fenster, bereinigte Labels und verlässliche Merkmale ohne Zeit-Leaks.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Rohdaten auswählen, bereinigen, transformieren und zu konsistenten Merkmalen (Features) für die Modellierung aufbereiten.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Reproduzierbare, versionierte Daten-Pipelines erstellen und Verzerrungen sowie Informationslecks (Data Leakage) ausschliessen.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Feature-Tabelle, Fenster-Pipeline &amp; sauberer Split</td>
+                            <td>Scheinbar perfekte Testgüte durch Data Leakage im Random Split</td>
+                            <td>Block 04 (Time Windows, Event-Labeling &amp; Train/Test Split)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Phase 04: Modeling -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-modeling" role="tabpanel" aria-label="Phase 04 Modeling" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-press);">
+                        <span class="crisp-dd-kicker">PHASE 04 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Modeling</h3>
+                        <p class="crisp-dd-sub">Von einfachen Schwellwerten über Bäume bis zu kompakten Zeitreihenmodellen systematisch vergleichen und kalibrieren.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Geeignete Verfahren auswählen, trainieren und deren Parameter iterativ im Austausch mit der Datenvorbereitung abstimmen.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-press);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Mit einfachem Basismodell starten, Experimente lückenlos dokumentieren und gegen Überanpassung (Overfitting) absichern.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Baseline-Benchmark &amp; trainierte Modellkandidaten</td>
+                            <td>Unnötige Komplexität ohne Mehrwert gegenüber robuster Baseline</td>
+                            <td>Block 04 (ML-Methodenvergleich &amp; Schwellwertkalibrierung)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Phase 05: Evaluation -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-evaluation" role="tabpanel" aria-label="Phase 05 Evaluation" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-temp);">
+                        <span class="crisp-dd-kicker">PHASE 05 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Evaluation</h3>
+                        <p class="crisp-dd-sub">Nicht nur F1 oder Accuracy zählen: Falschalarme und verpasste Ausfälle werden direkt in Service-Franken bewertet.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Modellgüte systematisch gegen die ursprünglichen Geschäftsziele prüfen und über Freigabe oder Rücksprung entscheiden.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Auf unabhängigen Testdaten validieren sowie Robustheit, Erklärbarkeit und fachliche Risiken vor dem Produktivgang bewerten.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Confusion Matrix &amp; CHF-Kostenmatrix (FP vs. FN)</td>
+                            <td>Hoher Accuracy-Wert trotz negativer Service-Marge im SLA</td>
+                            <td>Block 05 (Confusion Matrix &amp; Service-Ökonomie)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Phase 06: Deployment -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-deployment" role="tabpanel" aria-label="Phase 06 Deployment" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-temp);">
+                        <span class="crisp-dd-kicker">PHASE 06 · CRISP-DM &amp; CRISP-ML(Q)</span>
+                        <h3 class="crisp-dd-title">Deployment</h3>
+                        <p class="crisp-dd-sub">Vom isolierten Modell zum eingebetteten oder flottenweiten Service-Entscheid inklusive Digital Twin und klarer Fallback-Regel.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-DM)</h4>
+                          <p class="crisp-dd-text">Das geprüfte Modell verständlich aufbereiten und zuverlässig in operative Prozesse oder produktive Systeme integrieren.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Schrittweise einführen (z. B. Shadow- oder Pilotbetrieb), Zielhardware prüfen und klare Fallback-Mechanismen vorsehen.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Produktiver Entscheid-Workflow &amp; Hardware-Check</td>
+                            <td>Ausfälle auf Zielhardware oder ungeprüfte Auto-Einsätze im Feld</td>
+                            <td>Block 05 (Deployment-Muster &amp; Digital Twin im Service)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+
+                    <!-- Extension: Monitoring & Drift -->
+                    <article class="ex-case crisp-dd-case" data-dive="crisp-monitoring" role="tabpanel" aria-label="CRISP-ML(Q) Monitoring und Drift" hidden>
+                      <div class="info-box crisp-dd-lead" style="--crisp-accent: var(--c-temp);">
+                        <span class="crisp-dd-kicker">ERWEITERUNG · CRISP-ML(Q) BETRIEB</span>
+                        <h3 class="crisp-dd-title">Monitoring &amp; Maintenance</h3>
+                        <p class="crisp-dd-sub">Nach dem Rollout endet der Zyklus nicht — Verschleiss, neue Betriebsprofile und Flottendrift verlangen laufende Überwachung.</p>
+                      </div>
+                      <div class="crisp-dd-cols">
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Kernaufgabe (CRISP-ML(Q))</h4>
+                          <p class="crisp-dd-text">Leistung des produktiven Modells fortlaufend überwachen, da sich reale Daten und Umweltbedingungen über die Zeit verändern.</p>
+                        </section>
+                        <section class="info-box crisp-dd-card" style="--crisp-accent: var(--c-temp);">
+                          <h4 class="ex-label">Qualitätssicherung · CRISP-ML(Q)</h4>
+                          <p class="crisp-dd-text">Daten- und Konzeptdrift (Data/Concept Drift) früh erkennen und definierte Kriterien für gezieltes Neutraining auslösen.</p>
+                        </section>
+                      </div>
+                      <table class="ex-risk crisp-dd-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Typisches Artefakt</th>
+                            <th scope="col">Risiko ohne Quality Gate</th>
+                            <th scope="col">Bezug im Tages-Case</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Drift-Metriken, Retraining-Trigger &amp; Lebenszyklus-Log</td>
+                            <td>Schleichende Fehlalarme oder unbemerkter Güteverlust über Monate</td>
+                            <td>Schliesst den Kreis zurück zu Block 02 (SLA-Marge halten)</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </article>
+                  </div>
+                </div>
 
                 <div class="orig-slide-footer">
                   <span class="orig-slide-citation">
@@ -3288,7 +3559,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=34"></script>
+  <script src="app.js?v=35"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>

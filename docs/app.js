@@ -2960,192 +2960,7 @@ def _execute_crisp_cell(code_str, rows_json):
     }
   }, 100);
 
-  // -------------------------------------------------------------------------
-  // Slide 9: CRISP-DM & CRISP-ML(Q) Interactive Cycle (Option 3B)
-  // -------------------------------------------------------------------------
-  function initCrispCycle() {
-    const layout = document.getElementById('crispCycleLayout');
-    const drawer = document.getElementById('crispCycleDrawer');
-    if (!layout || !drawer) return;
-
-    const panel = layout.closest('.stage-step-panel');
-    const stage = layout.querySelector('.crisp-cycle-stage');
-    const nodes = Array.from(layout.querySelectorAll('.crisp-phase-node[data-crisp-phase]'));
-    const closeBtn = document.getElementById('crispDrawerClose');
-    const kickerEl = document.getElementById('crispDrawerKicker');
-    const titleEl = document.getElementById('crispDrawerTitle');
-    const taskLabelEl = document.getElementById('crispDrawerTaskLabel');
-    const taskEl = document.getElementById('crispDrawerTask');
-    const gateEl = document.getElementById('crispDrawerGate');
-
-    // Literature-grounded summaries (Wirth & Hipp, 2000; Studer et al., 2021)
-    const PHASES = {
-      business: {
-        kicker: 'Phase 01 · CRISP-DM',
-        color: '#2b6f6b',
-        title: 'Business Understanding',
-        taskLabel: 'Kernaufgabe (CRISP-DM)',
-        task: 'Fachliche Ziele und Rahmenbedingungen erfassen, in ein klar abgegrenztes Daten- oder ML-Problem übersetzen und Erfolgskriterien definieren.',
-        gate: 'Wirtschaftliche und technische Machbarkeit vorab prüfen sowie messbare Business- und Modell-Erfolgskriterien festlegen.',
-      },
-      data: {
-        kicker: 'Phase 02 · CRISP-DM',
-        color: '#3d6b99',
-        title: 'Data Understanding',
-        taskLabel: 'Kernaufgabe (CRISP-DM)',
-        task: 'Erste Datenbestände sammeln, explorativ beschreiben und auf Muster, Zusammenhänge sowie offensichtliche Lücken hin untersuchen.',
-        gate: 'Datenverfügbarkeit, Repräsentativität, Datenqualität und rechtliche Anforderungen systematisch verifizieren.',
-      },
-      prep: {
-        kicker: 'Phase 03 · CRISP-DM',
-        color: '#3d6b99',
-        title: 'Data Preparation',
-        taskLabel: 'Kernaufgabe (CRISP-DM)',
-        task: 'Rohdaten auswählen, bereinigen, transformieren und zu konsistenten Merkmalen (Features) für die Modellierung aufbereiten.',
-        gate: 'Reproduzierbare, versionierte Daten-Pipelines erstellen und Verzerrungen sowie Informationslecks (Data Leakage) ausschliessen.',
-      },
-      modeling: {
-        kicker: 'Phase 04 · CRISP-DM',
-        color: '#3d6b99',
-        title: 'Modeling',
-        taskLabel: 'Kernaufgabe (CRISP-DM)',
-        task: 'Geeignete Verfahren auswählen, trainieren und deren Parameter iterativ im Austausch mit der Datenvorbereitung abstimmen.',
-        gate: 'Mit einfachem Basismodell starten, Experimente lückenlos dokumentieren und gegen Überanpassung (Overfitting) absichern.',
-      },
-      evaluation: {
-        kicker: 'Phase 05 · CRISP-DM',
-        color: '#c06038',
-        title: 'Evaluation',
-        taskLabel: 'Kernaufgabe (CRISP-DM)',
-        task: 'Modellgüte systematisch gegen die ursprünglichen Geschäftsziele prüfen und über Freigabe oder Rücksprung entscheiden.',
-        gate: 'Auf unabhängigen Testdaten validieren sowie Robustheit, Erklärbarkeit und fachliche Risiken vor dem Produktivgang bewerten.',
-      },
-      deployment: {
-        kicker: 'Phase 06 · CRISP-DM',
-        color: '#c06038',
-        title: 'Deployment',
-        taskLabel: 'Kernaufgabe (CRISP-DM)',
-        task: 'Das geprüfte Modell verständlich aufbereiten und zuverlässig in operative Prozesse oder produktive Systeme integrieren.',
-        gate: 'Schrittweise einführen (z. B. Shadow- oder Pilotbetrieb), Zielhardware prüfen und klare Fallback-Mechanismen vorsehen.',
-      },
-      monitoring: {
-        kicker: 'Erweiterung · CRISP-ML(Q)',
-        color: '#c06038',
-        title: 'Monitoring & Maintenance',
-        taskLabel: 'Kernaufgabe (CRISP-ML(Q))',
-        task: 'Leistung des produktiven Modells fortlaufend überwachen, da sich reale Daten und Umweltbedingungen über die Zeit verändern.',
-        gate: 'Daten- und Konzeptdrift (Data/Concept Drift) früh erkennen und definierte Kriterien für gezieltes Neutraining auslösen.',
-      },
-    };
-
-    let selectedPhase = null;
-    let lastTrigger = null;
-
-    function isPanelVisible() {
-      if (!panel || !panel.classList.contains('is-active')) return false;
-      if (document.body.classList.contains('is-beamer-mode')) {
-        const sec = panel.closest('.section-block');
-        const stg = panel.closest('.section-stage');
-        if (sec && !sec.classList.contains('is-beamer-section')) return false;
-        if (stg && !stg.classList.contains('is-beamer-waypoint')) return false;
-      }
-      const r = layout.getBoundingClientRect();
-      return r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
-    }
-
-    function syncNodeStates(key) {
-      nodes.forEach((n) => {
-        const active = key !== null && n.dataset.crispPhase === key;
-        n.classList.toggle('is-selected', active);
-        n.setAttribute('aria-pressed', String(active));
-      });
-    }
-
-    function selectPhase(key, triggerEl) {
-      const info = PHASES[key];
-      if (!info) return;
-      selectedPhase = key;
-      if (triggerEl) lastTrigger = triggerEl;
-
-      drawer.style.setProperty('--crisp-accent', info.color);
-      drawer.setAttribute('aria-hidden', 'false');
-      if (kickerEl) kickerEl.textContent = info.kicker;
-      if (titleEl) titleEl.textContent = info.title;
-      if (taskLabelEl) taskLabelEl.textContent = info.taskLabel;
-      if (taskEl) taskEl.textContent = info.task;
-      if (gateEl) gateEl.textContent = info.gate;
-
-      layout.classList.add('has-selection');
-      if (panel) panel.classList.add('has-selection');
-      syncNodeStates(key);
-    }
-
-    function clearSelection({ restoreFocus = false } = {}) {
-      if (!selectedPhase) return;
-      const prev = selectedPhase;
-      selectedPhase = null;
-      layout.classList.remove('has-selection');
-      if (panel) panel.classList.remove('has-selection');
-      drawer.setAttribute('aria-hidden', 'true');
-      syncNodeStates(null);
-
-      if (!restoreFocus) return;
-      const target =
-        (lastTrigger && document.contains(lastTrigger) && lastTrigger) ||
-        layout.querySelector(`.crisp-phase-node[data-crisp-phase="${prev}"]`);
-      if (target) target.focus({ preventScroll: true });
-    }
-
-    function togglePhase(key, triggerEl) {
-      if (selectedPhase === key) {
-        clearSelection({ restoreFocus: false });
-      } else {
-        selectPhase(key, triggerEl);
-      }
-    }
-
-    layout.addEventListener('click', (e) => {
-      const trigger = e.target.closest('.crisp-phase-node[data-crisp-phase]');
-      if (trigger && layout.contains(trigger)) {
-        togglePhase(trigger.dataset.crispPhase, trigger);
-        return;
-      }
-      if (stage && stage.contains(e.target) && !e.target.closest('.crisp-phase-node')) {
-        clearSelection({ restoreFocus: false });
-      }
-    });
-
-    layout.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const trigger = e.target.closest('.crisp-phase-node[data-crisp-phase]');
-      if (!trigger || !layout.contains(trigger)) return;
-      e.preventDefault();
-      togglePhase(trigger.dataset.crispPhase, trigger);
-    });
-
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => clearSelection({ restoreFocus: true }));
-    }
-
-    // Capture phase so Esc closes the drawer cleanly before exiting Presentation Mode
-    window.addEventListener(
-      'keydown',
-      (e) => {
-        if (e.key !== 'Escape' || !selectedPhase) return;
-        if (!isPanelVisible()) {
-          clearSelection({ restoreFocus: false });
-          return;
-        }
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        const popover = document.getElementById('citePopover');
-        if (popover && !popover.hidden) return;
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        clearSelection({ restoreFocus: true });
-      },
-      true
-    );
-  }
+  // Slide 9 (CRISP-DM & CRISP-ML(Q)) deep dive is now handled by docs/case-deep-dive.js.
 
   // -------------------------------------------------------------------------
   // Slide 10: Business Case Problem-Space Dilemma (Isometric P3 Interactive)
@@ -3228,88 +3043,6 @@ def _execute_crisp_cell(code_str, rows_json):
       });
     }
 
-    function drawIsoFan(parent, ox, oy, s, opts = {}) {
-      const zBase = opts.zBase || 0;
-      const strokeMain = opts.stroke || '#4a4a4a';
-      const accent = opts.accent || '#595959';
-
-      // Rear-right exhaust chute (drawn before casing)
-      drawIsoBox(parent, ox, oy, 0.55, -0.45, zBase + 1.25, 0.95, 0.55, 0.72, s, {
-        top: '#f7f2e2',
-        left: '#ebe4d0',
-        right: '#dfd6be',
-        stroke: strokeMain,
-        sw: 0.9,
-      });
-
-      // Mounting plinth
-      drawIsoBox(parent, ox, oy, 0, 0, zBase, 2.2, 2.0, 0.34, s, {
-        top: '#f7f2e2',
-        left: '#e6dec8',
-        right: '#d7ceb4',
-        stroke: strokeMain,
-        sw: 0.95,
-      });
-
-      // Volute housing
-      drawIsoBox(parent, ox, oy, 0.25, 0.1, zBase + 0.34, 1.7, 1.55, 1.72, s, {
-        top: '#fffbee',
-        left: '#f3ecd8',
-        right: '#e3dbc3',
-        stroke: strokeMain,
-        sw: 1.05,
-      });
-
-      // True isometric circular intake ring & blades on front-left face (v = 1.66)
-      const uc = 1.1;
-      const zc = zBase + 1.2;
-      const vf = 1.66;
-      const steps = 26;
-      const outerPts = [];
-      const innerPts = [];
-      for (let i = 0; i < steps; i++) {
-        const th = (Math.PI * 2 * i) / steps;
-        outerPts.push(isoPt(ox, oy, uc + 0.64 * Math.cos(th), vf, zc + 0.64 * Math.sin(th), s));
-        innerPts.push(isoPt(ox, oy, uc + 0.48 * Math.cos(th), vf, zc + 0.48 * Math.sin(th), s));
-      }
-      svgEl('polygon', { points: polyPts(outerPts), fill: '#fffbee', stroke: strokeMain, 'stroke-width': 1.05 }, parent);
-      svgEl('polygon', {
-        points: polyPts(innerPts),
-        fill: opts.stopped ? 'rgba(192,96,56,0.12)' : 'rgba(89,89,89,0.09)',
-        stroke: strokeMain,
-        'stroke-width': 0.85,
-      }, parent);
-
-      for (let b = 0; b < 4; b++) {
-        const a0 = b * (Math.PI / 2) + 0.25;
-        const a1 = a0 + 0.62;
-        const bPts = [
-          isoPt(ox, oy, uc + 0.12 * Math.cos(a0), vf, zc + 0.12 * Math.sin(a0), s),
-          isoPt(ox, oy, uc + 0.45 * Math.cos(a0 - 0.15), vf, zc + 0.45 * Math.sin(a0 - 0.15), s),
-          isoPt(ox, oy, uc + 0.45 * Math.cos(a1), vf, zc + 0.45 * Math.sin(a1), s),
-          isoPt(ox, oy, uc + 0.12 * Math.cos(a1), vf, zc + 0.12 * Math.sin(a1), s),
-        ];
-        svgEl('polygon', {
-          points: polyPts(bPts),
-          fill: opts.stopped ? 'rgba(192,96,56,0.28)' : 'rgba(89,89,89,0.22)',
-          stroke: accent,
-          'stroke-width': 0.75,
-        }, parent);
-      }
-
-      const hubPts = [];
-      for (let h = 0; h < 14; h++) {
-        const ah = (Math.PI * 2 * h) / 14;
-        hubPts.push(isoPt(ox, oy, uc + 0.13 * Math.cos(ah), vf, zc + 0.13 * Math.sin(ah), s));
-      }
-      svgEl('polygon', {
-        points: polyPts(hubPts),
-        fill: opts.stopped ? '#c06038' : '#595959',
-        stroke: '#3d3d3d',
-        'stroke-width': 0.7,
-      }, parent);
-    }
-
     const isoLeft = document.getElementById('bcIsoLeft');
     if (isoLeft) {
       drawIsoBox(isoLeft, 152, 132, -0.4, -0.4, 0, 4.5, 3.3, 0.36, 19.2, {
@@ -3319,7 +3052,19 @@ def _execute_crisp_cell(code_str, rows_json):
         stroke: '#c06038',
         sw: 0.95,
       });
-      drawIsoFan(isoLeft, 152, 132, 19.2, { stroke: '#595959', accent: '#c06038', stopped: true, zBase: 0.36 });
+      // Place our reusable isometric Deltaco FT-532 asset on the left plinth behind the cost pillar
+      svgEl(
+        'image',
+        {
+          href: 'assets/fan/deltaco-ft-532-front-left.svg',
+          x: 96,
+          y: 66,
+          width: 84,
+          height: 96,
+          preserveAspectRatio: 'xMidYMid meet',
+        },
+        isoLeft
+      );
       drawIsoBox(isoLeft, 152, 132, 2.45, 0.35, 0.36, 1.2, 1.2, 3.8, 19.2, {
         top: '#c06038',
         left: '#a44f2c',
@@ -3972,7 +3717,6 @@ def _execute_crisp_cell(code_str, rows_json):
   }
 
   // Initial modular section setup, layout & render
-  initCrispCycle();
   initBusinessCaseDilemma();
   initStakeholderSpider();
   initSwissMapSpotlight();

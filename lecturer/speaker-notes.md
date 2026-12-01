@@ -67,7 +67,7 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 ## 10.05 – 10.50 | Block 2 – Datennutzung im Industriellen Service & Business Understanding (02 / Datennutzung & Business)
 
 ### 9 · CRISP-DM & ML(Q) — Struktur-Backbone für den Datenprozess (`crisp-dm-ml-q`)
-- **Klick:** Die Folie startet mit dem reinen CRISP-DM/CRISP-ML(Q)-Kreis; ein Klick auf eine der 6 Phasen oder die Schleife *Monitoring & Drift* öffnet rechts das Detailpanel (*Kernaufgabe* + *Qualitätssicherung CRISP-ML(Q)*); erneuter Klick, `×` oder `Esc` zentriert den Kreis wieder.
+- **Klick:** Beliebige der 6 Phasen oder die Schleife *Monitoring & Drift* im Kreis anklicken, um den Vollbild-Deep-Dive (*Kernaufgabe*, *Qualitätssicherung CRISP-ML(Q)*, *Artefakt/Risiko* & *Bezug im Tages-Case*) zu öffnen (`←`/`→`, `✕ Übersicht` oder `Esc`).
 - **Kernbotschaft:** CRISP-DM (Wirth & Hipp, 2000) strukturiert jeden Datenprozess iterativ zwischen Fachproblem, Daten und Modell; CRISP-ML(Q) (Studer et al., 2021) ergänzt verbindliche Quality Gates in jeder Phase sowie laufendes Drift-Monitoring nach dem Deployment.
 - **Brücke:** Mit diesem 6-Phasen-Backbone steigen wir direkt in Phase 1 (*Business Understanding*) am konkreten Ventilatoren-Case ein.
 
