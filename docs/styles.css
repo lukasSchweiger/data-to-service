@@ -5848,47 +5848,157 @@ body.is-beamer-mode .bc-dilemma-svg {
   min-height: 0;
 }
 
-.sh-stage {
+.sh-split-grid {
   width: 100%;
-  min-width: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(0.85rem, 1.8vw, 1.4rem);
   align-items: center;
-  justify-content: center;
 }
 
-.sh-svg {
+.sh-spider-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.sh-svg,
+.sh-spider-svg {
   width: 100%;
-  max-height: 425px;
+  max-height: 365px;
   height: auto;
   display: block;
   margin: 0 auto;
   user-select: none;
 }
 
-.sh-node {
+.sh-spider-caption {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.35;
+  min-height: 2.6em;
+  transition: color 0.16s ease;
+}
+
+.sh-cards-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  min-width: 0;
+}
+
+.sh-persona-card {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.78rem;
+  padding: 0.82rem 0.95rem;
+  text-align: left;
+  font-family: inherit;
+  border-left-color: var(--sh-accent, var(--c-temp));
   cursor: pointer;
   outline: none;
-  transition: transform 0.2s ease;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
 }
 
-.sh-node .sh-plate {
-  fill: #fffbee;
-  stroke: rgba(89, 89, 89, 0.28);
-  stroke-width: 1;
-  transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+.sh-cards-col.has-focus .sh-persona-card:not(.is-hovered) {
+  opacity: 0.56;
 }
 
-.sh-node:hover .sh-plate,
-.sh-node:focus-visible .sh-plate,
-.sh-node.is-hovered .sh-plate {
-  fill: #f7f2e2;
-  stroke: #3d3d3d;
-  stroke-width: 1.75;
+.sh-persona-card:hover,
+.sh-persona-card:focus-visible,
+.sh-persona-card.is-hovered {
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+  border-left-color: var(--sh-accent, var(--c-temp));
+  transform: translateX(3px);
 }
 
-.sh-node:hover,
-.sh-node:focus-visible {
-  transform: translateY(-3px);
+.sh-persona-card img {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  display: block;
+}
+
+.sh-persona-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sh-persona-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(0.66rem, 0.88vw, 0.74rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--sh-accent, var(--c-temp));
+}
+
+.sh-persona-name {
+  margin: 0.1rem 0 0.2rem;
+  font-size: clamp(1.06rem, 1.35vw, 1.2rem);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+
+.sh-persona-quote {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.05vw, 0.96rem);
+  line-height: 1.38;
+  color: var(--text);
+}
+
+.sh-persona-kpi {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.14rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.66rem, 0.85vw, 0.73rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sh-accent, var(--c-temp));
+  border: 1px solid rgba(89, 89, 89, 0.24);
+  background: var(--bg);
+  padding: 0.34rem 0.58rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.sh-kpi-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.sh-kpi-star {
+  flex: 0 0 auto;
+  display: block;
+}
+
+.sh-kpi-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  width: 100%;
+  margin-top: 0.14rem;
+}
+
+.sh-kpi-bars > i {
+  display: block;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--sh-accent, var(--c-temp));
 }
 
 .sh-poly-group {
@@ -6030,6 +6140,10 @@ body.is-beamer-mode .bc-dilemma-svg {
   justify-content: center;
 }
 
+.sh-dd-card .ex-label {
+  color: var(--sh-accent, var(--text-strong));
+}
+
 .sh-dd-text {
   margin: 0;
   font-size: clamp(0.84rem, 1vw, 0.93rem);
@@ -6037,11 +6151,16 @@ body.is-beamer-mode .bc-dilemma-svg {
   color: var(--text);
 }
 
-body.is-beamer-mode .sh-svg {
-  max-height: clamp(330px, 60vh, 540px);
+body.is-beamer-mode .sh-spider-svg {
+  max-height: clamp(320px, 56vh, 500px);
+}
+
+body.is-beamer-mode .sh-persona-card {
+  padding: clamp(0.85rem, 1.4vh, 1.15rem) 1.15rem;
 }
 
 @media (max-width: 860px) {
+  .sh-split-grid,
   .sh-dd-grid {
     grid-template-columns: 1fr;
   }

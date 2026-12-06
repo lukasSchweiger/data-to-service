@@ -84,7 +84,8 @@ Never invent rounded gradient pills or ad-hoc button styles when an existing dec
 
 - **Title:** Clean single `<h2 class="orig-slide-title">...</h2>` — do **not** place interactive instruction hints or clutter beside the `<h2>` title.
 - **Interactive Prompt:** Use `<p class="ex-dive-hint">...</p>` (`font-family: var(--font-mono); font-size: 0.74rem; text-align: center;`) positioned cleanly centered directly **above** `.orig-slide-footer`. Toggle `.has-selection` or `.is-diving` on the parent `.stage-step-panel` so `.ex-dive-hint` hides automatically when details are open.
-- **Citations:** Place clickable `<span data-cite="..."></span>` elements inside `.orig-slide-footer`.
+- **No Presenter Tips on Slides:** Never place lecturer/presenter usage instructions (such as `← → / Klicker` or Presentation Mode stepping hints) onto student-facing slides; put all presenter cues exclusively in `lecturer/speaker-notes.md`.
+- **Citations:** Follow the canonical Section 01 footer source pattern site-wide: always place `data-cite="..."` directly on `<span class="orig-slide-citation" data-cite="..."></span>` inside `.orig-slide-footer` (never nested inside a child `<span>` or prefixed with prose text, so the renderer displays the full `[N] Author. Title...` academic citation button rather than a compact badge). Stack multiple sources inside `<div class="ex-footer-citations"><div class="ex-footer-group">...</div></div>`.
 
 ---
 

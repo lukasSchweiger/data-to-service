@@ -66,21 +66,21 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 
 ## 10.05 – 10.50 | Block 2 – Datennutzung im Industriellen Service & Business Understanding (02 / Datennutzung & Business)
 
-### 9 · CRISP-DM & ML(Q) — Struktur-Backbone für den Datenprozess (`crisp-dm-ml-q`)
+### 9 · Stakeholder — Value Proposition Personas & Zielkonflikte (`stakeholder`)
+- **Klick:** Per **Pfeiltasten (`→`/`←`) oder Logitech Presenter** der Reihe nach auf **Anna Lage** (*Werksleiterin Kunde · Anlage*), **Walter Oerker** (*Servicetechniker KMU · Worker*) und **Martin Arge** (*Geschäftsführer P&L KMU · Marge*) fokussieren (oder direkt über Karte/Polygon hovern); per Klick öffnet sich das **Value Proposition Canvas Customer Profile** (*Customer Jobs · Pains · Gains* nach Osterwalder et al., 2014) (`←`/`→`, `✕ Übersicht` oder `Esc`).
+- **Kernbotschaft:** Service Engineering startet beim **Customer Profile** (Jobs, Pains, Gains) aller Beteiligten rund um den realen *Deltaco FT-532*: Die 5-Achsen-Spider-Map zeigt zugleich **Gemeinsamkeiten** (*Anna Lage* und *Walter Oerker* brauchen beide *Vorlaufzeit & Planbarkeit*) und **Zielkonflikte** (*Verfügbarkeit 5/5* vs. *wenig Fehlalarme 5/5* vs. *Service-Marge 5/5*). Ohne abgestimmte Zielmetrik optimiert das spätere Datenprojekt an den Bedürfnissen vorbei.
+- **Brücke:** Um diese Jobs, Pains und Gains sauber in ein datengetriebenes Service-Projekt zu übersetzen, nutzen wir CRISP-DM & CRISP-ML(Q) als Prozess-Backbone (nächste Folie).
+- **Frage:** Welche *Gains* zählen für Walter Oerker (*First-Time-Fix*, *wenig Blindfahrten*) im Vergleich zu Anna Lage (*Null Ausfallstunden*) und Martin Arge (*Netto-Service-Marge in CHF*)?
+
+### 10 · CRISP-DM & ML(Q) — Struktur-Backbone für den Datenprozess (`crisp-dm-ml-q`)
 - **Klick:** Beliebige der 6 Phasen oder die Schleife *Monitoring & Drift* im Kreis anklicken, um den Vollbild-Deep-Dive (*Kernaufgabe*, *Qualitätssicherung CRISP-ML(Q)*, *Artefakt/Risiko* & *Bezug im Tages-Case*) zu öffnen (`←`/`→`, `✕ Übersicht` oder `Esc`).
 - **Kernbotschaft:** CRISP-DM (Wirth & Hipp, 2000) strukturiert jeden Datenprozess iterativ zwischen Fachproblem, Daten und Modell; CRISP-ML(Q) (Studer et al., 2021) ergänzt verbindliche Quality Gates in jeder Phase sowie laufendes Drift-Monitoring nach dem Deployment.
-- **Brücke:** Mit diesem 6-Phasen-Backbone steigen wir direkt in Phase 1 (*Business Understanding*) am konkreten Ventilatoren-Case ein.
+- **Brücke:** Mit den geklärten Stakeholder-Profilen (Folie 9) und diesem 6-Phasen-Backbone steigen wir direkt in Phase 1 (*Business Understanding*) am konkreten Ventilatoren-Case ein.
 
-### 10 · Business Case — Problemraum Ventilatoren-KMU (`business-case`)
+### 11 · Business Case — Problemraum Ventilatoren-KMU (`business-case`)
 - **Klick:** Beliebigen isometrischen Pol (`01 · Zu spät · Reaktiv`, `02 · Blindflug-Lücke`, `03 · Zu oft · Pauschal`) anklicken, um den Vollbild-Deep-Dive (`←`/`→`, `✕ Übersicht` oder `Esc`) zu öffnen.
-- **Kernbotschaft:** Wir starten bewusst rein im **Problemraum** bei **0 Felddaten**: Ein Schweizer Industrie-Ventilatoren-KMU will vom Einmalverkauf (*Base*) auf garantierte Verfügbarkeit (*Intermediate/Advanced*) wechseln — doch ohne Zustands-Sichtbarkeit klemmt das Unternehmen zwischen teurem Notfall-Stillstand/SLA-Pönale (*zu spät*) und margenfressenden Pauschalbesuchen (*zu oft*).
-- **Brücke:** Zuerst klären wir im Problemraum die Stakeholder-Zielkonflikte (Folie 11) und die Wartungslogik (Folie 12), bevor wir ab Block 03 die zweistufige Lösung (1-Geräte-Pilot am Prüfstand → 100-Maschinen-Flotte) aufbauen. Jeder physische Fehler vom Vormittag taucht am Nachmittag im Flotten-Datensatz wieder auf.
-
-### 11 · Stakeholder — Perspektiven & Zielkonflikte (`stakeholder`)
-- **Klick:** Über die drei humanisierten Stakeholder-Stationen (**Sandra Keller** / Werksleiterin Kunde, **Marco Brunner** / Field Service KMU, **Thomas Meier** / Geschäftsführer P&L KMU) oder direkt über die **5-Achsen-Spider-Map** fahren (Hover hebt das jeweilige 5-Achsen-Profil hervor) und per Klick den Vollbild-Deep-Dive mit 5-Achsen-Profil, Kernfrage, Schieflage/Gemeinsamkeiten und KPI-Massstab öffnen (`←`/`→`, `✕ Übersicht` oder `Esc`).
-- **Kernbotschaft:** Die 5-Achsen-Spider-Map rund um den realen *Deltaco FT-532* zeigt zugleich **Gemeinsamkeiten** (Sandra und Marco brauchen beide *Vorlaufzeit & Planbarkeit*) und **Zielkonflikte** (*Verfügbarkeit 5/5* vs. *wenig Fehlalarme 5/5* vs. *Service-Marge 5/5*). Ohne abgestimmte Zielmetrik optimiert das spätere Datenprojekt an den Beteiligten vorbei.
-- **Brücke:** Weil diese Zielkonflikte direkt bestimmen, wann und warum überhaupt gewartet wird, ordnen wir als Nächstes auf Folie 12 die Wartungsstrategien von *Reactive* bis *Predictive* ein.
-- **Frage:** Welche Metrik zählt für Marco Brunner (*First-Time-Fix*, *wenig Blindfahrten*) im Vergleich zu Sandra Keller (*Null Ausfallstunden*) und Thomas Meier (*Netto-Service-Marge in CHF*)?
+- **Kernbotschaft:** Wir starten bewusst rein im **Problemraum** bei **0 Felddaten**: Das Schweizer Industrie-Ventilatoren-KMU will vom Einmalverkauf (*Base*) auf garantierte Verfügbarkeit (*Intermediate/Advanced*) wechseln — doch ohne Zustands-Sichtbarkeit klemmt das Unternehmen zwischen teurem Notfall-Stillstand/SLA-Pönale (`1× CHF +++`, *zu spät*) und margenfressenden Pauschalbesuchen (`4× Besuch Q1–Q4`, *zu oft*).
+- **Brücke:** Als Nächstes ordnen wir auf Folie 12 die Wartungslogik von *Reactive* bis *Predictive* ein, bevor wir ab Block 03 die zweistufige Lösung (1-Geräte-Pilot am Prüfstand → 100-Maschinen-Flotte) aufbauen. Jeder physische Fehler vom Vormittag taucht am Nachmittag im Flotten-Datensatz wieder auf.
 
 ### 12 · Wartung — Maintenance Strategien (`wartung`)
 - **Klick:** Im Presentation Mode startet die P-F-Kurve leer bei **Stufe `0/4`** (nur *Deltaco FT-532* + Zustandskurve) und baut die Komplexitätsstufen **`1 → 2 → 3 → 4`** (`Reactive` → `Preventive` → `Condition-based` → `Predictive`) mit jedem Klick / `→` nacheinander auf (im Normalmodus standardmässig vollständig sichtbar; wenn unter `4/4`, baut auch ein Klick ins leere Diagramm die nächste Stufe auf). Klick auf eine beliebige Plakette (`1`–`4`) öffnet den Vollbild-Deep-Dive inklusive **5. Tab `Praxis-Nuance` (`Opportunistic & nicht-ideal`)**.

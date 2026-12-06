@@ -1615,6 +1615,16 @@ def _execute_crisp_cell(code_str, rows_json):
   doi            = {10.1007/978-3-030-97042-0_7}
 }
 
+@book{osterwalder2014vpd,
+  author         = {Osterwalder, Alexander and Pigneur, Yves and Bernarda, Gregory and Smith, Alan},
+  author_display = {Osterwalder, Alexander, et al.},
+  title          = {Value Proposition Design: How to Create Products and Services Customers Want},
+  year           = {2014},
+  publisher      = {Wiley},
+  address        = {Hoboken, NJ},
+  isbn           = {978-1-118-96805-5}
+}
+
 @article{schweiger2023dt,
   author         = {Schweiger, Lukas and Barth, Linard},
   author_display = {Schweiger, Lukas, and Linard Barth},
@@ -3308,10 +3318,10 @@ def _execute_crisp_cell(code_str, rows_json):
     if (!layout || !svg) return;
 
     const SVG_NS = 'http://www.w3.org/2000/svg';
-    const CX = 490;
-    const CY = 188;
-    const R_HUB = 28;
-    const R_MAX = 82;
+    const CX = 240;
+    const CY = 198;
+    const R_HUB = 35;
+    const R_MAX = 122;
     const N_AXES = 5;
 
     function svgEl(tag, attrs, parent) {
@@ -3373,23 +3383,23 @@ def _execute_crisp_cell(code_str, rows_json):
       kunde: {
         accent: '#c06038',
         diveId: 'sh-kunde',
-        label: 'Sandra Keller',
+        label: 'Anna Lage',
         scores: [5, 1, 3, 2, 4],
-        caption: 'Sandra Keller (Rot): Verfügbarkeit 5/5 & Vorlaufzeit 4/5 — wenig Sensibilität für Marge (1/5)',
+        caption: 'Anna Lage (Rot): Verfügbarkeit 5/5 & Vorlaufzeit 4/5 — wenig Sensibilität für Marge (1/5)',
       },
       service: {
         accent: '#88743e',
         diveId: 'sh-service',
-        label: 'Marco Brunner',
+        label: 'Walter Oerker',
         scores: [3, 3, 5, 5, 5],
-        caption: 'Marco Brunner (Ocker): Diagnose, Fehlalarm-Schutz & Vorlaufzeit 5/5 — teilt Planbarkeit mit Sandra',
+        caption: 'Walter Oerker (Ocker): Diagnose, Fehlalarm-Schutz & Vorlaufzeit 5/5 — teilt Planbarkeit mit Anna',
       },
       gl: {
         accent: '#2b6f6b',
         diveId: 'sh-gl',
-        label: 'Thomas Meier',
+        label: 'Martin Arge',
         scores: [4, 5, 3, 4, 3],
-        caption: 'Thomas Meier (Teal): Service-Marge 5/5 — muss Sandras Uptime (4/5) & Marcos Effizienz (4/5) balancieren',
+        caption: 'Martin Arge (Teal): Service-Marge 5/5 — muss Annas Uptime (4/5) & Walters Effizienz (4/5) balancieren',
       },
     };
 
@@ -3429,7 +3439,7 @@ def _execute_crisp_cell(code_str, rows_json):
             {
               cx: c[0],
               cy: c[1],
-              r: role.scores[idx] === 5 ? '3.2' : '2.3',
+              r: role.scores[idx] === 5 ? '4' : '2.8',
               fill: role.accent,
             },
             g
@@ -3438,35 +3448,69 @@ def _execute_crisp_cell(code_str, rows_json):
       });
     }
 
-    const stage = layout.querySelector('.sh-stage');
-    const nodes = Array.from(svg.querySelectorAll('.sh-node[data-sh-role]'));
+    const panel = layout.closest('.stage-step-panel');
+    const cardsCol = layout.querySelector('.sh-cards-col');
+    const cards = Array.from(layout.querySelectorAll('.sh-persona-card[data-sh-role]'));
     const polys = Array.from(svg.querySelectorAll('.sh-poly-group[data-sh-role]'));
     const captionEl = document.getElementById('shSpiderCaption');
-    const defaultCap = '5 Ziel-Dimensionen im Vergleich — Gemeinsamkeiten & Konflikte auf einen Blick';
+    const defaultCap = '';
+    const ROLE_ORDER = ['kunde', 'service', 'gl'];
 
     let hoveredRole = null;
+    let focusedStep = 0; // 0 = overview (all equal), 1 = kunde, 2 = service, 3 = gl
 
     function applyHoverFocus() {
-      svg.classList.toggle('has-emphasis', Boolean(hoveredRole));
-      nodes.forEach((n) => {
-        n.classList.toggle('is-hovered', hoveredRole === n.dataset.shRole);
+      const activeRole = hoveredRole || (focusedStep > 0 ? ROLE_ORDER[focusedStep - 1] : null);
+      svg.classList.toggle('has-emphasis', Boolean(activeRole));
+      if (cardsCol) {
+        cardsCol.classList.toggle('has-focus', Boolean(activeRole));
+      }
+      cards.forEach((n) => {
+        n.classList.toggle('is-hovered', activeRole === n.dataset.shRole);
       });
       polys.forEach((p) => {
-        p.classList.toggle('is-emphasized', hoveredRole === p.dataset.shRole);
+        p.classList.toggle('is-emphasized', activeRole === p.dataset.shRole);
       });
       if (captionEl) {
-        if (hoveredRole && ROLES[hoveredRole]) {
-          captionEl.textContent = ROLES[hoveredRole].caption;
-          captionEl.setAttribute('fill', ROLES[hoveredRole].accent);
+        if (activeRole && ROLES[activeRole]) {
+          captionEl.textContent = ROLES[activeRole].caption;
+          captionEl.style.color = ROLES[activeRole].accent;
         } else {
           captionEl.textContent = defaultCap;
-          captionEl.setAttribute('fill', '#8a867a');
+          captionEl.style.color = '';
         }
       }
     }
 
-    // Hover highlights the person and polygon; clicks / Enter / Space bubble to case-deep-dive.js.
-    nodes.concat(polys).forEach((elItem) => {
+    function setStep(next) {
+      focusedStep = Math.max(0, Math.min(ROLE_ORDER.length, next));
+      applyHoverFocus();
+    }
+
+    function advance() {
+      if (focusedStep >= ROLE_ORDER.length) return false;
+      setStep(focusedStep + 1);
+      return true;
+    }
+
+    function retreat() {
+      if (focusedStep <= 0) return false;
+      setStep(focusedStep - 1);
+      return true;
+    }
+
+    if (panel) {
+      panel._revealCtrl = {
+        getStep: () => focusedStep,
+        setStep,
+        max: ROLE_ORDER.length,
+        advance,
+        retreat,
+      };
+    }
+
+    // Hover/focus highlights both persona card and polygon; clicks / Enter / Space open .ex-dive via case-deep-dive.js.
+    cards.concat(polys).forEach((elItem) => {
       const r = elItem.dataset.shRole;
       elItem.addEventListener('mouseenter', () => {
         hoveredRole = r;
@@ -3476,14 +3520,46 @@ def _execute_crisp_cell(code_str, rows_json):
         if (hoveredRole === r) hoveredRole = null;
         applyHoverFocus();
       });
-    });
-
-    if (stage) {
-      stage.addEventListener('mouseleave', () => {
-        hoveredRole = null;
+      elItem.addEventListener('focus', () => {
+        hoveredRole = r;
         applyHoverFocus();
       });
-    }
+      elItem.addEventListener('blur', () => {
+        if (hoveredRole === r) hoveredRole = null;
+        applyHoverFocus();
+      });
+    });
+
+    layout.addEventListener('mouseleave', () => {
+      hoveredRole = null;
+      applyHoverFocus();
+    });
+
+    // Normal Mode: Arrow keys / Logitech Presenter cycle through the 3 stakeholders while Slide 9 is in view
+    window.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.body.classList.contains('is-beamer-mode')) return;
+      if (!panel || !panel.classList.contains('is-active') || panel.classList.contains('is-diving')) return;
+      const citePop = document.getElementById('citePopover');
+      if (citePop && !citePop.hidden) return;
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+      const r = layout.getBoundingClientRect();
+      if (r.bottom < 80 || r.top > window.innerHeight - 80 || r.width <= 0) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        hoveredRole = null;
+        setStep(focusedStep >= ROLE_ORDER.length ? 0 : focusedStep + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        hoveredRole = null;
+        setStep(focusedStep <= 0 ? ROLE_ORDER.length : focusedStep - 1);
+      } else if (e.key === 'Escape' && focusedStep > 0) {
+        hoveredRole = null;
+        setStep(0);
+      }
+    });
   }
 
   // -------------------------------------------------------------------------
