@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=86" />
+  <link rel="stylesheet" href="styles.css?v=93" />
 </head>
 <body>
   <div class="page-container">
@@ -1461,17 +1461,268 @@
           <div class="stage-visual-card orig-slide-deck" data-stage-for="business">
             <div class="stage-card-topbar">
               <div class="stage-step-pills" role="tablist" aria-label="Datennutzung und Business Understanding Slides">
-                <button class="stage-step-btn is-active" type="button" data-step="0" role="tab" aria-selected="true">7 · CRISP-DM &amp; ML(Q)</button>
-                <button class="stage-step-btn" type="button" data-step="1" role="tab" aria-selected="false">8 · Business Case</button>
-                <button class="stage-step-btn" type="button" data-step="2" role="tab" aria-selected="false">9 · Stakeholder</button>
+                <button class="stage-step-btn is-active" type="button" data-step="0" role="tab" aria-selected="true">7 · Stakeholder</button>
+                <button class="stage-step-btn" type="button" data-step="1" role="tab" aria-selected="false">8 · CRISP-DM &amp; ML(Q)</button>
+                <button class="stage-step-btn" type="button" data-step="2" role="tab" aria-selected="false">9 · Business Case</button>
                 <button class="stage-step-btn" type="button" data-step="3" role="tab" aria-selected="false">10 · Wartung</button>
               </div>
               <span class="stage-step-counter" data-prefix="Slide">Slide 7 / 20</span>
             </div>
 
             <div class="stage-panels orig-slide-panels">
-              <!-- Slide 7: CRISP-DM & CRISP-ML(Q) -->
-              <div class="stage-step-panel orig-slide-panel is-active" data-step="0" data-slide-tab="CRISP-DM &amp; ML(Q)">
+              <!-- Slide 7: Stakeholder Profiles & Value Proposition Design (Anna Lage, Walter Oerker, Martin Arge) -->
+              <div class="stage-step-panel orig-slide-panel is-active" data-step="0" data-slide-tab="Stakeholder" data-slide-folder="assets/slides/stakeholder">
+                <h2 class="orig-slide-title">Stakeholder-Personas: Value Proposition Profile</h2>
+
+                <div id="stakeholderSpiderLayout" class="ex-dive-overview sh-layout">
+                  <div class="sh-split-grid">
+                    <div class="sh-spider-col">
+                      <svg id="stakeholderSpiderSvg" class="sh-svg sh-spider-svg" viewBox="0 0 480 390" role="img" aria-label="Grosse 5-Achsen-Spider-Map mit Deltaco FT-532 Ventilator im Zentrum">
+                        <g id="shWebRings" pointer-events="none"></g>
+                        <g id="shSpiderPolys"></g>
+
+                        <!-- Clean hollow center halo holding the replaceable isometric Deltaco FT-532 SVG -->
+                        <circle cx="240" cy="198" r="35" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1.1" pointer-events="none" />
+                        <image href="assets/slides/stakeholder/deltaco-ft-532.svg" x="215" y="168" width="50" height="60" pointer-events="none" />
+
+                        <g pointer-events="none" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#3d3d3d">
+                          <text x="240" y="54" text-anchor="middle">VERFÜGBARKEIT</text>
+                          <text x="372" y="156" text-anchor="start">SERVICE-</text>
+                          <text x="372" y="172" text-anchor="start">MARGE</text>
+                          <text x="322" y="316" text-anchor="start">DIAGNOSE</text>
+                          <text x="322" y="332" text-anchor="start">&amp; FIX</text>
+                          <text x="158" y="316" text-anchor="end">WENIG</text>
+                          <text x="158" y="332" text-anchor="end">FEHLALARME</text>
+                          <text x="108" y="156" text-anchor="end">VORLAUFZEIT</text>
+                          <text x="108" y="172" text-anchor="end">&amp; PLANBARKEIT</text>
+                        </g>
+                      </svg>
+                      <div id="shSpiderCaption" class="sh-spider-caption" aria-live="polite"></div>
+                    </div>
+
+                    <div class="sh-cards-col">
+                      <button type="button" class="info-box sh-persona-card" data-dive="sh-kunde" data-sh-role="kunde" style="--sh-accent: var(--c-temp);" aria-label="Anna Lage: Werksleiterin Industriekunde — Customer Profile öffnen">
+                        <img src="assets/slides/stakeholder/anna-lage.svg" alt="Anna Lage" width="56" height="56" />
+                        <div class="sh-persona-body">
+                          <span class="sh-persona-kicker">01 · WERKSLEITERIN (KUNDE)</span>
+                          <h3 class="sh-persona-name">Anna Lage</h3>
+                          <p class="sh-persona-quote">«Anlage muss laufen — kein Ausfall in der Schicht!»</p>
+                        </div>
+                        <span class="sh-persona-kpi" aria-label="Höchste Priorität: Verfügbarkeit">
+                          <span class="sh-kpi-head">
+                            <svg class="sh-kpi-star" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><polygon points="6,0.8 7.55,4.1 11.2,4.55 8.5,7.05 9.2,10.7 6,8.9 2.8,10.7 3.5,7.05 0.8,4.55 4.45,4.1" fill="currentColor" /></svg>
+                            <span>Verfügbarkeit</span>
+                          </span>
+                          <span class="sh-kpi-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                        </span>
+                      </button>
+
+                      <button type="button" class="info-box sh-persona-card" data-dive="sh-service" data-sh-role="service" style="--sh-accent: var(--c-snd);" aria-label="Walter Oerker: Servicetechniker KMU — Customer Profile öffnen">
+                        <img src="assets/slides/stakeholder/walter-oerker.svg" alt="Walter Oerker" width="56" height="56" />
+                        <div class="sh-persona-body">
+                          <span class="sh-persona-kicker">02 · SERVICETECHNIKER (KMU)</span>
+                          <h3 class="sh-persona-name">Walter Oerker</h3>
+                          <p class="sh-persona-quote">«Keine Blindfahrten — klares Fehlerbild &amp; Teil dabei!»</p>
+                        </div>
+                        <span class="sh-persona-kpi" aria-label="Höchste Priorität: Diagnose &amp; Fix">
+                          <span class="sh-kpi-head">
+                            <svg class="sh-kpi-star" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><polygon points="6,0.8 7.55,4.1 11.2,4.55 8.5,7.05 9.2,10.7 6,8.9 2.8,10.7 3.5,7.05 0.8,4.55 4.45,4.1" fill="currentColor" /></svg>
+                            <span>Diagnose &amp; Fix</span>
+                          </span>
+                          <span class="sh-kpi-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                        </span>
+                      </button>
+
+                      <button type="button" class="info-box sh-persona-card" data-dive="sh-gl" data-sh-role="gl" style="--sh-accent: var(--c-vib);" aria-label="Martin Arge: Geschäftsführer KMU — Customer Profile öffnen">
+                        <img src="assets/slides/stakeholder/martin-arge.svg" alt="Martin Arge" width="56" height="56" />
+                        <div class="sh-persona-body">
+                          <span class="sh-persona-kicker">03 · GESCHÄFTSFÜHRER (KMU)</span>
+                          <h3 class="sh-persona-name">Martin Arge</h3>
+                          <p class="sh-persona-quote">«SLA-Vertrag muss unter dem Strich Marge abwerfen!»</p>
+                        </div>
+                        <span class="sh-persona-kpi" aria-label="Höchste Priorität: Service-Marge">
+                          <span class="sh-kpi-head">
+                            <svg class="sh-kpi-star" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><polygon points="6,0.8 7.55,4.1 11.2,4.55 8.5,7.05 9.2,10.7 6,8.9 2.8,10.7 3.5,7.05 0.8,4.55 4.45,4.1" fill="currentColor" /></svg>
+                            <span>Service-Marge</span>
+                          </span>
+                          <span class="sh-kpi-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="ex-dive-hint">Karte oder Spider-Profil anklicken für Customer Profile (Jobs · Pains · Gains)</p>
+
+                <!-- Deep Dive: Stakeholder-Personas nach Value Proposition Design -->
+                <div class="ex-dive" hidden>
+                  <div class="ex-dive-bar">
+                    <div class="ex-dive-tabs" role="tablist" aria-label="Deep Dive Stakeholder">
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-kunde" aria-selected="false">
+                        <span class="ex-tab-short">01 · Anna Lage</span>
+                        <span class="ex-tab-open">
+                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/anna-lage.svg" alt="" />
+                          <span class="ex-tab-label">
+                            <strong class="ex-tab-title">Anna Lage</strong>
+                            <span class="ex-tab-sub">Werksleiterin · Kunde</span>
+                          </span>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-service" aria-selected="false">
+                        <span class="ex-tab-short">02 · Walter Oerker</span>
+                        <span class="ex-tab-open">
+                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/walter-oerker.svg" alt="" />
+                          <span class="ex-tab-label">
+                            <strong class="ex-tab-title">Walter Oerker</strong>
+                            <span class="ex-tab-sub">Servicetechniker · KMU</span>
+                          </span>
+                        </span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-gl" aria-selected="false">
+                        <span class="ex-tab-short">03 · Martin Arge</span>
+                        <span class="ex-tab-open">
+                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/martin-arge.svg" alt="" />
+                          <span class="ex-tab-label">
+                            <strong class="ex-tab-title">Martin Arge</strong>
+                            <span class="ex-tab-sub">Geschäftsführer · KMU</span>
+                          </span>
+                        </span>
+                      </button>
+                    </div>
+                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
+                  </div>
+
+                  <div class="ex-dive-body">
+                    <!-- Persona 1: Anna Lage -->
+                    <article class="ex-case sh-dd-case" data-dive="sh-kunde" role="tabpanel" aria-label="Anna Lage Value Proposition Profile" hidden>
+                      <div class="sh-dd-grid">
+                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-temp);">
+                          <div class="sh-dd-head">
+                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/anna-lage.svg" alt="Anna Lage" width="60" height="60" />
+                            <div>
+                              <span class="sh-dd-kicker">01 · INDUSTRIEKUNDE · WERKSLEITERIN</span>
+                              <h3 class="sh-dd-title">Anna Lage</h3>
+                              <span class="sh-dd-role">Produktion &amp; Reinraum</span>
+                            </div>
+                          </div>
+                          <blockquote class="sh-dd-quote">«Die Anlage muss laufen — kein Ausfall mitten in der Schicht!»</blockquote>
+                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Anna Lage">
+                            <span class="ex-label">5-Achsen-Profil</span>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:20%"></span></span><span class="sh-dd-val">1/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:40%"></span></span><span class="sh-dd-val">2/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
+                          </div>
+                        </section>
+
+                        <div class="sh-dd-cards">
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-press);">
+                            <h4 class="ex-label">Customer Jobs · Aufgaben</h4>
+                            <p class="sh-dd-text">Prozessluft und Reinraum-Absaugung rund um die Uhr betreiben, Wartungsfenster mit dem Schichtplan takten und Betriebssicherheit melden.</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
+                            <h4 class="ex-label">Pains · Schmerzen &amp; Risiken</h4>
+                            <p class="sh-dd-text">Ungeplanter Stillstand mitten in der Schicht, Produktionsausschuss, Lieferverzug sowie häufige Fehlalarme (2/5 Toleranz), die den Betrieb stören.</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
+                            <h4 class="ex-label">Gains · Gewinne &amp; Erfolgsmassstab (KPI)</h4>
+                            <p class="sh-dd-text">Verfügbarkeit 5/5 (Ausfallstunden = 0), ausreichend Vorlaufzeit (4/5 — gemeinsam mit Walter) für geplante Stopps sowie maximale Planbarkeit (Marge 1/5).</p>
+                          </section>
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- Persona 2: Walter Oerker -->
+                    <article class="ex-case sh-dd-case" data-dive="sh-service" role="tabpanel" aria-label="Walter Oerker Value Proposition Profile" hidden>
+                      <div class="sh-dd-grid">
+                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-snd);">
+                          <div class="sh-dd-head">
+                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/walter-oerker.svg" alt="Walter Oerker" width="60" height="60" />
+                            <div>
+                              <span class="sh-dd-kicker">02 · KMU OPERATIV · SERVICETECHNIKER</span>
+                              <h3 class="sh-dd-title">Walter Oerker</h3>
+                              <span class="sh-dd-role">Feldservice &amp; Störungsbehebung</span>
+                            </div>
+                          </div>
+                          <blockquote class="sh-dd-quote">«Keine Blindfahrten — klare Diagnose und das richtige Teil im Bus!»</blockquote>
+                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Walter Oerker">
+                            <span class="ex-label">5-Achsen-Profil</span>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                          </div>
+                        </section>
+
+                        <div class="sh-dd-cards">
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-press);">
+                            <h4 class="ex-label">Customer Jobs · Aufgaben</h4>
+                            <p class="sh-dd-text">Wartungstouren priorisieren, Störungsursachen am Deltaco FT-532 rasch eingrenzen und Reparaturen beim ersten Einsatz sauber abschliessen.</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
+                            <h4 class="ex-label">Pains · Schmerzen &amp; Risiken</h4>
+                            <p class="sh-dd-text">Blinde Intervallfahrten zu intakten Anlagen, vage Alarme ohne Fehlerort, falsches Ersatzteil im Servicewagen sowie hektische Notfalleinsätze.</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
+                            <h4 class="ex-label">Gains · Gewinne &amp; Erfolgsmassstab (KPI)</h4>
+                            <p class="sh-dd-text">Hohe Vorlaufzeit (5/5 — wie Anna), wenig Fehlalarme (5/5) und Diagnose-Tiefe (5/5) für eine maximale First-Time-Fix-Quote.</p>
+                          </section>
+                        </div>
+                      </div>
+                    </article>
+
+                    <!-- Persona 3: Martin Arge -->
+                    <article class="ex-case sh-dd-case" data-dive="sh-gl" role="tabpanel" aria-label="Martin Arge Value Proposition Profile" hidden>
+                      <div class="sh-dd-grid">
+                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-vib);">
+                          <div class="sh-dd-head">
+                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/martin-arge.svg" alt="Martin Arge" width="60" height="60" />
+                            <div>
+                              <span class="sh-dd-kicker">03 · KMU STRATEGIE · GESCHÄFTSFÜHRER</span>
+                              <h3 class="sh-dd-title">Martin Arge</h3>
+                              <span class="sh-dd-role">Geschäftsleitung &amp; Service-P&amp;L</span>
+                            </div>
+                          </div>
+                          <blockquote class="sh-dd-quote">«Der SLA-Vertrag muss unter dem Strich Marge abwerfen!»</blockquote>
+                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Martin Arge">
+                            <span class="ex-label">5-Achsen-Profil</span>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
+                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
+                          </div>
+                        </section>
+
+                        <div class="sh-dd-cards">
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-press);">
+                            <h4 class="ex-label">Customer Jobs · Aufgaben</h4>
+                            <p class="sh-dd-text">Verfügbarkeitsverträge (Intermediate/Advanced) profitabel kalkulieren, SLA-Garantien einhalten und das Servicegeschäft skalierbar steuern.</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
+                            <h4 class="ex-label">Pains · Schmerzen &amp; Risiken</h4>
+                            <p class="sh-dd-text">Vertragsstrafen durch verpasste Ausfälle, margenfressende Pauschalbesuche bei gesunden Lüftern sowie teure Datenprojekte ohne ROI.</p>
+                          </section>
+                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
+                            <h4 class="ex-label">Gains · Gewinne &amp; Erfolgsmassstab (KPI)</h4>
+                            <p class="sh-dd-text">Netto-Service-Marge in CHF (5/5), getragen durch verlässliche Uptime (4/5 — wie Anna) und reduzierte Blindfahrten (4/5 — wie Walter).</p>
+                          </section>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="orig-slide-footer">
+                  <span class="orig-slide-citation" data-cite="osterwalder2014vpd"></span>
+                  <span class="orig-slide-num" aria-label="Slide 7">7</span>
+                </div>
+              </div>
+
+              <!-- Slide 8: CRISP-DM & CRISP-ML(Q) -->
+              <div class="stage-step-panel orig-slide-panel" data-step="1" data-slide-tab="CRISP-DM &amp; ML(Q)">
                 <h2 class="orig-slide-title">CRISP-DM &amp; CRISP-ML(Q)</h2>
 
                 <div id="crispCycleLayout" class="ex-dive-overview crisp-cycle-layout">
@@ -1879,15 +2130,18 @@
                 </div>
 
                 <div class="orig-slide-footer">
-                  <span class="orig-slide-citation">
-                    <span data-cite="wirth2000crisp"></span> · <span data-cite="studer2021crispmlq"></span>
-                  </span>
-                  <span class="orig-slide-num" aria-label="Slide 7">7</span>
+                  <div class="ex-footer-citations">
+                    <div class="ex-footer-group">
+                      <span class="orig-slide-citation" data-cite="wirth2000crisp"></span>
+                      <span class="orig-slide-citation" data-cite="studer2021crispmlq"></span>
+                    </div>
+                  </div>
+                  <span class="orig-slide-num" aria-label="Slide 8">8</span>
                 </div>
               </div>
 
-              <!-- Slide 8: Business Case (Swiss Industrial Fan SME, Problem Space) -->
-              <div class="stage-step-panel orig-slide-panel" data-step="1" data-slide-tab="Business Case">
+              <!-- Slide 9: Business Case (Swiss Industrial Fan SME, Problem Space) -->
+              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Business Case">
                 <h2 class="orig-slide-title">Business Case: Problemraum Ventilatoren-KMU</h2>
 
                 <div id="bcDilemmaLayout" class="ex-dive-overview bc-dilemma-layout">
@@ -2117,264 +2371,6 @@
 
                 <div class="orig-slide-footer">
                   <span class="orig-slide-citation ex-footer-default">CRISP-DM Phase 1 · Problemraum vor Lösungsdesign</span>
-                  <span class="orig-slide-num" aria-label="Slide 8">8</span>
-                </div>
-              </div>
-
-              <!-- Slide 9: Stakeholder Profiles & Conflicts (3 Personas + 5-Axis Spider + Deltaco FT-532) -->
-              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Stakeholder" data-slide-folder="assets/slides/stakeholder">
-                <h2 class="orig-slide-title">Stakeholder-Perspektiven &amp; Zielkonflikte</h2>
-
-                <div id="stakeholderSpiderLayout" class="ex-dive-overview sh-layout">
-                  <div class="sh-stage">
-                    <svg id="stakeholderSpiderSvg" class="sh-svg" viewBox="0 0 980 374" role="img" aria-label="Drei Stakeholder mit Portraits rund um eine 5-Achsen-Spider-Map mit dem isometrischen Deltaco FT-532 Ventilator im Zentrum">
-                      <!-- Full 3-edge tension triangle (completely clear of central 5-axis Spider Map) -->
-                      <g pointer-events="none">
-                        <line x1="306" y1="44" x2="168" y2="258" stroke="rgba(89,89,89,0.42)" stroke-width="1.3" stroke-dasharray="4 3" />
-                        <path d="M301 43 L310 39 L308 49 L305.5 45 Z" fill="rgba(89,89,89,0.7)" />
-                        <path d="M167 253 L164 263 L174 259 L170 257.5 Z" fill="rgba(89,89,89,0.7)" />
-                        <rect x="96" y="140" width="210" height="22" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
-                        <text x="201" y="154.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600" fill="#595959">Null Ausfall vs. knappe Techniker</text>
-
-                        <line x1="674" y1="44" x2="812" y2="258" stroke="rgba(89,89,89,0.42)" stroke-width="1.3" stroke-dasharray="4 3" />
-                        <path d="M672 49 L670 39 L679 43 L674.5 45 Z" fill="rgba(89,89,89,0.7)" />
-                        <path d="M806 259 L816 263 L813 253 L810 257.5 Z" fill="rgba(89,89,89,0.7)" />
-                        <rect x="674" y="140" width="210" height="22" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
-                        <text x="779" y="154.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600" fill="#595959">SLA-Garantie vs. Pönalen-Risiko</text>
-
-                        <line x1="338" y1="304" x2="642" y2="304" stroke="rgba(89,89,89,0.42)" stroke-width="1.3" stroke-dasharray="4 3" />
-                        <path d="M343 299.5 L333 304 L343 308.5 L340.5 304 Z" fill="rgba(89,89,89,0.7)" />
-                        <path d="M637 299.5 L647 304 L637 308.5 L639.5 304 Z" fill="rgba(89,89,89,0.7)" />
-                        <rect x="384" y="293" width="212" height="22" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
-                        <text x="490" y="307.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600" fill="#595959">Einsatzkosten vs. Service-Marge</text>
-                      </g>
-
-                      <!-- Central 5-axis pentagon spider map (cx=490, cy=188, r_hub=28, r_max=82) -->
-                      <g id="shSpiderMap">
-                        <g id="shWebRings" pointer-events="none"></g>
-                        <g id="shSpiderPolys"></g>
-
-                        <!-- Clean hollow center halo holding the replaceable isometric Deltaco FT-532 SVG -->
-                        <circle cx="490" cy="188" r="28" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" pointer-events="none" />
-                        <image href="assets/slides/stakeholder/deltaco-ft-532.svg" x="470" y="165" width="40" height="48" pointer-events="none" />
-
-                        <g pointer-events="none" font-family="JetBrains Mono, monospace" font-size="8.7" font-weight="700" fill="#3d3d3d">
-                          <text x="490" y="94" text-anchor="middle">VERFÜGBARKEIT</text>
-
-                          <text x="577" y="159" text-anchor="start">SERVICE-</text>
-                          <text x="577" y="170" text-anchor="start">MARGE</text>
-
-                          <text x="545" y="264" text-anchor="start">DIAGNOSE</text>
-                          <text x="545" y="275" text-anchor="start">&amp; FIX</text>
-
-                          <text x="435" y="264" text-anchor="end">WENIG</text>
-                          <text x="435" y="275" text-anchor="end">FEHLALARME</text>
-
-                          <text x="403" y="159" text-anchor="end">VORLAUFZEIT</text>
-                          <text x="403" y="170" text-anchor="end">&amp; PLANBARKEIT</text>
-                        </g>
-
-                        <text id="shSpiderCaption" x="490" y="358" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8a867a">5 Ziel-Dimensionen im Vergleich — Gemeinsamkeiten &amp; Konflikte auf einen Blick</text>
-                      </g>
-
-                      <!-- Persona 1 (Top): Sandra Keller -->
-                      <g class="sh-node" data-dive="sh-kunde" data-sh-role="kunde" role="button" tabindex="0" aria-label="Sandra Keller: Werksleiterin Industriekunde — Deep Dive öffnen">
-                        <rect class="sh-plate" x="316" y="4" width="348" height="66" rx="2" />
-                        <rect x="316" y="4" width="4" height="66" rx="1" fill="#c06038" />
-                        <image href="assets/slides/stakeholder/sandra-keller.svg" x="327" y="14" width="46" height="46" />
-                        <text x="384" y="23" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#c06038">01 · WERKSLEITERIN (KUNDE)</text>
-                        <text x="384" y="41" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Sandra Keller</text>
-                        <text x="384" y="59" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#595959">«Luftstrom muss laufen — kein Ausfall!»</text>
-                      </g>
-
-                      <!-- Persona 2 (Bottom-Left): Marco Brunner -->
-                      <g class="sh-node" data-dive="sh-service" data-sh-role="service" role="button" tabindex="0" aria-label="Marco Brunner: Field Service KMU — Deep Dive öffnen">
-                        <rect class="sh-plate" x="14" y="266" width="316" height="66" rx="2" />
-                        <rect x="14" y="266" width="4" height="66" rx="1" fill="#88743e" />
-                        <image href="assets/slides/stakeholder/marco-brunner.svg" x="25" y="276" width="46" height="46" />
-                        <text x="82" y="285" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#88743e">02 · FIELD SERVICE (KMU)</text>
-                        <text x="82" y="303" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Marco Brunner</text>
-                        <text x="82" y="321" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#595959">«Keine Blindfahrten, klare Vorlaufzeit!»</text>
-                      </g>
-
-                      <!-- Persona 3 (Bottom-Right): Thomas Meier -->
-                      <g class="sh-node" data-dive="sh-gl" data-sh-role="gl" role="button" tabindex="0" aria-label="Thomas Meier: Geschäftsführer KMU — Deep Dive öffnen">
-                        <rect class="sh-plate" x="650" y="266" width="316" height="66" rx="2" />
-                        <rect x="650" y="266" width="4" height="66" rx="1" fill="#2b6f6b" />
-                        <image href="assets/slides/stakeholder/thomas-meier.svg" x="661" y="276" width="46" height="46" />
-                        <text x="718" y="285" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#2b6f6b">03 · GESCHÄFTSFÜHRER (KMU)</text>
-                        <text x="718" y="303" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#3d3d3d">Thomas Meier</text>
-                        <text x="718" y="321" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#595959">«SLA-Vertrag muss Marge abwerfen!»</text>
-                      </g>
-                    </svg>
-                  </div>
-                </div>
-
-                <p class="ex-dive-hint">Person oder Spider-Profil anklicken für den Deep Dive</p>
-
-                <!-- Deep Dive: Stakeholder-Perspektiven -->
-                <div class="ex-dive" hidden>
-                  <div class="ex-dive-bar">
-                    <div class="ex-dive-tabs" role="tablist" aria-label="Deep Dive Stakeholder">
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-kunde" aria-selected="false">
-                        <span class="ex-tab-short">01 · Sandra Keller</span>
-                        <span class="ex-tab-open">
-                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/sandra-keller.svg" alt="" />
-                          <span class="ex-tab-label">
-                            <strong class="ex-tab-title">Sandra Keller</strong>
-                            <span class="ex-tab-sub">Werksleiterin · Kunde</span>
-                          </span>
-                        </span>
-                      </button>
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-service" aria-selected="false">
-                        <span class="ex-tab-short">02 · Marco Brunner</span>
-                        <span class="ex-tab-open">
-                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/marco-brunner.svg" alt="" />
-                          <span class="ex-tab-label">
-                            <strong class="ex-tab-title">Marco Brunner</strong>
-                            <span class="ex-tab-sub">Field Service · KMU</span>
-                          </span>
-                        </span>
-                      </button>
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="sh-gl" aria-selected="false">
-                        <span class="ex-tab-short">03 · Thomas Meier</span>
-                        <span class="ex-tab-open">
-                          <img class="ex-tab-logo ex-tab-logo--avatar" src="assets/slides/stakeholder/thomas-meier.svg" alt="" />
-                          <span class="ex-tab-label">
-                            <strong class="ex-tab-title">Thomas Meier</strong>
-                            <span class="ex-tab-sub">Geschäftsführer · KMU</span>
-                          </span>
-                        </span>
-                      </button>
-                    </div>
-                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
-                  </div>
-
-                  <div class="ex-dive-body">
-                    <!-- Persona 1: Sandra Keller -->
-                    <article class="ex-case sh-dd-case" data-dive="sh-kunde" role="tabpanel" aria-label="Sandra Keller Perspektive" hidden>
-                      <div class="sh-dd-grid">
-                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-temp);">
-                          <div class="sh-dd-head">
-                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/sandra-keller.svg" alt="Sandra Keller" width="60" height="60" />
-                            <div>
-                              <span class="sh-dd-kicker">01 · INDUSTRIEKUNDE · WERKSLEITERIN</span>
-                              <h3 class="sh-dd-title">Sandra Keller</h3>
-                              <span class="sh-dd-role">Produktion &amp; Reinraum</span>
-                            </div>
-                          </div>
-                          <blockquote class="sh-dd-quote">«Luftstrom muss laufen — kein Ausfall mitten in der Schicht!»</blockquote>
-                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Sandra Keller">
-                            <span class="ex-label">5-Achsen-Profil</span>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:20%"></span></span><span class="sh-dd-val">1/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:40%"></span></span><span class="sh-dd-val">2/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
-                          </div>
-                        </section>
-
-                        <div class="sh-dd-cards">
-                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
-                            <h4 class="ex-label">Kernfrage im Alltag</h4>
-                            <p class="sh-dd-text">«Läuft unser Prozesslüfter nächste Woche stabil — oder droht mitten in der Schicht ein plötzlicher Stillstand?»</p>
-                          </section>
-                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
-                            <h4 class="ex-label">Gemeinsamkeiten &amp; Schieflage bei Überfokus</h4>
-                            <p class="sh-dd-text">Sandras Fokus auf Verfügbarkeit (5/5) und Vorlaufzeit (4/5) deckt sich bei Planbarkeit mit Marco — kollidiert aber bei Fehlalarm-Toleranz (2/5) und Service-Kosten (1/5).</p>
-                          </section>
-                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-temp);">
-                            <h4 class="ex-label">Massstab für Erfolg (KPI)</h4>
-                            <p class="sh-dd-text">Ungeplante Ausfallstunden = 0 · planbare Wartung exakt im Produktionsfenster.</p>
-                          </section>
-                        </div>
-                      </div>
-                    </article>
-
-                    <!-- Persona 2: Marco Brunner -->
-                    <article class="ex-case sh-dd-case" data-dive="sh-service" role="tabpanel" aria-label="Marco Brunner Perspektive" hidden>
-                      <div class="sh-dd-grid">
-                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-snd);">
-                          <div class="sh-dd-head">
-                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/marco-brunner.svg" alt="Marco Brunner" width="60" height="60" />
-                            <div>
-                              <span class="sh-dd-kicker">02 · KMU OPERATIV · FIELD SERVICE</span>
-                              <h3 class="sh-dd-title">Marco Brunner</h3>
-                              <span class="sh-dd-role">Einsatzplanung &amp; Technikteam</span>
-                            </div>
-                          </div>
-                          <blockquote class="sh-dd-quote">«Keine Blindfahrten — wir brauchen Vorlaufzeit und das richtige Teil!»</blockquote>
-                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Marco Brunner">
-                            <span class="ex-label">5-Achsen-Profil</span>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
-                          </div>
-                        </section>
-
-                        <div class="sh-dd-cards">
-                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-snd);">
-                            <h4 class="ex-label">Kernfrage im Alltag</h4>
-                            <p class="sh-dd-text">«Welcher Lüfter braucht wirklich einen Einsatz — und welches Ersatzteil packen wir ein, um beim ersten Besuch zu lösen?»</p>
-                          </section>
-                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-snd);">
-                            <h4 class="ex-label">Gemeinsamkeiten &amp; Schieflage bei Überfokus</h4>
-                            <p class="sh-dd-text">Marco braucht hohe Vorlaufzeit (5/5 — gemeinsam mit Sandra), wenig Fehlalarme (5/5) und Diagnose-Tiefe (5/5); zu hohe Meldeschwellen gefährden jedoch Sandras Uptime.</p>
-                          </section>
-                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-snd);">
-                            <h4 class="ex-label">Massstab für Erfolg (KPI)</h4>
-                            <p class="sh-dd-text">First-Time-Fix-Quote · wenig Blindfahrten · gebündelte Tagestouren statt Notfallfahrten.</p>
-                          </section>
-                        </div>
-                      </div>
-                    </article>
-
-                    <!-- Persona 3: Thomas Meier -->
-                    <article class="ex-case sh-dd-case" data-dive="sh-gl" role="tabpanel" aria-label="Thomas Meier Perspektive" hidden>
-                      <div class="sh-dd-grid">
-                        <section class="info-box sh-dd-profile" style="--sh-accent: var(--c-vib);">
-                          <div class="sh-dd-head">
-                            <img class="sh-dd-avatar" src="assets/slides/stakeholder/thomas-meier.svg" alt="Thomas Meier" width="60" height="60" />
-                            <div>
-                              <span class="sh-dd-kicker">03 · KMU STRATEGIE · GESCHÄFTSFÜHRER</span>
-                              <h3 class="sh-dd-title">Thomas Meier</h3>
-                              <span class="sh-dd-role">Geschäftsleitung &amp; Service-P&amp;L</span>
-                            </div>
-                          </div>
-                          <blockquote class="sh-dd-quote">«Der SLA-Vertrag muss unter dem Strich Marge abwerfen!»</blockquote>
-                          <div class="sh-dd-scores" aria-label="5 Ziel-Dimensionen Thomas Meier">
-                            <span class="ex-label">5-Achsen-Profil</span>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Verfügbarkeit</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Service-Marge</span><span class="sh-dd-bar"><span style="width:100%"></span></span><span class="sh-dd-val">5/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Diagnose &amp; Fix</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Wenig Fehlalarme</span><span class="sh-dd-bar"><span style="width:80%"></span></span><span class="sh-dd-val">4/5</span></div>
-                            <div class="sh-dd-meter"><span class="sh-dd-axis">Vorlaufzeit</span><span class="sh-dd-bar"><span style="width:60%"></span></span><span class="sh-dd-val">3/5</span></div>
-                          </div>
-                        </section>
-
-                        <div class="sh-dd-cards">
-                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
-                            <h4 class="ex-label">Kernfrage im Alltag</h4>
-                            <p class="sh-dd-text">«Rechnet sich der Verfügbarkeitsvertrag unter dem Strich — wenn Wartungsstunden gegen Pönalen stehen?»</p>
-                          </section>
-                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
-                            <h4 class="ex-label">Gemeinsamkeiten &amp; Schieflage bei Überfokus</h4>
-                            <p class="sh-dd-text">Thomas braucht sowohl gute Verfügbarkeit (4/5 — wie Sandra) als auch wenig Blindfahrten (4/5 — wie Marco), um die Service-Marge (5/5) abzusichern.</p>
-                          </section>
-                          <section class="info-box sh-dd-card" style="--sh-accent: var(--c-vib);">
-                            <h4 class="ex-label">Massstab für Erfolg (KPI)</h4>
-                            <p class="sh-dd-text">Netto-Service-Marge in CHF · Verhältnis geplante Einsätze vs. Pönalen-Risiko.</p>
-                          </section>
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-                </div>
-
-                <div class="orig-slide-footer">
-                  <span class="orig-slide-citation ex-footer-default">CRISP-DM Phase 1 · Drei Personen, fünf Ziel-Dimensionen am gemeinsamen System</span>
                   <span class="orig-slide-num" aria-label="Slide 9">9</span>
                 </div>
               </div>
@@ -2546,7 +2542,7 @@
                       <div class="wartung-dd-cols">
                         <section class="info-box wartung-dd-card" style="--w-accent: var(--c-temp);">
                           <h4 class="ex-label">Auslöser &amp; Einsatzlogik</h4>
-                          <p class="wartung-dd-text">Keinerlei Vorwarnung: Erst der Anruf von Sandra Keller («Lüfter steht!») löst einen Ad-hoc-Notfalleinsatz aus.</p>
+                          <p class="wartung-dd-text">Keinerlei Vorwarnung: Erst der Anruf von Anna Lage («Anlage steht!») löst einen Ad-hoc-Notfalleinsatz aus.</p>
                         </section>
                         <section class="info-box wartung-dd-card" style="--w-accent: var(--c-temp);">
                           <h4 class="ex-label">Datenbedarf &amp; Service-Folge</h4>
@@ -2720,7 +2716,7 @@
                   </div>
                 </div>
                 <div class="orig-slide-footer">
-                  <span class="orig-slide-citation"><span data-cite="fleisch2015iot"></span></span>
+                  <span class="orig-slide-citation" data-cite="fleisch2015iot"></span>
                   <span class="orig-slide-num" aria-label="Slide 11">11</span>
                 </div>
               </div>
@@ -3751,9 +3747,13 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
                   </div>
                 </div>
                 <div class="orig-slide-footer">
-                  <span class="orig-slide-citation">
-                    <span data-cite="schweiger2022dt"></span> · <span data-cite="schweiger2023dt"></span> · <span data-cite="studer2021crispmlq"></span>
-                  </span>
+                  <div class="ex-footer-citations">
+                    <div class="ex-footer-group">
+                      <span class="orig-slide-citation" data-cite="schweiger2022dt"></span>
+                      <span class="orig-slide-citation" data-cite="schweiger2023dt"></span>
+                      <span class="orig-slide-citation" data-cite="studer2021crispmlq"></span>
+                    </div>
+                  </div>
                   <span class="orig-slide-num" aria-label="Slide 20">20</span>
                 </div>
               </div>
@@ -3801,7 +3801,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=43"></script>
+  <script src="app.js?v=47"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>
