@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=93" />
+  <link rel="stylesheet" href="styles.css?v=112" />
 </head>
 <body>
   <div class="page-container">
@@ -2674,132 +2674,802 @@
           <div class="stage-visual-card orig-slide-deck" data-stage-for="data-understanding">
             <div class="stage-card-topbar">
               <div class="stage-step-pills" role="tablist" aria-label="Data Understanding Slides">
-                <button class="stage-step-btn is-active" type="button" data-step="0" role="tab" aria-selected="true">11 · Datenerhebung</button>
-                <button class="stage-step-btn" type="button" data-step="1" role="tab" aria-selected="false">12 · Pilot-Sensorik</button>
-                <button class="stage-step-btn" type="button" data-step="2" role="tab" aria-selected="false">13 · Flotten-Zeitsprung</button>
+                <button class="stage-step-btn is-active" type="button" data-step="0" role="tab" aria-selected="true">13 · Smart Product Stack</button>
+                <button class="stage-step-btn" type="button" data-step="1" role="tab" aria-selected="false">14 · Abtastfrequenz</button>
+                <button class="stage-step-btn" type="button" data-step="2" role="tab" aria-selected="false">15 · Pilot-Sensorik</button>
+                <button class="stage-step-btn" type="button" data-step="3" role="tab" aria-selected="false">16 · Flotten-Zeitsprung</button>
               </div>
-              <span class="stage-step-counter" data-prefix="Slide">Slide 11 / 20</span>
+              <span class="stage-step-counter" data-prefix="Slide">Slide 13 / 23</span>
             </div>
 
             <div class="stage-panels orig-slide-panels">
-              <!-- Slide 11: Data Collection & Smart Product Stack -->
-              <div class="stage-step-panel orig-slide-panel is-active" data-step="0" data-slide-tab="Datenerhebung">
+              <!-- Slide 13: Smart Product Stack & 3 Core Questions -->
+              <div class="stage-step-panel orig-slide-panel is-active" data-step="0" data-slide-tab="Smart Product Stack">
                 <div>
-                  <h2 class="orig-slide-title">Phase 2a: Datenerhebung &amp; Smart Product Stack (Ebene 1–5)</h2>
+                  <h2 class="orig-slide-title">Phase 2a: Datenerhebung — Smart Product Stack</h2>
                 </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM Phase 2a</span>
-                    <span class="skel-time-badge">~15 min</span>
+                <div class="du-d1b-grid">
+                  <!-- Left: Exploded Two-Zone Isometric Tower (Physisch | Digital) -->
+                  <div class="du-iso-wrap">
+                    <svg id="duIsoStackSvg" class="du-iso-svg" viewBox="18 8 520 458" role="img" aria-label="Zweizoniger isometrischer Smart Product Stack: Physische Welt und Digitale Welt">
+                      <defs>
+                        <marker id="duIsoLoop" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,1 L7,4 L0,7 Z" fill="#88743e" />
+                        </marker>
+                      </defs>
+
+                      <!-- Top Zone Frame: Digitale Welt (Ebene 3-5) -->
+                      <rect x="34" y="12" width="468" height="242" rx="3" fill="rgba(247,242,226,0.34)" stroke="rgba(89,89,89,0.28)" stroke-dasharray="4 3" />
+                      <text x="46" y="28" fill="#595959" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">DIGITALE WELT · DATEN &amp; SERVICE</text>
+
+                      <!-- IoT Interface Separator -->
+                      <line x1="22" y1="266" x2="480" y2="266" stroke="#3d6b99" stroke-width="1.3" stroke-dasharray="6 4" />
+                      <rect x="344" y="256" width="128" height="20" rx="2" fill="#fffbee" stroke="#3d6b99" stroke-width="1" />
+                      <text x="408" y="269" text-anchor="middle" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="10" font-weight="700">IoT-Schnittstelle</text>
+
+                      <!-- Bottom Zone Frame: Physische Welt (Ebene 1-2) -->
+                      <rect x="34" y="278" width="468" height="184" rx="3" fill="rgba(247,242,226,0.34)" stroke="rgba(89,89,89,0.28)" stroke-dasharray="4 3" />
+                      <text x="46" y="294" fill="#595959" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">PHYSISCHE WELT · AM PRODUKT</text>
+
+                      <!-- Service Feedback Loop on Right Edge -->
+                      <path d="M474,68 H516 V418 H478" fill="none" stroke="#88743e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#duIsoLoop)" />
+                      <text x="528" y="242" transform="rotate(-90 528 242)" text-anchor="middle" fill="#88743e" font-family="ui-monospace, monospace" font-size="10" font-weight="700">SERVICE-RÜCKKOPPLUNG</text>
+
+                      <!-- Ebene 1: Physisches Produkt (Deltaco FT-532 Lüfter — Unobstructed) -->
+                      <g class="du-iso-plate" data-du-layer="l1" data-dive="du-l1" tabindex="0" role="button" aria-label="Ebene 1 Physisches Produkt öffnen">
+                        <polygon class="du-iso-face" points="176,391 300,418 176,445 52,418" fill="#fffbee" stroke="rgba(89,89,89,0.35)" stroke-width="1.2" />
+                        <polygon points="52,418 176,445 176,451 52,424" fill="#6b5b95" opacity="0.92" />
+                        <polygon points="176,445 300,418 300,424 176,451" fill="#524574" opacity="0.92" />
+                        <image href="assets/fan/deltaco-ft-532-front-left.svg" x="149" y="376" width="54" height="62" />
+                        <line x1="300" y1="418" x2="332" y2="418" stroke="#6b5b95" stroke-width="1.4" />
+                        <circle cx="332" cy="418" r="2.4" fill="#6b5b95" />
+                        <text x="340" y="414" fill="#6b5b95" font-family="ui-monospace, monospace" font-size="11" font-weight="700">EBENE 1</text>
+                        <text x="340" y="430" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Physisches Produkt</text>
+                      </g>
+
+                      <!-- Ebene 2: Sensorik & Aktorik (Unobstructed) -->
+                      <g class="du-iso-plate" data-du-layer="l2" data-dive="du-l2" tabindex="0" role="button" aria-label="Ebene 2 Sensorik und Aktorik öffnen">
+                        <polygon class="du-iso-face" points="176,307 300,334 176,361 52,334" fill="#fffbee" stroke="rgba(89,89,89,0.35)" stroke-width="1.2" />
+                        <polygon points="52,334 176,361 176,367 52,340" fill="#c06038" opacity="0.92" />
+                        <polygon points="176,361 300,334 300,340 176,367" fill="#994b2b" opacity="0.92" />
+                        <rect x="163" y="322" width="26" height="22" rx="2" fill="#fffbee" stroke="#c06038" stroke-width="1.7" />
+                        <rect x="170" y="328" width="12" height="10" rx="1" fill="none" stroke="#c06038" stroke-width="1.3" />
+                        <line x1="171" y1="317" x2="171" y2="322" stroke="#c06038" stroke-width="1.5" />
+                        <line x1="181" y1="317" x2="181" y2="322" stroke="#c06038" stroke-width="1.5" />
+                        <line x1="171" y1="344" x2="171" y2="349" stroke="#c06038" stroke-width="1.5" />
+                        <line x1="181" y1="344" x2="181" y2="349" stroke="#c06038" stroke-width="1.5" />
+                        <line x1="158" y1="329" x2="163" y2="329" stroke="#c06038" stroke-width="1.5" />
+                        <line x1="158" y1="337" x2="163" y2="337" stroke="#c06038" stroke-width="1.5" />
+                        <line x1="189" y1="329" x2="194" y2="329" stroke="#c06038" stroke-width="1.5" />
+                        <line x1="189" y1="337" x2="194" y2="337" stroke="#c06038" stroke-width="1.5" />
+                        <line x1="300" y1="334" x2="332" y2="334" stroke="#c06038" stroke-width="1.4" />
+                        <circle cx="332" cy="334" r="2.4" fill="#c06038" />
+                        <text x="340" y="330" fill="#c06038" font-family="ui-monospace, monospace" font-size="11" font-weight="700">EBENE 2</text>
+                        <text x="340" y="346" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Sensorik &amp; Aktorik</text>
+                      </g>
+
+                      <!-- Ebene 3: Konnektivität (Unobstructed) -->
+                      <g class="du-iso-plate" data-du-layer="l3" data-dive="du-l3" tabindex="0" role="button" aria-label="Ebene 3 Konnektivität öffnen">
+                        <polygon class="du-iso-face" points="176,185 300,212 176,239 52,212" fill="#fffbee" stroke="rgba(89,89,89,0.35)" stroke-width="1.2" />
+                        <polygon points="52,212 176,239 176,245 52,218" fill="#3d6b99" opacity="0.92" />
+                        <polygon points="176,239 300,212 300,218 176,245" fill="#2d5276" opacity="0.92" />
+                        <rect x="160" y="213" width="32" height="10" rx="2" fill="#fffbee" stroke="#3d6b99" stroke-width="1.7" />
+                        <circle cx="167" cy="218" r="1.4" fill="#3d6b99" />
+                        <circle cx="173" cy="218" r="1.4" fill="#3d6b99" />
+                        <line x1="176" y1="213" x2="176" y2="206" stroke="#3d6b99" stroke-width="1.5" />
+                        <path d="M166,204 A12,12 0 0 1 186,204" fill="none" stroke="#3d6b99" stroke-width="1.7" stroke-linecap="round" />
+                        <path d="M160,198 A20,20 0 0 1 192,198" fill="none" stroke="#3d6b99" stroke-width="1.7" stroke-linecap="round" />
+                        <line x1="300" y1="212" x2="332" y2="212" stroke="#3d6b99" stroke-width="1.4" />
+                        <circle cx="332" cy="212" r="2.4" fill="#3d6b99" />
+                        <text x="340" y="208" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="11" font-weight="700">EBENE 3</text>
+                        <text x="340" y="224" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Konnektivität</text>
+                      </g>
+
+                      <!-- Ebene 4: Analytik (Unobstructed) -->
+                      <g class="du-iso-plate" data-du-layer="l4" data-dive="du-l4" tabindex="0" role="button" aria-label="Ebene 4 Analytik öffnen">
+                        <polygon class="du-iso-face" points="176,113 300,140 176,167 52,140" fill="#fffbee" stroke="rgba(89,89,89,0.35)" stroke-width="1.2" />
+                        <polygon points="52,140 176,167 176,173 52,146" fill="#2b6f6b" opacity="0.92" />
+                        <polygon points="176,167 300,140 300,146 176,173" fill="#1f5350" opacity="0.92" />
+                        <rect x="155" y="127" width="42" height="26" rx="2" fill="#fffbee" stroke="#2b6f6b" stroke-width="1.7" />
+                        <line x1="158" y1="135" x2="194" y2="135" stroke="#c06038" stroke-width="1.2" stroke-dasharray="3 2" />
+                        <polyline points="158,146 165,146 169,132 175,149 181,137 186,146 194,146" fill="none" stroke="#2b6f6b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+                        <line x1="300" y1="140" x2="332" y2="140" stroke="#2b6f6b" stroke-width="1.4" />
+                        <circle cx="332" cy="140" r="2.4" fill="#2b6f6b" />
+                        <text x="340" y="136" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="11" font-weight="700">EBENE 4</text>
+                        <text x="340" y="152" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Analytik</text>
+                      </g>
+
+                      <!-- Ebene 5: Digitaler Service (Unobstructed) -->
+                      <g class="du-iso-plate" data-du-layer="l5" data-dive="du-l5" tabindex="0" role="button" aria-label="Ebene 5 Digitaler Service öffnen">
+                        <polygon class="du-iso-face" points="176,41 300,68 176,95 52,68" fill="#fffbee" stroke="rgba(89,89,89,0.35)" stroke-width="1.2" />
+                        <polygon points="52,68 176,95 176,101 52,74" fill="#88743e" opacity="0.92" />
+                        <polygon points="176,95 300,68 300,74 176,101" fill="#6a5a2f" opacity="0.92" />
+                        <path d="M176,53 L189,58 V67 C189,74 183,79 176,82 C169,79 163,74 163,67 V58 Z" fill="#fffbee" stroke="#88743e" stroke-width="1.7" stroke-linejoin="round" />
+                        <polyline points="170,67.5 174.5,72 182,63.5" fill="none" stroke="#88743e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                        <line x1="300" y1="68" x2="332" y2="68" stroke="#88743e" stroke-width="1.4" />
+                        <circle cx="332" cy="68" r="2.4" fill="#88743e" />
+                        <text x="340" y="64" fill="#88743e" font-family="ui-monospace, monospace" font-size="11" font-weight="700">EBENE 5</text>
+                        <text x="340" y="80" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Digitaler Service</text>
+                      </g>
+                    </svg>
                   </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Leitfragen (Start bei 0 Daten)</span>
-                      <ul class="skel-list">
-                        <li><strong>Drei Kernfragen vor dem Messen:</strong> Welche Signale bilden den Verschleiss ab? Wie werden sie erfasst/gespeichert? Welche Qualitätsprobleme drohen im Feld?</li>
-                        <li><strong>Smart Product Stack (Ebene 1–5):</strong> Physischer Ventilator → Sensor/Aktor → Konnektivität → Analyse (Edge vs. Cloud) → Digitaler Service.</li>
-                        <li><strong>Warum Edge vor 1h-Cloud:</strong> Reine Stunden-Mittelwerte waschen kurze Stösse aus; 10-kHz-Rohdaten von 100 Maschinen sprengen Bandbreite und Shopfloor-IT.</li>
-                      </ul>
-                    </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Visualisierung</span>
-                        <h3 class="skel-widget-title">Interaktiver Smart Product Stack + Cloud-1h-Blindspot-Diagramm</h3>
-                        <p class="skel-widget-desc">Klickbare Ebenen 1–5 (von Ventilator &amp; Arduino bis zum Service-Vertrag) kombiniert mit dem 250-Hz-Edge-vs.-1h-Cloud-Mittelwert-Vergleich.</p>
+
+                  <!-- Right: 3 Spoiler-Free Question Cards (Zero Kicker / Zero Spoilers Until Clicked) -->
+                  <div class="du-d1b-questions" aria-label="3 Leitfragen">
+                    <button type="button" class="info-box du-q-card" data-du-q="1" data-du-layers="l1,l2" style="--du-c: var(--c-vib);">
+                      <p class="du-q-ask">Welche Daten sollen erfasst werden?</p>
+                      <div class="du-q-answer" hidden>
+                        <svg class="du-mini-svg" viewBox="0 0 360 186" role="img" aria-label="4 generische Datentypen: Zustand, Nutzung, Kontext, Events & Logs">
+                          <!-- Q1 Card 1: Zustand -->
+                          <rect x="2" y="2" width="173" height="86" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                          <rect x="2" y="2" width="4" height="86" fill="#2b6f6b" />
+                          <polyline points="14,34 20,34 23,22 27,38 31,27 34,34 39,34" fill="none" stroke="#2b6f6b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+                          <text x="46" y="34" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Zustand</text>
+                          <text x="14" y="57" fill="#1e1e1e" font-family="ui-monospace, monospace" font-size="10">Physik &amp; Verschleiss</text>
+                          <text x="14" y="74" fill="#595959" font-family="ui-monospace, monospace" font-size="9.5">Vibration · Temp · Druck</text>
+
+                          <!-- Q1 Card 2: Nutzung -->
+                          <rect x="185" y="2" width="173" height="86" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                          <rect x="185" y="2" width="4" height="86" fill="#3d6b99" />
+                          <circle cx="209" cy="29" r="9.5" fill="none" stroke="#3d6b99" stroke-width="1.7" />
+                          <line x1="209" y1="29" x2="214" y2="24" stroke="#3d6b99" stroke-width="1.8" stroke-linecap="round" />
+                          <text x="227" y="34" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Nutzung</text>
+                          <text x="197" y="57" fill="#1e1e1e" font-family="ui-monospace, monospace" font-size="10">Last &amp; Betrieb</text>
+                          <text x="197" y="74" fill="#595959" font-family="ui-monospace, monospace" font-size="9.5">Drehzahl · Zyklen · h</text>
+
+                          <!-- Q1 Card 3: Kontext -->
+                          <rect x="2" y="98" width="173" height="86" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                          <rect x="2" y="98" width="4" height="86" fill="#88743e" />
+                          <rect x="16" y="116" width="20" height="17" rx="1.5" fill="none" stroke="#88743e" stroke-width="1.7" />
+                          <line x1="21" y1="122" x2="31" y2="122" stroke="#88743e" stroke-width="1.5" />
+                          <line x1="21" y1="127" x2="28" y2="127" stroke="#88743e" stroke-width="1.5" />
+                          <text x="44" y="130" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Kontext</text>
+                          <text x="14" y="153" fill="#1e1e1e" font-family="ui-monospace, monospace" font-size="10">Umfeld &amp; Stammdaten</text>
+                          <text x="14" y="170" fill="#595959" font-family="ui-monospace, monospace" font-size="9.5">Halle · Alter · Modell</text>
+
+                          <!-- Q1 Card 4: Events & Logs -->
+                          <rect x="185" y="98" width="173" height="86" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                          <rect x="185" y="98" width="4" height="86" fill="#c06038" />
+                          <polygon points="209,115 219,133 199,133" fill="none" stroke="#c06038" stroke-width="1.7" stroke-linejoin="round" />
+                          <line x1="209" y1="121" x2="209" y2="127" stroke="#c06038" stroke-width="1.6" />
+                          <circle cx="209" cy="130" r="1" fill="#c06038" />
+                          <text x="227" y="130" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Events &amp; Logs</text>
+                          <text x="197" y="153" fill="#1e1e1e" font-family="ui-monospace, monospace" font-size="10">Ereignisse &amp; Service</text>
+                          <text x="197" y="170" fill="#595959" font-family="ui-monospace, monospace" font-size="9.5">Alarme · Wartung · Ausfall</text>
+                        </svg>
                       </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">Ebene 1–5 Stack</span>
-                        <span class="skel-pill">Edge vs. 1h-Cloud</span>
-                        <span class="skel-pill">Data Quality Risiken</span>
+                    </button>
+
+                    <button type="button" class="info-box du-q-card" data-du-q="2" data-du-layers="l3,l4" style="--du-c: var(--c-press);">
+                      <p class="du-q-ask">Wie können Daten erfasst &amp; gespeichert werden?</p>
+                      <div class="du-q-answer" hidden>
+                        <svg class="du-mini-svg" viewBox="0 0 360 186" role="img" aria-label="Pfad von Sensor über Edge und Funk in den Speicher sowie Architektur-Trade-off">
+                          <!-- Stage 1: Sensor -->
+                          <rect x="2" y="4" width="78" height="102" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                          <rect x="2" y="4" width="78" height="3.5" fill="#c06038" />
+                          <rect x="31" y="19" width="20" height="20" rx="2" fill="none" stroke="#c06038" stroke-width="1.7" />
+                          <line x1="36" y1="14" x2="36" y2="19" stroke="#c06038" stroke-width="1.4" />
+                          <line x1="46" y1="14" x2="46" y2="19" stroke="#c06038" stroke-width="1.4" />
+                          <line x1="36" y1="39" x2="36" y2="44" stroke="#c06038" stroke-width="1.4" />
+                          <line x1="46" y1="39" x2="46" y2="44" stroke="#c06038" stroke-width="1.4" />
+                          <text x="41" y="61" text-anchor="middle" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Sensor</text>
+                          <text x="41" y="78" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="9">Abtastung</text>
+                          <text x="41" y="93" text-anchor="middle" fill="#c06038" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Hz – kHz</text>
+                          <text x="87" y="58" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="12" font-weight="700">→</text>
+
+                          <!-- Stage 2: Edge -->
+                          <rect x="94" y="4" width="78" height="102" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                          <rect x="94" y="4" width="78" height="3.5" fill="#2b6f6b" />
+                          <rect x="118" y="18" width="30" height="22" rx="2" fill="none" stroke="#2b6f6b" stroke-width="1.7" />
+                          <polyline points="121,31 126,31 130,22 135,35 139,27 145,31" fill="none" stroke="#2b6f6b" stroke-width="1.6" stroke-linejoin="round" />
+                          <text x="133" y="61" text-anchor="middle" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Edge</text>
+                          <text x="133" y="78" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="9">Merkmale</text>
+                          <text x="133" y="93" text-anchor="middle" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Peak &amp; |Z|</text>
+                          <text x="179" y="58" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="12" font-weight="700">→</text>
+
+                          <!-- Stage 3: Funk / Bus -->
+                          <rect x="186" y="4" width="78" height="102" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                          <rect x="186" y="4" width="78" height="3.5" fill="#3d6b99" />
+                          <circle cx="225" cy="36" r="2.3" fill="#3d6b99" />
+                          <path d="M216,29 A12,12 0 0 1 234,29" fill="none" stroke="#3d6b99" stroke-width="1.7" stroke-linecap="round" />
+                          <path d="M210,23 A20,20 0 0 1 240,23" fill="none" stroke="#3d6b99" stroke-width="1.7" stroke-linecap="round" />
+                          <text x="225" y="61" text-anchor="middle" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Funk / Bus</text>
+                          <text x="225" y="78" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="9">Übertragung</text>
+                          <text x="225" y="93" text-anchor="middle" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">MQTT · BLE</text>
+                          <text x="271" y="58" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="12" font-weight="700">→</text>
+
+                          <!-- Stage 4: Speicher -->
+                          <rect x="278" y="4" width="80" height="102" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                          <rect x="278" y="4" width="80" height="3.5" fill="#88743e" />
+                          <ellipse cx="318" cy="21" rx="12" ry="4.5" fill="none" stroke="#88743e" stroke-width="1.6" />
+                          <path d="M306,21 V35 C306,38 330,38 330,35 V21" fill="none" stroke="#88743e" stroke-width="1.6" />
+                          <text x="318" y="61" text-anchor="middle" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Speicher</text>
+                          <text x="318" y="78" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="9">Ablage</text>
+                          <text x="318" y="93" text-anchor="middle" fill="#88743e" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">TS-DB · Log</text>
+
+                          <!-- Bottom Trade-off Card -->
+                          <rect x="2" y="120" width="356" height="62" rx="2" fill="#f7f2e2" stroke="rgba(89,89,89,0.28)" />
+                          <rect x="2" y="120" width="4" height="62" fill="#3d6b99" />
+                          <text x="16" y="143" fill="#2b6f6b" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Hohe Auflösung (Hz)</text>
+                          <text x="180" y="143" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">◄──►</text>
+                          <text x="346" y="143" text-anchor="end" fill="#c06038" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700">Tiefe Kosten &amp; Traffic</text>
+                          <text x="180" y="167" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="9.5">Abwägung: Rohdaten vs. verdichtete Merkmale am Gerät</text>
+                        </svg>
                       </div>
-                    </div>
+                    </button>
+
+                    <button type="button" class="info-box du-q-card" data-du-q="3" data-du-layers="l2,l3,l4,l5" style="--du-c: var(--c-temp);">
+                      <p class="du-q-ask">Welche Qualitätsprobleme können auftreten?</p>
+                      <div class="du-q-answer" hidden>
+                        <svg class="du-mini-svg" viewBox="0 0 360 194" role="img" aria-label="4 Sensorfehler (NaN, Drift, Spike, Jitter) versus 4 menschliche Eingabefehler (Typo, falsches Label, spät geloggt, nicht erfasst)">
+                          <!-- Left Card: Automatic Sensor Data (4 Visual Issues) -->
+                          <rect x="2" y="2" width="168" height="190" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                          <rect x="2" y="2" width="4" height="190" fill="#2b6f6b" />
+                          <text x="14" y="21" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">SENSORIK (AUTO)</text>
+
+                          <!-- Signal Trace: NaN + Drift + Spike -->
+                          <polyline points="14,104 30,101 44,105" fill="none" stroke="#2b6f6b" stroke-width="2" />
+                          <line x1="44" y1="105" x2="72" y2="105" stroke="#c06038" stroke-width="1.6" stroke-dasharray="3.5 3" />
+                          <text x="58" y="94" text-anchor="middle" fill="#c06038" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">NaN</text>
+                          <polyline points="72,105 94,91 114,76" fill="none" stroke="#3d6b99" stroke-width="2" />
+                          <text x="92" y="66" text-anchor="middle" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Drift</text>
+                          <polyline points="114,76 121,78 126,40 132,96 140,82 162,82" fill="none" stroke="#2b6f6b" stroke-width="2" />
+                          <circle cx="126" cy="40" r="2.8" fill="#c06038" />
+                          <text x="163" y="50" text-anchor="end" fill="#c06038" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Spike</text>
+
+                          <!-- Dedicated Jitter Strip -->
+                          <line x1="14" y1="136" x2="160" y2="136" stroke="rgba(89,89,89,0.28)" stroke-width="1.2" />
+                          <line x1="18" y1="136" x2="18" y2="147" stroke="#3d6b99" stroke-width="1.6" />
+                          <line x1="23" y1="136" x2="23" y2="147" stroke="#3d6b99" stroke-width="1.6" />
+                          <line x1="42" y1="136" x2="42" y2="147" stroke="#3d6b99" stroke-width="1.6" />
+                          <line x1="68" y1="136" x2="68" y2="147" stroke="#3d6b99" stroke-width="1.6" />
+                          <line x1="73" y1="136" x2="73" y2="147" stroke="#3d6b99" stroke-width="1.6" />
+                          <line x1="78" y1="136" x2="78" y2="147" stroke="#3d6b99" stroke-width="1.6" />
+                          <line x1="108" y1="136" x2="108" y2="147" stroke="#3d6b99" stroke-width="1.6" />
+                          <line x1="134" y1="136" x2="134" y2="147" stroke="#3d6b99" stroke-width="1.6" />
+                          <line x1="139" y1="136" x2="139" y2="147" stroke="#3d6b99" stroke-width="1.6" />
+                          <line x1="156" y1="136" x2="156" y2="147" stroke="#3d6b99" stroke-width="1.6" />
+                          <text x="86" y="162" text-anchor="middle" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Jitter (Δt ≠ konst.)</text>
+
+                          <text x="86" y="182" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="9">NaN · Drift · Spike · Jitter</text>
+
+                          <!-- Right Card: Manual Human-Added Data (4 Visual Strips) -->
+                          <rect x="178" y="2" width="180" height="190" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" />
+                          <rect x="178" y="2" width="4" height="190" fill="#c06038" />
+                          <text x="190" y="21" fill="#c06038" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">MENSCH (MANUELL)</text>
+
+                          <!-- Strip 1: Typo / Free Text -->
+                          <rect x="189" y="29" width="160" height="30" rx="1.5" fill="#f7f2e2" stroke="rgba(89,89,89,0.24)" />
+                          <text x="196" y="47" fill="#1e1e1e" font-family="ui-monospace, monospace" font-size="9.5">"Lagr"</text>
+                          <path d="M196,50 Q200,52.5 204,50 T212,50 T220,50 T228,50" fill="none" stroke="#c06038" stroke-width="1.2" />
+                          <text x="236" y="47" fill="#595959" font-family="ui-monospace, monospace" font-size="8.8">≠ Lager</text>
+                          <text x="342" y="48" text-anchor="end" fill="#c06038" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Typo</text>
+
+                          <!-- Strip 2: Wrongly Selected Label -->
+                          <rect x="189" y="65" width="160" height="30" rx="1.5" fill="#f7f2e2" stroke="rgba(89,89,89,0.24)" />
+                          <text x="196" y="84" fill="#1e1e1e" font-family="ui-monospace, monospace" font-size="9.5">▾ Sonstiges</text>
+                          <text x="342" y="84" text-anchor="end" fill="#c06038" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Label?</text>
+
+                          <!-- Strip 3: Delayed Log Entry -->
+                          <rect x="189" y="101" width="160" height="30" rx="1.5" fill="#f7f2e2" stroke="rgba(89,89,89,0.24)" />
+                          <circle cx="199" cy="118" r="2.8" fill="#2b6f6b" />
+                          <line x1="204" y1="118" x2="278" y2="118" stroke="#c06038" stroke-width="1.4" stroke-dasharray="3 2.5" />
+                          <text x="241" y="113" text-anchor="middle" fill="#c06038" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700">+4d</text>
+                          <rect x="280" y="115" width="6" height="6" rx="1" fill="#c06038" />
+                          <text x="342" y="120" text-anchor="end" fill="#c06038" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Verzug</text>
+
+                          <!-- Strip 4: Forgotten / Unlogged -->
+                          <rect x="189" y="137" width="160" height="30" rx="1.5" fill="#f7f2e2" stroke="rgba(89,89,89,0.24)" />
+                          <rect x="196" y="147" width="10" height="10" rx="1" fill="#fffbee" stroke="#595959" stroke-width="1.1" stroke-dasharray="2.5 1.5" />
+                          <line x1="212" y1="154" x2="286" y2="154" stroke="rgba(89,89,89,0.4)" stroke-width="1.2" stroke-dasharray="2.5 2.5" />
+                          <text x="342" y="156" text-anchor="end" fill="#c06038" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Fehlt</text>
+
+                          <text x="268" y="182" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="9">Typo · Label · Verzug · Vergessen</text>
+                        </svg>
+                      </div>
+                    </button>
                   </div>
                 </div>
+
+                <!-- Deep Dive: Stack & Data Quality -->
+                <div class="ex-dive" hidden>
+                  <div class="ex-dive-bar">
+                    <div class="ex-dive-tabs" role="tablist" aria-label="Deep Dive Smart Product Stack">
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-l5" aria-selected="false">
+                        <span class="ex-tab-short">E5 Service</span>
+                        <span class="ex-tab-open"><strong class="ex-tab-title">Ebene 5</strong><span class="ex-tab-sub">Digitaler Service</span></span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-l4" aria-selected="false">
+                        <span class="ex-tab-short">E4 Analytik</span>
+                        <span class="ex-tab-open"><strong class="ex-tab-title">Ebene 4</strong><span class="ex-tab-sub">Edge vs. Cloud</span></span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-l3" aria-selected="false">
+                        <span class="ex-tab-short">E3 Konnektivität</span>
+                        <span class="ex-tab-open"><strong class="ex-tab-title">Ebene 3</strong><span class="ex-tab-sub">Übertragung</span></span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-l2" aria-selected="false">
+                        <span class="ex-tab-short">E2 Sensorik</span>
+                        <span class="ex-tab-open"><strong class="ex-tab-title">Ebene 2</strong><span class="ex-tab-sub">ABX00069 Board</span></span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-l1" aria-selected="false">
+                        <span class="ex-tab-short">E1 Produkt</span>
+                        <span class="ex-tab-open"><strong class="ex-tab-title">Ebene 1</strong><span class="ex-tab-sub">Lüfter-Hardware</span></span>
+                      </button>
+                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-dq" aria-selected="false">
+                        <span class="ex-tab-short">Qualitätsrisiken</span>
+                        <span class="ex-tab-open"><strong class="ex-tab-title">3 Leitfragen</strong><span class="ex-tab-sub">Feld-Risiken</span></span>
+                      </button>
+                    </div>
+                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
+                  </div>
+
+                  <div class="ex-dive-body">
+                    <article class="ex-case" data-dive="du-l5" role="tabpanel" aria-label="Ebene 5 Digitaler Service" hidden>
+                      <div class="ex-shift-box is-after">
+                        <span class="ex-label">Ebene 5 · Digitaler Service (Service-Ergebnis)</span>
+                        <p><strong>Der Sensor liefert kein Dashboard, sondern Entscheidungen für alle 3 Stakeholder:</strong> automatisches Service-Ticket bei Vorlaufzeit &gt; 48 h, klare Einsatz-Priorisierung für den Techniker und verlässliche Marge im Vertrag.</p>
+                      </div>
+                      <section class="ex-block">
+                        <table class="ex-risk">
+                          <thead><tr><th scope="col">Stakeholder</th><th scope="col">Output aus Ebene 5</th></tr></thead>
+                          <tbody>
+                            <tr><th scope="row">Anna Lage (Betrieb)</th><td>Rechtzeitige Vorwarnung vor geplanter Schichtpause — kein ungeplanter Stillstand</td></tr>
+                            <tr><th scope="row">Walter Oerker (Service)</th><td>Eindeutige Fehlerklasse (z. B. Unwucht vs. Luftstau) inkl. passendem Ersatzteil</td></tr>
+                            <tr><th scope="row">Martin Arge (Hersteller)</th><td>Vermeidbare Notfalleinsätze sinken; Service-SLAs bleiben profitabel</td></tr>
+                          </tbody>
+                        </table>
+                      </section>
+                    </article>
+
+                    <article class="ex-case" data-dive="du-l4" role="tabpanel" aria-label="Ebene 4 Analytik und Edge" hidden>
+                      <div class="ex-shift-box">
+                        <span class="ex-label">Ebene 4 · Analytik (Edge vs. Cloud-Architektur)</span>
+                        <p><strong>Warum Edge vor 1h-Cloud?</strong> Kurze Lagerschläge oder Unwucht-Impulse dauern Millisekunden. Im Stunden-Mittelwert verschwinden sie — am Edge (<code>250 Hz</code>) bleiben Peak-to-Peak-Werte (<code>p2p</code>) und Z-Scores erhalten.</p>
+                      </div>
+                      <section class="ex-block">
+                        <table class="ex-risk">
+                          <thead><tr><th scope="col">Architektur</th><th scope="col">Signal-Treue</th><th scope="col">Datenrate / Risiko</th></tr></thead>
+                          <tbody>
+                            <tr><th scope="row">Reine Cloud (1h-Ø)</th><td>Stossimpulse ausgewaschen</td><td>Wenig Traffic, aber verpasst akute Spitzen (Blindspot)</td></tr>
+                            <tr><th scope="row">Rohes Cloud-Streaming (10 kHz)</th><td>Vollständig</td><td>Bei 100 Lüftern zu teuer &amp; scheitert an Shopfloor-Firewalls</td></tr>
+                            <tr><th scope="row">Hybrid Edge + Cloud (Ziel)</th><td>Hoch (Features lokal)</td><td>Nur verdichtete Kennzahlen &amp; Alarme werden synchronisiert</td></tr>
+                          </tbody>
+                        </table>
+                      </section>
+                    </article>
+
+                    <article class="ex-case" data-dive="du-l3" role="tabpanel" aria-label="Ebene 3 Konnektivität" hidden>
+                      <div class="ex-shift-box">
+                        <span class="ex-label">Ebene 3 · Konnektivität (Vom Board zum Backend)</span>
+                        <p><strong>Industriereale Übertragung ist selten unterbrechungsfrei:</strong> Ob Bluetooth Low Energy (BLE), USB-Serial am Prüfstand oder Werkhallen-Gateway — Paketverluste, Funklöcher und Zeitversatz gehören zum Alltag.</p>
+                      </div>
+                      <section class="ex-block">
+                        <table class="ex-risk">
+                          <thead><tr><th scope="col">Aspekt</th><th scope="col">Prüfstand (heute im Lab)</th><th scope="col">Flotte (+12 Monate)</th></tr></thead>
+                          <tbody>
+                            <tr><th scope="row">Kanal</th><td>USB Serial / Web BLE (<code>1 Hz</code> Telemetrie-Pakete)</td><td>Industrie-Gateway über MQTT / HTTPS (1h-Fenster + Events)</td></tr>
+                            <tr><th scope="row">Schwachstelle</th><td>Kabelwackler / BLE-Distanz im Seminarraum</td><td>Kundenseitige IT-Sperren, fehlende Zeit-Synchronisation (NTP)</td></tr>
+                          </tbody>
+                        </table>
+                      </section>
+                    </article>
+
+                    <article class="ex-case" data-dive="du-l2" role="tabpanel" aria-label="Ebene 2 Sensorik" hidden>
+                      <div class="ex-shift-box">
+                        <span class="ex-label">Ebene 2 · Sensorik (Arduino Nicla Sense ME · ABX00069)</span>
+                        <p><strong>Multi-Sensorik auf engstem Raum:</strong> Ein einzelner Sensor reicht selten — erst die Kombination aus Beschleunigung, Druck, Magnetfeld, Temperatur und Akustik trennt echte Defekte von normalen Lastwechseln.</p>
+                      </div>
+                      <section class="ex-block">
+                        <table class="ex-risk">
+                          <thead><tr><th scope="col">Baustein</th><th scope="col">Messgrösse</th><th scope="col">Einbauort am Lüfter</th></tr></thead>
+                          <tbody>
+                            <tr><th scope="row"><code>BMI270</code> / <code>MP34DT06JTR</code></th><td>Vibration [g], Gyro [°/s], Akustik [dBFS]</td><td>Starr am Gehäuse / Lagersitz für maximale Körperschallkopplung</td></tr>
+                            <tr><th scope="row"><code>LPS22HB</code> / <code>HS3003</code> / <code>BMM150</code></th><td>Druck [hPa], Temp [°C], Feuchte [%], Magnet [µT]</td><td>Nahe Luftkanal &amp; Motorgehäuse ohne Eigenheizung zu verfälschen</td></tr>
+                          </tbody>
+                        </table>
+                      </section>
+                    </article>
+
+                    <article class="ex-case" data-dive="du-l1" role="tabpanel" aria-label="Ebene 1 Physisches Produkt" hidden>
+                      <div class="ex-shift-box">
+                        <span class="ex-label">Ebene 1 · Physisches Produkt (Deltaco FT-532 Ventilator)</span>
+                        <p><strong>Ohne Verständnis der Mechanik misst man am Fehler vorbei:</strong> Drehzahlstufen (1–3), Schutzgitter, Rotorblätter, Motorträger und Standfuss erzeugen eigene normale Schwingungs- und Temperaturmuster.</p>
+                      </div>
+                      <section class="ex-block">
+                        <table class="ex-risk">
+                          <thead><tr><th scope="col">Bauteil</th><th scope="col">Physikalische Funktion</th><th scope="col">Typischer Verschleiss</th></tr></thead>
+                          <tbody>
+                            <tr><th scope="row">Rotor &amp; Gitter</th><td>Luftförderung (Drehzahlstufen 1–3)</td><td>Staubbelag / Unwucht oder blockierter Ansaugkanal</td></tr>
+                            <tr><th scope="row">Standfuss &amp; Motor</th><td>Lagerung &amp; Antrieb (elektrische Last)</td><td>Gelöste Verschraubung oder Wicklungs-Überhitzung</td></tr>
+                          </tbody>
+                        </table>
+                      </section>
+                    </article>
+
+                    <article class="ex-case" data-dive="du-dq" role="tabpanel" aria-label="3 Leitfragen und Datenqualitäts-Risiken" hidden>
+                      <div class="ex-shift-box">
+                        <span class="ex-label">CRISP-DM Phase 2a · Bevor das erste Byte gespeichert wird</span>
+                        <p><strong>Start bei 0 Daten heisst zuerst Hypothesen klären:</strong> Welche physikalischen Effekte kündigen den Defekt an, in welchem Intervall bleiben sie sichtbar, und wo brechen reale Feld-Signale ein?</p>
+                      </div>
+                      <section class="ex-block">
+                        <table class="ex-risk">
+                          <thead><tr><th scope="col">Leitfrage</th><th scope="col">Typisches Feld-Risiko</th><th scope="col">Massnahme im Pilot</th></tr></thead>
+                          <tbody>
+                            <tr><th scope="row">1. Welche Signale?</th><td>Falscher Montageort dämpft Vibration oder erhitzt Temp-Sensor</td><td>5 Modalitäten gemeinsam testen &amp; Kopplung prüfen</td></tr>
+                            <tr><th scope="row">2. Wie erfassen?</th><td>1h-Mittelwert verschluckt Stösse; Rohdaten fluten Netz</td><td>Lokal Peak-to-Peak (<code>p2p</code>) &amp; Baseline-Z-Scores rechnen</td></tr>
+                            <tr><th scope="row">3. Welche Qualität?</th><td><strong>Sensorik:</strong> Drift, Lücken (<code>NaN</code>), Spikes, Jitter · <strong>Mensch:</strong> Tippfehler/Freitext, falsche Labels, späte oder nicht erfasste Einträge</td><td>Baseline-Kalibrierung (<code>'C'</code>), Pflicht-Dropdowns &amp; klare Service-Protokolle</td></tr>
+                          </tbody>
+                        </table>
+                      </section>
+                    </article>
+                  </div>
+                </div>
+
                 <div class="orig-slide-footer">
                   <span class="orig-slide-citation" data-cite="fleisch2015iot"></span>
-                  <span class="orig-slide-num" aria-label="Slide 11">11</span>
+                  <span class="orig-slide-num" aria-label="Slide 13">13</span>
                 </div>
               </div>
 
-              <!-- Slide 12: Pilot Sensorik & Live Fan Faults -->
-              <div class="stage-step-panel orig-slide-panel" data-step="1" data-slide-tab="Pilot-Sensorik">
+              <!-- Slide 14: Abtastfrequenz — Edge vs. Cloud Matrix -->
+              <div class="stage-step-panel orig-slide-panel" data-step="1" data-slide-tab="Abtastfrequenz">
+                <div>
+                  <h2 class="orig-slide-title">Abtastfrequenz: Edge vs. Cloud</h2>
+                </div>
+
+                <div class="du-sampling-matrix" id="duSamplingMatrix">
+                  <!-- Row 0: Headers -->
+                  <div class="du-m-corner" aria-hidden="true"></div>
+                  <button type="button" class="info-box du-m-head" data-du-col="1h" style="--du-c: var(--c-temp);" aria-pressed="false">
+                    <span class="du-m-name">1h-Ø Cloud</span>
+                    <span class="du-m-tag" style="color: var(--c-temp);">✕ Blindspot</span>
+                  </button>
+                  <button type="button" class="info-box du-m-head" data-du-col="raw" style="--du-c: var(--c-press);" aria-pressed="false">
+                    <span class="du-m-name">10 kHz Roh</span>
+                    <span class="du-m-tag" style="color: var(--c-temp);">✕ Datenflut</span>
+                  </button>
+                  <button type="button" class="info-box du-m-head is-active" data-du-col="hybrid" style="--du-c: var(--c-vib);" aria-pressed="false">
+                    <span class="du-m-name">Hybrid (250 Hz)</span>
+                    <span class="du-m-tag" style="color: var(--c-vib);">✓ Optimum</span>
+                  </button>
+
+                  <!-- Row 1: SIGNAL -->
+                  <div class="du-m-rowlabel" aria-hidden="true">SIGNAL</div>
+                  <button type="button" class="du-m-cell du-m-cell--signal" data-du-col="1h" aria-label="Signal 1h-Mittelwert Cloud hervorheben">
+                    <svg class="du-m-svg" id="duWave1h" viewBox="0 0 300 166" role="img" aria-label="Signalverlauf 1h-Mittelwert Cloud"></svg>
+                  </button>
+                  <button type="button" class="du-m-cell du-m-cell--signal" data-du-col="raw" aria-label="Signal 10 kHz Rohdaten hervorheben">
+                    <svg class="du-m-svg" id="duWaveRaw" viewBox="0 0 300 166" role="img" aria-label="Signalverlauf 10 kHz Rohdaten"></svg>
+                  </button>
+                  <button type="button" class="du-m-cell du-m-cell--signal is-col-active" data-du-col="hybrid" aria-label="Signal Hybrid 250 Hz hervorheben">
+                    <svg class="du-m-svg" id="duWaveHybrid" viewBox="0 0 300 166" role="img" aria-label="Signalverlauf Hybrid Edge 250 Hz"></svg>
+                  </button>
+
+                  <!-- Row 2: NETZ -->
+                  <div class="du-m-rowlabel" aria-hidden="true">NETZ</div>
+                  <button type="button" class="du-m-cell du-m-cell--net" data-du-col="1h" aria-label="Netzlast 1h-Mittelwert Cloud hervorheben">
+                    <svg class="du-m-svg" viewBox="0 0 300 104" role="img" aria-label="Netzlast 1h Cloud: 240 KB pro Tag">
+                      <line x1="20" y1="42" x2="210" y2="42" stroke="rgba(89,89,89,0.25)" stroke-width="1.5" stroke-dasharray="4 3" />
+                      <rect x="64" y="34" width="16" height="16" rx="2" fill="#c06038" />
+                      <line x1="156" y1="14" x2="156" y2="68" stroke="rgba(43,111,107,0.5)" stroke-width="2" stroke-dasharray="4 3" />
+                      <circle cx="156" cy="42" r="11" fill="#fffbee" stroke="#2b6f6b" stroke-width="1.4" />
+                      <text x="156" y="46" text-anchor="middle" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="11" font-weight="700">✓</text>
+                      <text x="252" y="46" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="13" font-weight="700">240 KB</text>
+                      <text x="150" y="90" text-anchor="middle" fill="#8a867a" font-family="ui-monospace, monospace" font-size="9.5">1 Wert / h</text>
+                    </svg>
+                  </button>
+
+                  <button type="button" class="du-m-cell du-m-cell--net" data-du-col="raw" aria-label="Netzlast 10 kHz Rohdaten hervorheben">
+                    <svg class="du-m-svg" id="duNetRawSvg" viewBox="0 0 300 104" role="img" aria-label="Netzlast 10 kHz Rohdaten: 1.7 TB pro Tag blockiert"></svg>
+                  </button>
+
+                  <button type="button" class="du-m-cell du-m-cell--net is-col-active" data-du-col="hybrid" aria-label="Netzlast Hybrid Edge hervorheben">
+                    <svg class="du-m-svg" viewBox="0 0 300 104" role="img" aria-label="Netzlast Hybrid Edge: 15 MB pro Tag">
+                      <g fill="rgba(43,111,107,0.35)">
+                        <rect x="14" y="24" width="7" height="7" rx="1" />
+                        <rect x="24" y="24" width="7" height="7" rx="1" />
+                        <rect x="14" y="34" width="7" height="7" rx="1" />
+                        <rect x="24" y="34" width="7" height="7" rx="1" />
+                        <rect x="14" y="44" width="7" height="7" rx="1" />
+                        <rect x="24" y="44" width="7" height="7" rx="1" />
+                        <rect x="14" y="54" width="7" height="7" rx="1" />
+                        <rect x="24" y="54" width="7" height="7" rx="1" />
+                      </g>
+                      <polygon points="36,22 76,34 76,50 36,62" fill="#2b6f6b" />
+                      <text x="54" y="45" text-anchor="middle" fill="#fffbee" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">EDGE</text>
+                      <line x1="76" y1="42" x2="210" y2="42" stroke="#2b6f6b" stroke-width="2" />
+                      <g id="duEdgeEventGroup">
+                        <rect x="92" y="36" width="12" height="12" rx="1.5" fill="#2b6f6b" />
+                        <rect x="112" y="36" width="12" height="12" rx="1.5" fill="#2b6f6b" />
+                        <rect x="178" y="36" width="12" height="12" rx="1.5" fill="#2b6f6b" />
+                      </g>
+                      <line x1="156" y1="14" x2="156" y2="68" stroke="rgba(43,111,107,0.5)" stroke-width="2" stroke-dasharray="4 3" />
+                      <circle cx="156" cy="42" r="11" fill="#fffbee" stroke="#2b6f6b" stroke-width="1.4" />
+                      <text x="156" y="46" text-anchor="middle" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="11" font-weight="700">✓</text>
+                      <text x="252" y="46" text-anchor="middle" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="13" font-weight="700">15 MB</text>
+                      <text x="150" y="90" text-anchor="middle" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Nur Peaks &amp; Alarme</text>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="orig-slide-footer">
+                  <span class="orig-slide-citation"></span>
+                  <span class="orig-slide-num" aria-label="Slide 14">14</span>
+                </div>
+              </div>
+
+              <!-- Slide 15: Pilot Sensorik & Live Fan Faults -->
+              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Pilot-Sensorik">
                 <div>
                   <h2 class="orig-slide-title">Vom Lüfter zum Datenstrom: 5 Sensoren &amp; 4 Fehlerbilder</h2>
                 </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · Live Hardware / Emulator</span>
-                    <span class="skel-time-badge">~20 min (inkl. Live-Cockpit)</span>
+                <div class="du-pilot-grid">
+                  <!-- Left: Deltaco Fan SVG + Mounted ABX00069 + 4 Pulsing Hotspots & Fault Nodes -->
+                  <div class="du-pilot-stage">
+                    <svg id="duPilotSvg" class="du-pilot-svg" viewBox="0 0 490 312" role="img" aria-label="Deltaco FT-532 Lüfter mit Arduino ABX00069 und 4 Fehlerbildern F1 bis F4">
+                      <defs>
+                        <marker id="duArrVib" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,1 L7,4 L0,7 Z" fill="#2b6f6b" />
+                        </marker>
+                        <marker id="duArrPress" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,1 L7,4 L0,7 Z" fill="#3d6b99" />
+                        </marker>
+                        <marker id="duArrSnd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,1 L7,4 L0,7 Z" fill="#88743e" />
+                        </marker>
+                        <marker id="duArrTemp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,1 L7,4 L0,7 Z" fill="#c06038" />
+                        </marker>
+                      </defs>
+
+                      <!-- Center Reference Fan Graphic -->
+                      <image href="assets/fan/deltaco-ft-532-front-left.svg" x="132" y="18" width="226" height="262" />
+
+                      <!-- Mounted Arduino ABX00069 Board Cue on Neck/Motor Housing -->
+                      <g class="du-board-badge" aria-label="Montiertes Arduino ABX00069 Sensor-Board">
+                        <line x1="220" y1="197" x2="224" y2="197" stroke="#595959" stroke-width="1.2" />
+                        <line x1="220" y1="202" x2="224" y2="202" stroke="#595959" stroke-width="1.2" />
+                        <line x1="282" y1="197" x2="286" y2="197" stroke="#595959" stroke-width="1.2" />
+                        <line x1="282" y1="202" x2="286" y2="202" stroke="#595959" stroke-width="1.2" />
+                        <rect x="224" y="189" width="58" height="20" rx="2" fill="#fffbee" stroke="#2b6f6b" stroke-width="1.3" />
+                        <rect x="224" y="189" width="3.5" height="20" rx="1" fill="#2b6f6b" />
+                        <text x="255" y="202.5" text-anchor="middle" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">ABX00069</text>
+                      </g>
+
+                      <!-- Colored Leader Lines -->
+                      <line x1="152" y1="62" x2="201" y2="100" stroke="#2b6f6b" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#duArrVib)" />
+                      <line x1="338" y1="62" x2="289" y2="112" stroke="#3d6b99" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#duArrPress)" />
+                      <line x1="152" y1="252" x2="205" y2="255" stroke="#88743e" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#duArrSnd)" />
+                      <line x1="338" y1="240" x2="262" y2="173" stroke="#c06038" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#duArrTemp)" />
+
+                      <!-- 4 Pulsing Hotspots on Physical Fan -->
+                      <g class="du-hotspot" data-du-fault="f1" tabindex="0" role="button" aria-label="F1 Hotspot Rotorblatt">
+                        <circle class="du-hotspot-halo" cx="212" cy="108" r="13" fill="rgba(43,111,107,0.12)" stroke="#2b6f6b" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <circle class="du-hotspot-core" cx="212" cy="108" r="5" fill="#2b6f6b" stroke="#fffbee" stroke-width="1.5" />
+                      </g>
+                      <g class="du-hotspot" data-du-fault="f2" tabindex="0" role="button" aria-label="F2 Hotspot Gitter">
+                        <circle class="du-hotspot-halo" cx="278" cy="120" r="13" fill="rgba(61,107,153,0.12)" stroke="#3d6b99" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <circle class="du-hotspot-core" cx="278" cy="120" r="5" fill="#3d6b99" stroke="#fffbee" stroke-width="1.5" />
+                      </g>
+                      <g class="du-hotspot" data-du-fault="f3" tabindex="0" role="button" aria-label="F3 Hotspot Standfuss">
+                        <circle class="du-hotspot-halo" cx="216" cy="256" r="13" fill="rgba(136,116,62,0.12)" stroke="#88743e" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <circle class="du-hotspot-core" cx="216" cy="256" r="5" fill="#88743e" stroke="#fffbee" stroke-width="1.5" />
+                      </g>
+                      <g class="du-hotspot" data-du-fault="f4" tabindex="0" role="button" aria-label="F4 Hotspot Motor">
+                        <circle class="du-hotspot-halo" cx="252" cy="165" r="13" fill="rgba(192,96,56,0.12)" stroke="#c06038" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <circle class="du-hotspot-core" cx="252" cy="165" r="5" fill="#c06038" stroke="#fffbee" stroke-width="1.5" />
+                      </g>
+
+                      <!-- Fault Node F1: Unwucht -->
+                      <g class="du-fault-node" data-du-fault="f1" tabindex="0" role="button" aria-pressed="false" aria-label="F1 Unwucht Signatur anzeigen">
+                        <rect x="6" y="28" width="146" height="68" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
+                        <rect x="6" y="28" width="4" height="68" rx="1" fill="#2b6f6b" />
+                        <text x="18" y="47" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F1 · UNWUCHT</text>
+                        <text x="18" y="64" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Rotorblatt / Staub</text>
+                        <circle cx="22" cy="80" r="3.5" fill="#2b6f6b" />
+                        <text x="31" y="83.5" fill="#595959" font-family="ui-monospace, monospace" font-size="10">vib · p2p</text>
+                      </g>
+
+                      <!-- Fault Node F2: Blockierter Luftstrom -->
+                      <g class="du-fault-node" data-du-fault="f2" tabindex="0" role="button" aria-pressed="false" aria-label="F2 Blockierter Luftstrom Signatur anzeigen">
+                        <rect x="338" y="28" width="146" height="68" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
+                        <rect x="338" y="28" width="4" height="68" rx="1" fill="#3d6b99" />
+                        <text x="350" y="47" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F2 · LUFTSTAU</text>
+                        <text x="350" y="64" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Gitter blockiert</text>
+                        <circle cx="354" cy="80" r="3.5" fill="#3d6b99" />
+                        <circle cx="364" cy="80" r="3.5" fill="#88743e" />
+                        <circle cx="374" cy="80" r="3.5" fill="#c06038" />
+                        <text x="383" y="83.5" fill="#595959" font-family="ui-monospace, monospace" font-size="10">press·snd·temp</text>
+                      </g>
+
+                      <!-- Fault Node F3: Loses Fundament -->
+                      <g class="du-fault-node" data-du-fault="f3" tabindex="0" role="button" aria-pressed="false" aria-label="F3 Loses Fundament Signatur anzeigen">
+                        <rect x="6" y="218" width="146" height="68" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
+                        <rect x="6" y="218" width="4" height="68" rx="1" fill="#88743e" />
+                        <text x="18" y="237" fill="#88743e" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F3 · FUNDAMENT</text>
+                        <text x="18" y="254" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Loser Standfuss</text>
+                        <circle cx="22" cy="270" r="3.5" fill="#2b6f6b" />
+                        <circle cx="32" cy="270" r="3.5" fill="#88743e" />
+                        <text x="41" y="273.5" fill="#595959" font-family="ui-monospace, monospace" font-size="10">vib · snd</text>
+                      </g>
+
+                      <!-- Fault Node F4: Thermische Überlast -->
+                      <g class="du-fault-node" data-du-fault="f4" tabindex="0" role="button" aria-pressed="false" aria-label="F4 Thermische Überlast Signatur anzeigen">
+                        <rect x="338" y="218" width="146" height="68" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
+                        <rect x="338" y="218" width="4" height="68" rx="1" fill="#c06038" />
+                        <text x="350" y="237" fill="#c06038" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F4 · ÜBERLAST</text>
+                        <text x="350" y="254" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Motor / Lastspitze</text>
+                        <circle cx="354" cy="270" r="3.5" fill="#6b5b95" />
+                        <circle cx="364" cy="270" r="3.5" fill="#c06038" />
+                        <text x="373" y="273.5" fill="#595959" font-family="ui-monospace, monospace" font-size="10">mag · temp</text>
+                      </g>
+                    </svg>
                   </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Live-Demo darunter</span>
-                      <ul class="skel-list">
-                        <li><strong>5 Modalitäten auf dem ABX00069:</strong> Vibration/Gyro (<code>BMI270</code>), Magnetfluss/Last-Proxy (<code>BMM150</code>), Luftdruck (<code>LPS22HB</code>), Temp/Feuchte (<code>HS3003</code>) und Akustik (<code>MP34DT06JTR</code>).</li>
-                        <li><strong>4 physische Fehlerbilder am Lüfter:</strong> Unwucht am Rotorblatt, blockierter Luftstrom, loses Fundament und thermische/elektrische Überlast.</li>
-                        <li><strong>Kalibrierung &amp; Baseline:</strong> Befehl <code>'C'</code> lernt μ &amp; σ im Normalbetrieb, bevor im Live-Cockpit darunter Störungen injiziert und als CSV exportiert werden.</li>
-                      </ul>
+
+                  <!-- Right: 5 Diagnostic Sensor Signature Rows -->
+                  <div class="du-sensors-col" aria-label="5 Sensoren auf Arduino ABX00069">
+                    <div class="du-sensors-head">
+                      <span class="du-col-kicker">5 Sensoren · Arduino ABX00069</span>
+                      <span class="du-pilot-status" id="duPilotStatus">Normalbetrieb · |Z| ≈ 0</span>
                     </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Bereits aktiv im Lab darunter</span>
-                        <h3 class="skel-widget-title">Live-Cockpit: USB Serial · Web BLE · Benchtop-Emulator</h3>
-                        <p class="skel-widget-desc">Direkt unter diesen Slides läuft das interaktive 2D-Sensor-Board mit |Z|-Score-Lollipop-Chart, 5 Small Multiples, CSV-Export und manuellem Fault-Trigger.</p>
+
+                    <button type="button" class="info-box du-sensor-card" data-du-sensor="bmi270" data-du-detects="f1,f3" style="--du-c: var(--c-vib);" aria-pressed="false">
+                      <div class="du-sensor-id">
+                        <strong>Vibration &amp; Gyro <code>BMI270</code></strong>
+                        <span class="du-sensor-unit">vib · p2p [g], gyro [°/s]</span>
                       </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">vib / p2p / gyro</span>
-                        <span class="skel-pill">mag</span>
-                        <span class="skel-pill">press</span>
-                        <span class="skel-pill">temp / hum</span>
-                        <span class="skel-pill">snd</span>
+                      <svg class="du-spark-svg" viewBox="0 0 132 34" aria-hidden="true"></svg>
+                      <div class="du-z-col"></div>
+                    </button>
+
+                    <button type="button" class="info-box du-sensor-card" data-du-sensor="lps22hb" data-du-detects="f2" style="--du-c: var(--c-press);" aria-pressed="false">
+                      <div class="du-sensor-id">
+                        <strong>Luftdruck <code>LPS22HB</code></strong>
+                        <span class="du-sensor-unit">press [hPa]</span>
                       </div>
-                    </div>
+                      <svg class="du-spark-svg" viewBox="0 0 132 34" aria-hidden="true"></svg>
+                      <div class="du-z-col"></div>
+                    </button>
+
+                    <button type="button" class="info-box du-sensor-card" data-du-sensor="bmm150" data-du-detects="f4" style="--du-c: var(--c-mag);" aria-pressed="false">
+                      <div class="du-sensor-id">
+                        <strong>Magnetfluss <code>BMM150</code></strong>
+                        <span class="du-sensor-unit">mag [µT] · Strom-Proxy</span>
+                      </div>
+                      <svg class="du-spark-svg" viewBox="0 0 132 34" aria-hidden="true"></svg>
+                      <div class="du-z-col"></div>
+                    </button>
+
+                    <button type="button" class="info-box du-sensor-card" data-du-sensor="hs3003" data-du-detects="f2,f4" style="--du-c: var(--c-temp);" aria-pressed="false">
+                      <div class="du-sensor-id">
+                        <strong>Temp &amp; Feuchte <code>HS3003</code></strong>
+                        <span class="du-sensor-unit">temp [°C], hum [%]</span>
+                      </div>
+                      <svg class="du-spark-svg" viewBox="0 0 132 34" aria-hidden="true"></svg>
+                      <div class="du-z-col"></div>
+                    </button>
+
+                    <button type="button" class="info-box du-sensor-card" data-du-sensor="mp34" data-du-detects="f2,f3" style="--du-c: var(--c-snd);" aria-pressed="false">
+                      <div class="du-sensor-id">
+                        <strong>Akustik / MEMS-Mic <code>MP34DT06JTR</code></strong>
+                        <span class="du-sensor-unit">snd [dBFS]</span>
+                      </div>
+                      <svg class="du-spark-svg" viewBox="0 0 132 34" aria-hidden="true"></svg>
+                      <div class="du-z-col"></div>
+                    </button>
                   </div>
                 </div>
+
                 <div class="orig-slide-footer">
                   <span class="orig-slide-citation"></span>
-                  <span class="orig-slide-num" aria-label="Slide 12">12</span>
+                  <span class="orig-slide-num" aria-label="Slide 15">15</span>
                 </div>
               </div>
 
-              <!-- Slide 13: Fleet Time Jump (+12 Months) -->
-              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Flotten-Zeitsprung">
+              <!-- Slide 16: Fleet Time Jump (+12 Months) -->
+              <div class="stage-step-panel orig-slide-panel" data-step="3" data-slide-tab="Flotten-Zeitsprung">
                 <div>
-                  <h2 class="orig-slide-title">Phase 2b: Zeitsprung (+12 Monate) — 100-Maschinen-Flotte</h2>
+                  <h2 class="orig-slide-title">Vom Pilot zur Flotte (+12 Monate): 100 Maschinen im Feld</h2>
                 </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM Phase 2b</span>
-                    <span class="skel-time-badge">~10 min</span>
-                  </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Übergang zum ML-Datensatz</span>
-                      <ul class="skel-list">
-                        <li><strong>Vom Pilot zur Flotte:</strong> Ein Jahr nach dem Lüfter-Teststand liefert eine Flotte von 100 Industrieventilatoren strukturierte Telemetrie mit exakt denselben Arduino-Sensoren.</li>
-                        <li><strong>Multi-Table-Realität:</strong> Automatische Sensor-Streams (<code>telemetry</code>, <code>errors</code>) treffen auf Stammdaten (<code>machines</code>) und manuelle Logbücher (<code>maintenance</code>, <code>failures</code>).</li>
-                        <li><strong>Verschlanktes Data Understanding:</strong> Fokus auf Skalenunterschiede (950 hPa vs. 0.0006 g), fehlende Werte, Jitter und starkes Klassen-Ungleichgewicht.</li>
-                      </ul>
+
+                <div class="du-fleet-grid">
+                  <!-- Left: Table-Driven 10x10 Fleet Wall -->
+                  <div class="info-box du-fleet-wall-card" id="duFleetWallCard" style="--du-c: var(--c-temp);">
+                    <div class="du-fleet-wall-head">
+                      <strong id="duFleetWallTitle">failures.csv: 99.7 % Normal · nur 0.3 % Ausfälle</strong>
+                      <span class="du-col-kicker" id="duFleetWallKicker">MENSCH · LABELS</span>
                     </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplantes Schema &amp; Datensatz-Generator</span>
-                        <h3 class="skel-widget-title">5 verknüpfte Flotten-Tabellen (kompatibel mit Arduino-Sensorik)</h3>
-                        <p class="skel-widget-desc">Reproduzierbarer Datensatz (~80k–150k Zeilen für 1–3 s Training im Browser) mit allen 4 Lüfter-Fehlerklassen, Saisonalität und realen Logbuch-Eigenheiten.</p>
-                      </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">telemetry.csv</span>
-                        <span class="skel-pill">machines.csv</span>
-                        <span class="skel-pill">errors.csv</span>
-                        <span class="skel-pill">maintenance.csv</span>
-                        <span class="skel-pill">failures.csv</span>
-                      </div>
+
+                    <svg id="duFleetWallSvg" class="du-fleet-wall-svg" viewBox="0 0 440 278" role="img" aria-label="10 mal 10 Flottenwand gesteuert durch Tabellen"></svg>
+
+                    <div class="du-fleet-sample-strip" id="duFleetSampleStrip">
+                      <span class="du-fleet-origin-pill" style="color:#c06038;">MENSCH</span>
+                      <span class="du-fleet-sample-text">failures.csv → FAN-017 | 09:00 | failure_type = F1 (Unwucht)</span>
                     </div>
                   </div>
+
+                  <!-- Right: Grouped Origin Schema Bars -->
+                  <div class="du-fleet-right" aria-label="5 Tabellen nach Herkunft gruppiert">
+                    <!-- Group 1: SENSORIK · AUTO -->
+                    <div class="du-fleet-group">
+                      <div class="du-fleet-group-hdr">
+                        <span class="du-fleet-hdr-left" style="color: var(--c-vib);">
+                          <svg class="du-fleet-hdr-icon" viewBox="0 0 24 18" aria-hidden="true">
+                            <rect x="2" y="2" width="14" height="14" rx="1.5" fill="#fffbee" stroke="#2b6f6b" stroke-width="1.4" />
+                            <circle cx="9" cy="9" r="3.2" fill="none" stroke="#2b6f6b" stroke-width="1.3" />
+                            <path d="M19,5 Q23,9 19,13" fill="none" stroke="#2b6f6b" stroke-width="1.4" stroke-linecap="round" />
+                          </svg>
+                          SENSORIK · AUTOMATISCH (ABX00069)
+                        </span>
+                        <span class="du-col-kicker">100× Geräte</span>
+                      </div>
+
+                      <button type="button" class="info-box du-fleet-tbl-btn" data-du-fleet-tbl="telemetry" aria-pressed="false" style="--du-c: var(--c-vib);">
+                        <div class="du-fleet-tbl-name">
+                          <strong>telemetry.csv</strong>
+                          <small>100'000 Zeilen · 1h</small>
+                        </div>
+                        <span class="du-fleet-cols">vib · press · mag · temp · snd</span>
+                        <span class="du-fleet-role-pill" style="color:#3d6b99;">10⁶× Skala</span>
+                      </button>
+
+                      <button type="button" class="info-box du-fleet-tbl-btn" data-du-fleet-tbl="errors" aria-pressed="false" style="--du-c: var(--c-press);">
+                        <div class="du-fleet-tbl-name">
+                          <strong>errors.csv</strong>
+                          <small>~4'200 Warn-Events</small>
+                        </div>
+                        <span class="du-fleet-cols">error_code (Warnlevel)</span>
+                        <span class="du-fleet-role-pill" style="color:#3d6b99;">≠ Ausfall</span>
+                      </button>
+                    </div>
+
+                    <!-- Group 2: MENSCH · MANUELL -->
+                    <div class="du-fleet-group">
+                      <div class="du-fleet-group-hdr">
+                        <span class="du-fleet-hdr-left" style="color: var(--c-temp);">
+                          <svg class="du-fleet-hdr-icon" viewBox="0 0 24 18" aria-hidden="true">
+                            <circle cx="9" cy="5.5" r="3.2" fill="#fffbee" stroke="#c06038" stroke-width="1.3" />
+                            <path d="M3,15 C3,10.5 15,10.5 15,15" fill="#fffbee" stroke="#c06038" stroke-width="1.3" />
+                            <rect x="13" y="9" width="9" height="6.5" rx="1" fill="#fffbee" stroke="#3d3d3d" stroke-width="1.2" />
+                          </svg>
+                          MENSCH · MANUELL (SERVICE &amp; IT)
+                        </span>
+                        <span class="du-col-kicker">Log &amp; Labels</span>
+                      </div>
+
+                      <button type="button" class="info-box du-fleet-tbl-btn is-active" data-du-fleet-tbl="failures" aria-pressed="true" style="--du-c: var(--c-temp);">
+                        <div class="du-fleet-tbl-name">
+                          <strong>failures.csv</strong>
+                          <small>~240 Ausfälle (F1–F4)</small>
+                        </div>
+                        <span class="du-fleet-cols">failure_type (Stillstand)</span>
+                        <span class="du-fleet-role-pill" style="color:#c06038;">0.3 % Labels</span>
+                      </button>
+
+                      <button type="button" class="info-box du-fleet-tbl-btn" data-du-fleet-tbl="maintenance" aria-pressed="false" style="--du-c: var(--c-snd);">
+                        <div class="du-fleet-tbl-name">
+                          <strong>maintenance.csv</strong>
+                          <small>~3'500 Service-Logs</small>
+                        </div>
+                        <span class="du-fleet-cols">component · plan / reaktiv</span>
+                        <span class="du-fleet-role-pill" style="color:#88743e;">Zeitverzug</span>
+                      </button>
+
+                      <button type="button" class="info-box du-fleet-tbl-btn" data-du-fleet-tbl="machines" aria-pressed="false" style="--du-c: var(--c-mag);">
+                        <div class="du-fleet-tbl-name">
+                          <strong>machines.csv</strong>
+                          <small>100 Stammdaten</small>
+                        </div>
+                        <span class="du-fleet-cols">model · age · hall_zone</span>
+                        <span class="du-fleet-role-pill" style="color:#6b5b95;">Kontext</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
+
                 <div class="orig-slide-footer">
                   <span class="orig-slide-citation"></span>
-                  <span class="orig-slide-num" aria-label="Slide 13">13</span>
+                  <span class="orig-slide-num" aria-label="Slide 16">16</span>
                 </div>
               </div>
             </div>
@@ -3801,7 +4471,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=47"></script>
+  <script src="app.js?v=61"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>

@@ -91,14 +91,25 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 
 ## 11.00 – 11.45 | Block 3 – Data Understanding: Live-Sensorik → Flotte (03 / Data Understanding)
 
-### 13 · Datenerhebung — Smart Product Stack & Cloud-1h-Blindspot (`datenerhebung`)
-- **Kernbotschaft:** Vor dem Sammeln klären: Welche Signale, welche Speicherfrequenz, welche Qualitätsrisiken? Nach Fleisch (Ebene 1–5) rückt die Analyse (*Ebene 4*) nahe an den Sensor, weil 1h-Cloud-Mittelwerte kurze Stösse auswaschen und 10-kHz-Rohdaten-Streaming an Bandbreite/Shopfloor-IT scheitert.
+### 13 · Smart Product Stack — 3 Leitfragen (`smart-product-stack`)
+- **Kernbotschaft:** Der isometrische Smart Product Stack (Fleisch et al., 2015) trennt die *Physische Welt* (Ebene 1 Deltaco FT-532 & Ebene 2 Sensorik/Aktorik) über die IoT-Schnittstelle von der *Digitalen Welt* (Ebene 3–5 inkl. Service-Rückkopplung). Start bei 0 Daten bedeutet, zuerst gemeinsam drei allgemeine Leitfragen zu diskutieren — noch ohne vorgefertigte Antworten: (1) *Welche Daten sollen erfasst werden?* (Zustand, Nutzung, Kontext, Events), (2) *Wie können Daten erfasst & gespeichert werden?*, (3) *Welche Qualitätsprobleme können auftreten?* — inklusive der klaren Gegenüberstellung von automatischen **Sensordaten** (`NaN`, `Drift`, `Spike`, `Jitter`) und manuellen **menschlichen Eingaben** (`Tippfehler/Freitext`, `falsche Labels`, `verspätete Logs`, `nicht erfasste Reparaturen`).
+- **Klick:** Die 3 Leitfragen zunächst offen im Plenum besprechen; erst danach per Klick auf die jeweilige Fragekarte die generischen Mini-Diagramme einblenden (die übrigen Fragen werden automatisch kompakt). Bei Rückfragen öffnet ein Klick auf einzelne isometrische Ebenen (1–5) den Deep Dive mit dem konkreten Lüfter-Bezug.
+- **Brücke:** Bei Frage 2 («Wie erfassen & speichern?») stossen wir sofort auf ein klassisches IoT-Dilemma: Abtastfrequenz vs. Datenmenge.
 
-### 14 · Pilot-Sensorik — 5 Sensoren & 4 Lüfter-Fehlerbilder (`pilot-sensorik`)
-- **Kernbotschaft:** Das `ABX00069`-Board misst Vibration/Rotation (`BMI270`), Magnetfluss (`BMM150`), Luftdruck (`LPS22HB`), Temperatur/Feuchte (`HS3003`) und Akustik (`MP34DT06JTR`) und bildet damit Unwucht, Luftstrom-Blockade, loses Fundament und thermische Überlast direkt ab.
+### 14 · Abtastfrequenz — Edge vs. Cloud (`abtastfrequenz`)
+- **Kernbotschaft:** Warum analysiert *Ebene 4* nahe am Sensor? Die 2-Zeilen-Matrix stellt **SIGNAL** und **NETZ** über drei Architekturen gegenüber: *1h-Ø Cloud* spart zwar Bandbreite (`240 KB/d`), verschluckt aber einen kurzen `0.62 g`-Stoss unter der `0.35 g`-Schwelle (`✕ 0.07 g` Blindspot); *10 kHz Roh* erfasst zwar jeden Peak, sprengt bei 100 Maschinen mit `1.7 TB/d` Netz, Firewall und Marge (`✕ Datenflut`); *Hybrid (250 Hz)* berechnet Spitzenwerte & Z-Scores lokal am Edge und sendet nur kompakte Events (`15 MB/d`, `✓ Optimum`).
+- **Klick:** Die Slide startet dynamisch im ruhigen `Normal`-Betrieb (`0.05 g` live). Ein **zweiter Klick** (im Presentation Mode `→`/Klicker, im Normalmodus Klick auf freien Bereich oder zweiter Klick auf Tab `14 · Abtastfrequenz`) löst nach **0.4 s** den `0.62 g`-Stoss aus, der sichtbar einläuft und dauerhaft zur Diskussion eingerastet bleibt (`✕ 0.07 g` vs. `✓ 0.62 g`). Klick auf eine Spalte stellt sie frei; `←` im Presentation Mode (oder erneuter Tab-Klick) setzt zurück auf `Normal`.
+- **Brücke:** Wie sieht genau diese Sensorik konkret auf unserem Lüfter-Prüfstand aus?
 
-### 15 · Flotten-Zeitsprung — +12 Monate: 100-Maschinen-Flotte (`flotten-zeitsprung`)
-- **Kernbotschaft:** Zeitsprung nach erfolgreichem Pilot: 100 Ventilatoren liefern über Monate strukturierte Multi-Table-Daten (`telemetry`, `machines`, `errors`, `maintenance`, `failures`) mit exakt derselben Sensorik — inklusive Skalenunterschieden (950 hPa vs. 0.0006 g) und seltenen Ausfall-Labels.
+### 15 · Pilot-Sensorik — 5 Sensoren & 4 Lüfter-Fehlerbilder (`pilot-sensorik`)
+- **Kernbotschaft:** Das direkt am Motorgehäuse des Deltaco FT-532 montierte `ABX00069`-Board erfasst 5 komplementäre Modalitäten (`BMI270` Vibration/Gyro, `LPS22HB` Luftdruck, `BMM150` Magnetfluss als nicht-invasiver Strom-Proxy, `HS3003` Temperatur/Feuchte, `MP34DT06JTR` Akustik) und macht Unwucht (`F1`), Luftstau (`F2`), loses Fundament (`F3`) und Überlast (`F4`) visuell anhand ihrer physikalischen Signal- & `|Z|`-Signatur unterscheidbar (`SOFORT` vs. `TRÄGE`).
+- **Klick:** Über `F1`–`F4` (Plaketten oder pulsierende Hotspots am Lüfter) bzw. einzelne Sensor-Zeilen fahren (Hover-Vorschau) oder klicken zum Fixieren: Sparklines und `|Z|`-Balken (`3σ`-Linie) zeigen direkt, warum z. B. bei `F4 · ÜBERLAST` das Magnetfeld (`SOFORT`, `4.6 σ`) deutlich vor der Temperatur (`TRÄGE`, `2.9 σ`) warnt. Danach ins **Live-Cockpit** direkt darunter wechseln: Baseline mit `'C'` kalibrieren und Störungen live provozieren.
+- **Brücke:** Nach der Pause oder nach erfolgreichem Pilot folgt der Zeitsprung um +12 Monate auf 100 Geräte im Feld.
+
+### 16 · Flotten-Zeitsprung — +12 Monate: 100-Maschinen-Flotte (`flotten-zeitsprung`)
+- **Kernbotschaft:** Zeitsprung nach erfolgreichem Pilot: 100 Ventilatoren im Feld liefern über Monate fünf verknüpfte Tabellen aus zwei Herkunftswelten — **Sensorik automatisch (`ABX00069`)** (`telemetry.csv`, `errors.csv`) vs. **Mensch manuell (Service & IT)** (`failures.csv`, `maintenance.csv`, `machines.csv`). Die 10×10-Ventilator-Flottenwand macht die realen Hürden sofort sichtbar: extremes Klassen-Ungleichgewicht (`99.7 % Normal · nur 0.3 % Ausfälle`), der Skalenfaktor `10⁶×` (`950 hPa` vs. `0.0006 g`) samt `NaN`-Funklücken, automatische Schwellwert-Warnungen (nur ein Feature, z. B. kurzes `E_TEMP_HI`, kein Ausfall-Label), Standort-/Alters-Kontext (*warme Backstube* vs. *Kühlzone*) sowie manuell mit Tagen **Zeitverzug (`+3d`)** im ERP nachgetragene Wartungslogs (*Filterreinigung* / *Lager-Tausch* → abrupt sinkende Temperatur/Druck und damit Data-Leakage-Gefahr in Section 04).
+- **Klick:** Rechts über die fünf Tabellenzeilen fahren oder klicken, um links die 10×10-Ventilatorwand live umzuschalten (Standard `failures.csv` → `0.3 % Labels`; unter `telemetry.csv` erscheint unten direkt der `10⁶×`-Skalenbalken).
+- **Brücke:** Mit den 5 Flotten-Tabellen starten wir am Nachmittag in Section 04 (*Data Preparation*): Time Windows, sauberes Labeling und gruppenbasierter Train/Test-Split.
 
 ### Live-Lab — Arduino & Emulator Sensor-Cockpit (Data Understanding)
 - **Klick:** Board via *USB Serial* oder *BLE* verbinden (alternativ *Virtual Emulator* nutzen), `'C'` für Baseline-Kalibrierung auslösen (blaue LED) und Fehlerbilder live testen (Unwucht / Klopfen, Luftstrom-Blockade / Blasen, Magnet/Last-Proxy), optional als CSV exportieren.
@@ -108,19 +119,19 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 
 ## 11.55 – 12.40 | Block 4 – Data Preparation & Modeling (04 / Data Prep & Modeling)
 
-### 16 · Time Windows — Rolling vs. Tumbling Windows (`time-windows`)
+### 17 · Time Windows — Rolling vs. Tumbling Windows (`time-windows`)
 - **Klick:** Im künftigen Widget Rolling vs. Tumbling animieren und zeigen, warum Streuungs- und Formmasse (*Range*, *Std Dev*, *Kurtosis*) mechanische Stösse besser erfassen als der blosse Mittelwert.
 - **Kernbotschaft:** Einzelne Messpunkte zeigen keine Dynamik; Zeitfenster und Lag-Features übersetzen Physik in ML-Merkmale.
 
-### 17 · Labeling — Labeling Strategy der Zielvariable (`labeling`)
+### 18 · Labeling — Labeling Strategy der Zielvariable (`labeling`)
 - **Klick:** Die vier Modi vergleichen: Binary (Vorwarnfenster X), Multiclass (Fehlerarten P1–P3), RUL (Restlebensdauer Y) und Time-Buckets (Z).
 - **Kernbotschaft:** Ein Label exakt im Moment des Ausfalls nützt der Serviceplanung nichts – das Vorwarnfenster muss zur Reaktionszeit des Serviceteams passen.
 
-### 18 · Train/Test Split — Zeitreihen-Split & Data Leakage (`train-test-split`)
+### 19 · Train/Test Split — Zeitreihen-Split & Data Leakage (`train-test-split`)
 - **Klick:** *Random Split* (Leakage-Warnung) gegen *Chronological Split + Purged Gap* umschalten.
 - **Kernbotschaft:** Zufälliges Mischen lässt Rolling-Window-Features aus der Zukunft in das Training leaken; ein chronologischer Split mit Sicherheitslücke ist ein zentrales CRISP-ML(Q)-Quality-Gate.
 
-### 19 · ML-Methoden — Überblick & Bagging vs. Boosting (`ml-methoden`)
+### 20 · ML-Methoden — Überblick & Bagging vs. Boosting (`ml-methoden`)
 - **Klick:** Nach kurzem Überblick (*Supervised* vs. *Unsupervised*) im Trainer den Unterschied zwischen parallelem Bootstrap-Voting (*Random Forest / Bagging*, senkt Varianz) und sequentiellem Fehler-Nachlernen (*Gradient Boosting*, senkt Bias) Schritt für Schritt zeigen.
 
 ### Live-Lab — In-Browser Python Lab (Data Prep & Modeling)
@@ -130,14 +141,14 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 
 ## 13.30 – 14.15 | Block 5 – Evaluation, Service-Ökonomie & Deployment (05 / Evaluation & Deployment)
 
-### 20 · Confusion Matrix — Context Matters (`confusion-matrix`)
+### 21 · Confusion Matrix — Context Matters (`confusion-matrix`)
 - **Klick:** Zwischen *Predictive Maintenance* (Fokus *Recall*), *Cancer Screening*, *Spam Filtering* (Fokus *Precision*) und *Fraud* wechseln und live Werte in TP/FN/FP/TN anpassen.
 - **Kernbotschaft:** Bei seltenen Maschinenausfällen ist reine Accuracy wertlos; der Geschäftskontext bestimmt, ob *Recall* oder *Precision* Priorität hat.
 
-### 21 · Service-Ökonomie — Von Metriken zu CHF (`service-oekonomie`)
+### 22 · Service-Ökonomie — Von Metriken zu CHF (`service-oekonomie`)
 - **Klick:** FP-Anfahrtskosten (z. B. CHF 450) gegen FN-Stillstand / SLA-Pönale (z. B. CHF 8'500) abwägen und optimalen Klassifikations-Schwellwert diskutieren.
 - **Brücke:** **Direkter Kreis zurück zu Slide 8 (*Service-Stufen*):** Bei *Advanced Services* treffen False Negatives direkt die eigene P&L.
 
-### 22 · Deployment & Twin — Digital Twin & CRISP-ML(Q) Monitoring (`deployment-twin`)
+### 23 · Deployment & Twin — Digital Twin & CRISP-ML(Q) Monitoring (`deployment-twin`)
 - **Kernbotschaft:** Der *Digital Twin* im After-Sales verbindet physische Maschine, Datenlink und Service-Entscheidung. Nach dem Go-Live schliessen CRISP-ML(Q)-Monitoring (Data/Concept Drift durch Saison oder geänderte Lasten) und Retraining den Kreis zurück zum Service-Geschäftsmodell.
 - **Abschluss & Wrap-up:** Rückblick auf die drei Tagesziele (*Kennen · Verstehen · Anwenden*) und Transferfrage auf die eigenen Industrie-Cases der Teilnehmenden.
