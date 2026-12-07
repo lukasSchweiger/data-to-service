@@ -102,8 +102,8 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 - **Brücke:** Wie sieht genau diese Sensorik konkret auf unserem Lüfter-Prüfstand aus?
 
 ### 15 · Pilot-Sensorik — 5 Sensoren & 4 Lüfter-Fehlerbilder (`pilot-sensorik`)
-- **Kernbotschaft:** Das `ABX00069`-Board auf dem Deltaco FT-532 erfasst 5 komplementäre Modalitäten (`BMI270` Vibration/Gyro, `LPS22HB` Luftdruck, `BMM150` Magnetfluss als Strom-Proxy, `HS3003` Temperatur/Feuchte, `MP34DT06JTR` Akustik) und macht damit Unwucht (`F1`), Luftstau (`F2`), loses Fundament (`F3`) und thermische/elektrische Überlast (`F4`) unterscheidbar.
-- **Klick:** Über `F1`–`F4` oder die Sensor-Karten fahren (Hover verknüpft betroffene Sensoren), bei Bedarf ein Fehlerbild anklicken für primäre vs. träge Signale (`mag` warnt bei `F4` vor `temp`). Danach ins **Live-Cockpit** direkt darunter wechseln: Baseline mit `'C'` kalibrieren und Störungen live provozieren.
+- **Kernbotschaft:** Das direkt am Motorgehäuse des Deltaco FT-532 montierte `ABX00069`-Board erfasst 5 komplementäre Modalitäten (`BMI270` Vibration/Gyro, `LPS22HB` Luftdruck, `BMM150` Magnetfluss als nicht-invasiver Strom-Proxy, `HS3003` Temperatur/Feuchte, `MP34DT06JTR` Akustik) und macht Unwucht (`F1`), Luftstau (`F2`), loses Fundament (`F3`) und Überlast (`F4`) visuell anhand ihrer physikalischen Signal- & `|Z|`-Signatur unterscheidbar (`SOFORT` vs. `TRÄGE`).
+- **Klick:** Über `F1`–`F4` (Plaketten oder pulsierende Hotspots am Lüfter) bzw. einzelne Sensor-Zeilen fahren (Hover-Vorschau) oder klicken zum Fixieren: Sparklines und `|Z|`-Balken (`3σ`-Linie) zeigen direkt, warum z. B. bei `F4 · ÜBERLAST` das Magnetfeld (`SOFORT`, `4.6 σ`) deutlich vor der Temperatur (`TRÄGE`, `2.9 σ`) warnt. Danach ins **Live-Cockpit** direkt darunter wechseln: Baseline mit `'C'` kalibrieren und Störungen live provozieren.
 - **Brücke:** Nach der Pause oder nach erfolgreichem Pilot folgt der Zeitsprung um +12 Monate auf 100 Geräte im Feld.
 
 ### 16 · Flotten-Zeitsprung — +12 Monate: 100-Maschinen-Flotte (`flotten-zeitsprung`)

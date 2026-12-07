@@ -105,6 +105,9 @@ Never invent rounded gradient pills or ad-hoc button styles when an existing dec
 - **Synchronized Visual Comparison Matrix (e.g. Slide 14 `.du-sampling-matrix`):**
   - Align `3` architectures across synchronized visual rows (`SIGNAL` / `NETZ`) using CSS Grid (`clamp(54px, 4.8vw, 76px) repeat(3, minmax(0, 1fr))`), collapsing cleanly to `1fr` below `860 px` with `.du-m-corner, .du-m-rowlabel` hidden.
   - Use vertical rotated monospace row labels (`.du-m-rowlabel`, `writing-mode: vertical-rl; transform: rotate(180deg);`, `--bg-subtle` fill, `1 px solid rgba(89, 89, 89, 0.2)` border, `2 px` radius), Arduino-styled `.du-m-head` column headers (`4 px` left `--du-c` strip), and clickable `.du-m-cell` SVG containers (`--bg` fill, `1 px solid rgba(89, 89, 89, 0.24)`, shifting to `--bg-subtle` + `--text-strong` border when focused and dimming non-focused columns via `.is-dimmed { opacity: 0.34; }`).
+- **Interactive Diagnostic Sensor Fingerprint Row (e.g. Slide 15 `.du-sensor-card`):**
+  - Structure each Arduino `.info-box` sensor card as a clickable `3`-zone horizontal CSS Grid (`minmax(158px, 1.15fr) minmax(108px, 0.95fr) minmax(118px, 0.9fr)`): sensor identity + unit, inline `.du-spark-svg` waveform (`viewBox="0 0 132 34"`), and `.du-z-col` (fault-mapping badges `.du-fault-pill` at rest; `|Z|` meter `.du-z-track` with dashed `3σ` marker at `60%` + timing/character badge `.du-z-tag` when hovered or pinned).
+  - Pair with pulsing SVG target halos (`.du-hotspot`, `@keyframes duHotspotPulse`) on the physical hardware asset and hover-preview / click-to-pin linking.
 - Verify every new or modified diagram visually in both Normal Mode and Presentation Mode (`P`) at `1280×800` and `1920×1080`.
 
 ---

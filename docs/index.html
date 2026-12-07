@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=108" />
+  <link rel="stylesheet" href="styles.css?v=110" />
 </head>
 <body>
   <div class="page-container">
@@ -3204,206 +3204,159 @@
                   <h2 class="orig-slide-title">Vom Lüfter zum Datenstrom: 5 Sensoren &amp; 4 Fehlerbilder</h2>
                 </div>
                 <div class="du-pilot-grid">
-                  <!-- Left: Deltaco Fan SVG + 4 Clickable Fault Callout Nodes -->
+                  <!-- Left: Deltaco Fan SVG + Mounted ABX00069 + 4 Pulsing Hotspots & Fault Nodes -->
                   <div class="du-pilot-stage">
-                    <svg id="duPilotSvg" class="du-pilot-svg" viewBox="0 0 460 330" role="img" aria-label="Deltaco FT-532 Lüfter mit 4 Fehlerbildern F1 bis F4">
+                    <svg id="duPilotSvg" class="du-pilot-svg" viewBox="0 0 490 312" role="img" aria-label="Deltaco FT-532 Lüfter mit Arduino ABX00069 und 4 Fehlerbildern F1 bis F4">
                       <defs>
-                        <marker id="duArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-                          <path d="M0,1 L7,4 L0,7 Z" fill="#595959" />
+                        <marker id="duArrVib" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,1 L7,4 L0,7 Z" fill="#2b6f6b" />
+                        </marker>
+                        <marker id="duArrPress" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,1 L7,4 L0,7 Z" fill="#3d6b99" />
+                        </marker>
+                        <marker id="duArrSnd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,1 L7,4 L0,7 Z" fill="#88743e" />
+                        </marker>
+                        <marker id="duArrTemp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+                          <path d="M0,1 L7,4 L0,7 Z" fill="#c06038" />
                         </marker>
                       </defs>
 
                       <!-- Center Reference Fan Graphic -->
-                      <image href="assets/fan/deltaco-ft-532-front-left.svg" x="122" y="26" width="216" height="248" />
+                      <image href="assets/fan/deltaco-ft-532-front-left.svg" x="132" y="18" width="226" height="262" />
 
-                      <!-- Leader Lines -->
-                      <line x1="154" y1="74" x2="210" y2="108" stroke="#2b6f6b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#duArrow)" />
-                      <line x1="306" y1="74" x2="254" y2="112" stroke="#3d6b99" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#duArrow)" />
-                      <line x1="154" y1="242" x2="210" y2="254" stroke="#88743e" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#duArrow)" />
-                      <line x1="306" y1="242" x2="246" y2="188" stroke="#c06038" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#duArrow)" />
+                      <!-- Mounted Arduino ABX00069 Board Cue on Neck/Motor Housing -->
+                      <g class="du-board-badge" aria-label="Montiertes Arduino ABX00069 Sensor-Board">
+                        <line x1="220" y1="197" x2="224" y2="197" stroke="#595959" stroke-width="1.2" />
+                        <line x1="220" y1="202" x2="224" y2="202" stroke="#595959" stroke-width="1.2" />
+                        <line x1="282" y1="197" x2="286" y2="197" stroke="#595959" stroke-width="1.2" />
+                        <line x1="282" y1="202" x2="286" y2="202" stroke="#595959" stroke-width="1.2" />
+                        <rect x="224" y="189" width="58" height="20" rx="2" fill="#fffbee" stroke="#2b6f6b" stroke-width="1.3" />
+                        <rect x="224" y="189" width="3.5" height="20" rx="1" fill="#2b6f6b" />
+                        <text x="255" y="202.5" text-anchor="middle" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">ABX00069</text>
+                      </g>
+
+                      <!-- Colored Leader Lines -->
+                      <line x1="152" y1="62" x2="201" y2="100" stroke="#2b6f6b" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#duArrVib)" />
+                      <line x1="338" y1="62" x2="289" y2="112" stroke="#3d6b99" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#duArrPress)" />
+                      <line x1="152" y1="252" x2="205" y2="255" stroke="#88743e" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#duArrSnd)" />
+                      <line x1="338" y1="240" x2="262" y2="173" stroke="#c06038" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#duArrTemp)" />
+
+                      <!-- 4 Pulsing Hotspots on Physical Fan -->
+                      <g class="du-hotspot" data-du-fault="f1" tabindex="0" role="button" aria-label="F1 Hotspot Rotorblatt">
+                        <circle class="du-hotspot-halo" cx="212" cy="108" r="13" fill="rgba(43,111,107,0.12)" stroke="#2b6f6b" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <circle class="du-hotspot-core" cx="212" cy="108" r="5" fill="#2b6f6b" stroke="#fffbee" stroke-width="1.5" />
+                      </g>
+                      <g class="du-hotspot" data-du-fault="f2" tabindex="0" role="button" aria-label="F2 Hotspot Gitter">
+                        <circle class="du-hotspot-halo" cx="278" cy="120" r="13" fill="rgba(61,107,153,0.12)" stroke="#3d6b99" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <circle class="du-hotspot-core" cx="278" cy="120" r="5" fill="#3d6b99" stroke="#fffbee" stroke-width="1.5" />
+                      </g>
+                      <g class="du-hotspot" data-du-fault="f3" tabindex="0" role="button" aria-label="F3 Hotspot Standfuss">
+                        <circle class="du-hotspot-halo" cx="216" cy="256" r="13" fill="rgba(136,116,62,0.12)" stroke="#88743e" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <circle class="du-hotspot-core" cx="216" cy="256" r="5" fill="#88743e" stroke="#fffbee" stroke-width="1.5" />
+                      </g>
+                      <g class="du-hotspot" data-du-fault="f4" tabindex="0" role="button" aria-label="F4 Hotspot Motor">
+                        <circle class="du-hotspot-halo" cx="252" cy="165" r="13" fill="rgba(192,96,56,0.12)" stroke="#c06038" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <circle class="du-hotspot-core" cx="252" cy="165" r="5" fill="#c06038" stroke="#fffbee" stroke-width="1.5" />
+                      </g>
 
                       <!-- Fault Node F1: Unwucht -->
-                      <g class="du-fault-node" data-du-fault="f1" data-dive="du-f1" tabindex="0" role="button" aria-label="F1 Unwucht am Rotor öffnen">
-                        <rect x="10" y="34" width="144" height="62" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
-                        <rect x="10" y="34" width="4" height="62" rx="1" fill="#2b6f6b" />
-                        <text x="22" y="53" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F1 · UNWUCHT</text>
-                        <text x="22" y="70" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Rotorblatt / Staub</text>
-                        <text x="22" y="86" fill="#595959" font-family="ui-monospace, monospace" font-size="10.5">vib · p2p · gyro</text>
+                      <g class="du-fault-node" data-du-fault="f1" tabindex="0" role="button" aria-pressed="false" aria-label="F1 Unwucht Signatur anzeigen">
+                        <rect x="6" y="28" width="146" height="68" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
+                        <rect x="6" y="28" width="4" height="68" rx="1" fill="#2b6f6b" />
+                        <text x="18" y="47" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F1 · UNWUCHT</text>
+                        <text x="18" y="64" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Rotorblatt / Staub</text>
+                        <circle cx="22" cy="80" r="3.5" fill="#2b6f6b" />
+                        <text x="31" y="83.5" fill="#595959" font-family="ui-monospace, monospace" font-size="10">vib · p2p</text>
                       </g>
 
                       <!-- Fault Node F2: Blockierter Luftstrom -->
-                      <g class="du-fault-node" data-du-fault="f2" data-dive="du-f2" tabindex="0" role="button" aria-label="F2 Blockierter Luftstrom öffnen">
-                        <rect x="306" y="34" width="144" height="62" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
-                        <rect x="306" y="34" width="4" height="62" rx="1" fill="#3d6b99" />
-                        <text x="318" y="53" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F2 · LUFTSTAU</text>
-                        <text x="318" y="70" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Gitter blockiert</text>
-                        <text x="318" y="86" fill="#595959" font-family="ui-monospace, monospace" font-size="10.5">press · temp · snd</text>
+                      <g class="du-fault-node" data-du-fault="f2" tabindex="0" role="button" aria-pressed="false" aria-label="F2 Blockierter Luftstrom Signatur anzeigen">
+                        <rect x="338" y="28" width="146" height="68" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
+                        <rect x="338" y="28" width="4" height="68" rx="1" fill="#3d6b99" />
+                        <text x="350" y="47" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F2 · LUFTSTAU</text>
+                        <text x="350" y="64" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Gitter blockiert</text>
+                        <circle cx="354" cy="80" r="3.5" fill="#3d6b99" />
+                        <circle cx="364" cy="80" r="3.5" fill="#88743e" />
+                        <circle cx="374" cy="80" r="3.5" fill="#c06038" />
+                        <text x="383" y="83.5" fill="#595959" font-family="ui-monospace, monospace" font-size="10">press·snd·temp</text>
                       </g>
 
                       <!-- Fault Node F3: Loses Fundament -->
-                      <g class="du-fault-node" data-du-fault="f3" data-dive="du-f3" tabindex="0" role="button" aria-label="F3 Loses Fundament öffnen">
-                        <rect x="10" y="210" width="144" height="62" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
-                        <rect x="10" y="210" width="4" height="62" rx="1" fill="#88743e" />
-                        <text x="22" y="229" fill="#88743e" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F3 · FUNDAMENT</text>
-                        <text x="22" y="246" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Loser Standfuss</text>
-                        <text x="22" y="262" fill="#595959" font-family="ui-monospace, monospace" font-size="10.5">vib · snd · gyro</text>
+                      <g class="du-fault-node" data-du-fault="f3" tabindex="0" role="button" aria-pressed="false" aria-label="F3 Loses Fundament Signatur anzeigen">
+                        <rect x="6" y="218" width="146" height="68" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
+                        <rect x="6" y="218" width="4" height="68" rx="1" fill="#88743e" />
+                        <text x="18" y="237" fill="#88743e" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F3 · FUNDAMENT</text>
+                        <text x="18" y="254" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Loser Standfuss</text>
+                        <circle cx="22" cy="270" r="3.5" fill="#2b6f6b" />
+                        <circle cx="32" cy="270" r="3.5" fill="#88743e" />
+                        <text x="41" y="273.5" fill="#595959" font-family="ui-monospace, monospace" font-size="10">vib · snd</text>
                       </g>
 
                       <!-- Fault Node F4: Thermische Überlast -->
-                      <g class="du-fault-node" data-du-fault="f4" data-dive="du-f4" tabindex="0" role="button" aria-label="F4 Thermische Überlast öffnen">
-                        <rect x="306" y="210" width="144" height="62" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
-                        <rect x="306" y="210" width="4" height="62" rx="1" fill="#c06038" />
-                        <text x="318" y="229" fill="#c06038" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F4 · ÜBERLAST</text>
-                        <text x="318" y="246" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Motor / Lastspitze</text>
-                        <text x="318" y="262" fill="#595959" font-family="ui-monospace, monospace" font-size="10.5">temp · mag · hum</text>
+                      <g class="du-fault-node" data-du-fault="f4" tabindex="0" role="button" aria-pressed="false" aria-label="F4 Thermische Überlast Signatur anzeigen">
+                        <rect x="338" y="218" width="146" height="68" rx="2" fill="#fffbee" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
+                        <rect x="338" y="218" width="4" height="68" rx="1" fill="#c06038" />
+                        <text x="350" y="237" fill="#c06038" font-family="ui-monospace, monospace" font-size="11" font-weight="700">F4 · ÜBERLAST</text>
+                        <text x="350" y="254" fill="#1e1e1e" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Motor / Lastspitze</text>
+                        <circle cx="354" cy="270" r="3.5" fill="#6b5b95" />
+                        <circle cx="364" cy="270" r="3.5" fill="#c06038" />
+                        <text x="373" y="273.5" fill="#595959" font-family="ui-monospace, monospace" font-size="10">mag · temp</text>
                       </g>
-
-                      <!-- Calibration Strip inside Pilot SVG -->
-                      <rect x="44" y="290" width="372" height="30" rx="2" fill="#f7f2e2" stroke="rgba(89,89,89,0.28)" stroke-width="1" />
-                      <text x="230" y="309" text-anchor="middle" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="11">Kalibrierung 'C' im Normalbetrieb → Baseline μ &amp; σ für |Z|-Score</text>
                     </svg>
                   </div>
 
-                  <!-- Right: 5 Sensor Modalities on ABX00069 -->
+                  <!-- Right: 5 Diagnostic Sensor Signature Rows -->
                   <div class="du-sensors-col" aria-label="5 Sensoren auf Arduino ABX00069">
-                    <span class="du-col-kicker">5 Modalitäten auf Arduino ABX00069</span>
+                    <div class="du-sensors-head">
+                      <span class="du-col-kicker">5 Sensoren · Arduino ABX00069</span>
+                      <span class="du-pilot-status" id="duPilotStatus">Normalbetrieb · |Z| ≈ 0</span>
+                    </div>
 
-                    <div class="info-box du-sensor-card" data-du-sensor="bmi270" data-du-detects="f1,f3" style="--du-c: var(--c-vib);">
-                      <div class="du-sensor-top">
+                    <button type="button" class="info-box du-sensor-card" data-du-sensor="bmi270" data-du-detects="f1,f3" style="--du-c: var(--c-vib);" aria-pressed="false">
+                      <div class="du-sensor-id">
                         <strong>Vibration &amp; Gyro <code>BMI270</code></strong>
                         <span class="du-sensor-unit">vib · p2p [g], gyro [°/s]</span>
                       </div>
-                      <small>Misst periodische Unwucht (F1) sowie Klapper-Impulse bei losem Stand (F3).</small>
-                    </div>
+                      <svg class="du-spark-svg" viewBox="0 0 132 34" aria-hidden="true"></svg>
+                      <div class="du-z-col"></div>
+                    </button>
 
-                    <div class="info-box du-sensor-card" data-du-sensor="lps22hb" data-du-detects="f2" style="--du-c: var(--c-press);">
-                      <div class="du-sensor-top">
+                    <button type="button" class="info-box du-sensor-card" data-du-sensor="lps22hb" data-du-detects="f2" style="--du-c: var(--c-press);" aria-pressed="false">
+                      <div class="du-sensor-id">
                         <strong>Luftdruck <code>LPS22HB</code></strong>
                         <span class="du-sensor-unit">press [hPa]</span>
                       </div>
-                      <small>Reagiert unmittelbar auf Druckabfall/Stau bei blockiertem Luftstrom (F2).</small>
-                    </div>
+                      <svg class="du-spark-svg" viewBox="0 0 132 34" aria-hidden="true"></svg>
+                      <div class="du-z-col"></div>
+                    </button>
 
-                    <div class="info-box du-sensor-card" data-du-sensor="bmm150" data-du-detects="f4" style="--du-c: var(--c-mag);">
-                      <div class="du-sensor-top">
+                    <button type="button" class="info-box du-sensor-card" data-du-sensor="bmm150" data-du-detects="f4" style="--du-c: var(--c-mag);" aria-pressed="false">
+                      <div class="du-sensor-id">
                         <strong>Magnetfluss <code>BMM150</code></strong>
-                        <span class="du-sensor-unit">mag [µT]</span>
+                        <span class="du-sensor-unit">mag [µT] · Strom-Proxy</span>
                       </div>
-                      <small>Nicht-invasiver Proxy für Motorstrom-Anstieg und elektrische Überlast (F4).</small>
-                    </div>
+                      <svg class="du-spark-svg" viewBox="0 0 132 34" aria-hidden="true"></svg>
+                      <div class="du-z-col"></div>
+                    </button>
 
-                    <div class="info-box du-sensor-card" data-du-sensor="hs3003" data-du-detects="f2,f4" style="--du-c: var(--c-temp);">
-                      <div class="du-sensor-top">
-                        <strong>Temperatur &amp; Feuchte <code>HS3003</code></strong>
+                    <button type="button" class="info-box du-sensor-card" data-du-sensor="hs3003" data-du-detects="f2,f4" style="--du-c: var(--c-temp);" aria-pressed="false">
+                      <div class="du-sensor-id">
+                        <strong>Temp &amp; Feuchte <code>HS3003</code></strong>
                         <span class="du-sensor-unit">temp [°C], hum [%]</span>
                       </div>
-                      <small>Zeigt fehlende Kühlung bei Luftstau (F2) und Motor-Erwärmung (F4).</small>
-                    </div>
+                      <svg class="du-spark-svg" viewBox="0 0 132 34" aria-hidden="true"></svg>
+                      <div class="du-z-col"></div>
+                    </button>
 
-                    <div class="info-box du-sensor-card" data-du-sensor="mp34" data-du-detects="f2,f3" style="--du-c: var(--c-snd);">
-                      <div class="du-sensor-top">
+                    <button type="button" class="info-box du-sensor-card" data-du-sensor="mp34" data-du-detects="f2,f3" style="--du-c: var(--c-snd);" aria-pressed="false">
+                      <div class="du-sensor-id">
                         <strong>Akustik / MEMS-Mic <code>MP34DT06JTR</code></strong>
                         <span class="du-sensor-unit">snd [dBFS]</span>
                       </div>
-                      <small>Erfasst Strömungsrauschen am Gitter (F2) und mechanisches Rattern (F3).</small>
-                    </div>
-                  </div>
-                </div>
-
-                <p class="ex-dive-hint">Fehlerbild F1–F4 anklicken für die physikalische Signatur</p>
-
-                <!-- Deep Dive: 4 Fault Signatures -->
-                <div class="ex-dive" hidden>
-                  <div class="ex-dive-bar">
-                    <div class="ex-dive-tabs" role="tablist" aria-label="Deep Dive Lüfter-Fehlerbilder">
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-f1" aria-selected="false">
-                        <span class="ex-tab-short">F1 Unwucht</span>
-                        <span class="ex-tab-open"><strong class="ex-tab-title">F1 · Unwucht</strong><span class="ex-tab-sub">Rotorblatt</span></span>
-                      </button>
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-f2" aria-selected="false">
-                        <span class="ex-tab-short">F2 Luftstau</span>
-                        <span class="ex-tab-open"><strong class="ex-tab-title">F2 · Blockade</strong><span class="ex-tab-sub">Luftstrom</span></span>
-                      </button>
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-f3" aria-selected="false">
-                        <span class="ex-tab-short">F3 Fundament</span>
-                        <span class="ex-tab-open"><strong class="ex-tab-title">F3 · Fundament</strong><span class="ex-tab-sub">Standfuss</span></span>
-                      </button>
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-f4" aria-selected="false">
-                        <span class="ex-tab-short">F4 Überlast</span>
-                        <span class="ex-tab-open"><strong class="ex-tab-title">F4 · Überlast</strong><span class="ex-tab-sub">Thermisch / Elektrisch</span></span>
-                      </button>
-                    </div>
-                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
-                  </div>
-
-                  <div class="ex-dive-body">
-                    <article class="ex-case" data-dive="du-f1" role="tabpanel" aria-label="F1 Unwucht" hidden>
-                      <div class="ex-shift-box">
-                        <span class="ex-label">F1 · Rotor-Unwucht (Fliehkraft pro Umdrehung)</span>
-                        <p><strong>Asymmetrische Masse am Lüfterflügel (z. B. einseitige Verschmutzung oder Klebegewicht)</strong> regt das Gehäuse periodisch genau mit der Rotationsfrequenz an.</p>
-                      </div>
-                      <section class="ex-block">
-                        <table class="ex-risk">
-                          <thead><tr><th scope="col">Dimension</th><th scope="col">Signatur im Pilot-Cockpit</th></tr></thead>
-                          <tbody>
-                            <tr><th scope="row">Primär-Sensoren</th><td><code>BMI270</code>: <code>vib</code> &amp; <code>p2p</code> steigen stark (<code>|Z| &gt; 3</code>); <code>gyro</code> zeigt Taumelbewegung</td></tr>
-                            <tr><th scope="row">Stille Sensoren</th><td><code>LPS22HB</code> (Druck) &amp; <code>HS3003</code> (Temp) bleiben im Grundrauschen</td></tr>
-                            <tr><th scope="row">Live-Lab darunter</th><td>Kleines Gewicht am Rotorblatt oder Fault-Trigger «Unwucht» aktivieren &amp; als CSV aufzeichnen</td></tr>
-                          </tbody>
-                        </table>
-                      </section>
-                    </article>
-
-                    <article class="ex-case" data-dive="du-f2" role="tabpanel" aria-label="F2 Blockierter Luftstrom" hidden>
-                      <div class="ex-shift-box">
-                        <span class="ex-label">F2 · Blockierter Luftstrom (Filter- / Gitterstau)</span>
-                        <p><strong>Wird Ansaug- oder Ausblasgitter abgedeckt, reisst die Strömung ab:</strong> Staudruck verschiebt sich, turbulentes Rauschen steigt und die Abwärme des Motors staut sich im Gehäuse.</p>
-                      </div>
-                      <section class="ex-block">
-                        <table class="ex-risk">
-                          <thead><tr><th scope="col">Dimension</th><th scope="col">Signatur im Pilot-Cockpit</th></tr></thead>
-                          <tbody>
-                            <tr><th scope="row">Primär-Sensoren</th><td><code>LPS22HB</code> (Druck) schlägt direkt aus; <code>MP34DT06JTR</code> (<code>snd</code>) steigt durch Luftwirbel</td></tr>
-                            <tr><th scope="row">Verzögertes Signal</th><td><code>HS3003</code> (<code>temp</code>) klettert träge über 15–30 s — klassisches Multi-Timescale-Signal</td></tr>
-                            <tr><th scope="row">Live-Lab darunter</th><td>Blatt Papier vor das Schutzgitter halten und im Lollipop-Chart die <code>|Z|</code>-Verschiebung beobachten</td></tr>
-                          </tbody>
-                        </table>
-                      </section>
-                    </article>
-
-                    <article class="ex-case" data-dive="du-f3" role="tabpanel" aria-label="F3 Loses Fundament" hidden>
-                      <div class="ex-shift-box">
-                        <span class="ex-label">F3 · Loses Fundament (Struktur-Resonanz)</span>
-                        <p><strong>Fehlende Dämpfung oder gelockerte Verschraubung am Standfuss:</strong> Bereits kleine Motor-Vibrationen führen zu unregelmässigen Schlägen und hörbarem Klappern auf der Unterlage.</p>
-                      </div>
-                      <section class="ex-block">
-                        <table class="ex-risk">
-                          <thead><tr><th scope="col">Dimension</th><th scope="col">Signatur im Pilot-Cockpit</th></tr></thead>
-                          <tbody>
-                            <tr><th scope="row">Primär-Sensoren</th><td><code>BMI270</code> (<code>p2p</code> &amp; <code>gyro</code>) mit chaotischen Spitzen; <code>MP34DT06JTR</code> (<code>snd</code>) klappert impulsartig</td></tr>
-                            <tr><th scope="row">Abgrenzung zu F1</th><td>Breiteres Impuls-Spektrum statt sauberer Sinusschwingung — wichtig für Feature Engineering</td></tr>
-                            <tr><th scope="row">Live-Lab darunter</th><td>Lüfter leicht kippen / Schraube lösen &amp; im CSV-Export als eigene Fehlerklasse labeln</td></tr>
-                          </tbody>
-                        </table>
-                      </section>
-                    </article>
-
-                    <article class="ex-case" data-dive="du-f4" role="tabpanel" aria-label="F4 Thermische und elektrische Überlast" hidden>
-                      <div class="ex-shift-box">
-                        <span class="ex-label">F4 · Thermische / elektrische Überlast (Motorwicklung)</span>
-                        <p><strong>Schwergängiges Lager oder hohe Last treibt den Spulenstrom nach oben:</strong> Das Magnetfeld um den Motor verstärkt sich sofort, die Wicklungstemperatur folgt mit thermischer Trägheit.</p>
-                      </div>
-                      <section class="ex-block">
-                        <table class="ex-risk">
-                          <thead><tr><th scope="col">Dimension</th><th scope="col">Signatur im Pilot-Cockpit</th></tr></thead>
-                          <tbody>
-                            <tr><th scope="row">Primär-Sensoren</th><td><code>BMM150</code> (<code>mag [µT]</code>) zeigt sofortige Lastzunahme; <code>HS3003</code> (<code>temp [°C]</code>) steigt stetig</td></tr>
-                            <tr><th scope="row">Warum früh erkennbar?</th><td><code>mag</code> meldet Überlast Sekunden bevor der Motor heissläuft — hohe Vorlaufzeit!</td></tr>
-                            <tr><th scope="row">Live-Lab darunter</th><td>Stufe 3 + Last / Emulator-Fault «Überlast» auslösen und Baseline vs. Anomalie vergleichen</td></tr>
-                          </tbody>
-                        </table>
-                      </section>
-                    </article>
+                      <svg class="du-spark-svg" viewBox="0 0 132 34" aria-hidden="true"></svg>
+                      <div class="du-z-col"></div>
+                    </button>
                   </div>
                 </div>
 
@@ -4620,7 +4573,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=57"></script>
+  <script src="app.js?v=59"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>

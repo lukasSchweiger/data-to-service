@@ -4426,61 +4426,297 @@ def _execute_crisp_cell(code_str, rows_json):
       resetToNormal();
     }
 
-    // 2. Slide 14: Bidirectional hover/focus highlight between faults (F1-F4) & sensors
+    // 3. Slide 15: Live Fault <-> Sensor diagnostic signatures (hover preview + click to pin)
+    const pilotPanel = duRoot.querySelector('[data-slide-tab="Pilot-Sensorik"]');
     const faultNodes = Array.from(duRoot.querySelectorAll('.du-fault-node'));
+    const hotspotNodes = Array.from(duRoot.querySelectorAll('.du-hotspot'));
     const sensorCards = Array.from(duRoot.querySelectorAll('.du-sensor-card'));
+    const pilotStatusEl = duRoot.querySelector('#duPilotStatus');
+
     if (faultNodes.length && sensorCards.length) {
-      const clearLinks = () => {
-        faultNodes.forEach((f) => f.classList.remove('is-linked', 'is-dimmed'));
-        sensorCards.forEach((s) => s.classList.remove('is-linked', 'is-dimmed'));
+      const faultMeta = {
+        f1: {
+          label: 'F1 · UNWUCHT — Periodische Schwingung am Rotor',
+          color: '#2b6f6b',
+          sensors: {
+            bmi270: { wave: 'sine', z: 4.6, tag: 'PERIODISCH' },
+            lps22hb: { wave: 'baseline', z: 0.2, tag: 'RUHIG' },
+            bmm150: { wave: 'baseline', z: 0.3, tag: 'RUHIG' },
+            hs3003: { wave: 'baseline', z: 0.2, tag: 'RUHIG' },
+            mp34: { wave: 'baseline', z: 0.6, tag: 'RUHIG' }
+          }
+        },
+        f2: {
+          label: 'F2 · LUFTSTAU — Druck & Akustik sofort, Temp träge',
+          color: '#3d6b99',
+          sensors: {
+            bmi270: { wave: 'baseline', z: 0.4, tag: 'RUHIG' },
+            lps22hb: { wave: 'drop', z: 4.5, tag: 'SOFORT' },
+            bmm150: { wave: 'baseline', z: 0.3, tag: 'RUHIG' },
+            hs3003: { wave: 'ramp', z: 2.8, tag: 'TRÄGE' },
+            mp34: { wave: 'noise', z: 4.1, tag: 'SOFORT' }
+          }
+        },
+        f3: {
+          label: 'F3 · FUNDAMENT — Breite Schläge & Rattern statt Sinus',
+          color: '#88743e',
+          sensors: {
+            bmi270: { wave: 'impacts', z: 4.7, tag: 'IMPULSIV' },
+            lps22hb: { wave: 'baseline', z: 0.2, tag: 'RUHIG' },
+            bmm150: { wave: 'baseline', z: 0.2, tag: 'RUHIG' },
+            hs3003: { wave: 'baseline', z: 0.1, tag: 'RUHIG' },
+            mp34: { wave: 'impacts', z: 4.3, tag: 'RATTERN' }
+          }
+        },
+        f4: {
+          label: 'F4 · ÜBERLAST — Magnetfeld warnt vor Temperatur',
+          color: '#c06038',
+          sensors: {
+            bmi270: { wave: 'baseline', z: 0.3, tag: 'RUHIG' },
+            lps22hb: { wave: 'baseline', z: 0.2, tag: 'RUHIG' },
+            bmm150: { wave: 'step', z: 4.6, tag: 'SOFORT' },
+            hs3003: { wave: 'ramp', z: 2.9, tag: 'TRÄGE' },
+            mp34: { wave: 'baseline', z: 0.4, tag: 'RUHIG' }
+          }
+        }
       };
 
-      const linkFault = (faultId) => {
-        faultNodes.forEach((f) => {
-          const match = f.getAttribute('data-du-fault') === faultId;
-          f.classList.toggle('is-linked', match);
-          f.classList.toggle('is-dimmed', !match);
-        });
-        sensorCards.forEach((s) => {
-          const detects = (s.getAttribute('data-du-detects') || '').split(',');
-          const match = detects.includes(faultId);
-          s.classList.toggle('is-linked', match);
-          s.classList.toggle('is-dimmed', !match);
-        });
+      const faultBadgeInfo = {
+        f1: { text: 'F1', color: '#2b6f6b' },
+        f2: { text: 'F2', color: '#3d6b99' },
+        f3: { text: 'F3', color: '#88743e' },
+        f4: { text: 'F4', color: '#c06038' }
       };
 
-      const linkSensor = (sensorEl) => {
-        const detects = (sensorEl.getAttribute('data-du-detects') || '').split(',');
-        sensorCards.forEach((s) => {
-          const match = s === sensorEl;
-          s.classList.toggle('is-linked', match);
-          s.classList.toggle('is-dimmed', !match);
-        });
-        faultNodes.forEach((f) => {
-          const match = detects.includes(f.getAttribute('data-du-fault'));
-          f.classList.toggle('is-linked', match);
-          f.classList.toggle('is-dimmed', !match);
-        });
+      const sensorColors = {
+        bmi270: '#2b6f6b',
+        lps22hb: '#3d6b99',
+        bmm150: '#6b5b95',
+        hs3003: '#c06038',
+        mp34: '#88743e'
       };
 
-      faultNodes.forEach((node) => {
-        const fid = node.getAttribute('data-du-fault');
-        node.addEventListener('mouseenter', () => linkFault(fid));
-        node.addEventListener('focus', () => linkFault(fid));
-        node.addEventListener('mouseleave', clearLinks);
-        node.addEventListener('blur', clearLinks);
-        node.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            node.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      const sensorDesc = {
+        bmi270: 'BMI270 — Erkennt Unwucht (F1) & Schläge am Standfuss (F3)',
+        lps22hb: 'LPS22HB — Erkennt sofortigen Drucksprung bei Luftstau (F2)',
+        bmm150: 'BMM150 — Nicht-invasiver Strom-Proxy bei Überlast (F4)',
+        hs3003: 'HS3003 — Träge Wärmekurve bei Luftstau (F2) & Überlast (F4)',
+        mp34: 'MP34DT06JTR — Trennt Rauschen (F2) von Rattern (F3)'
+      };
+
+      const wavePaths = {
+        baseline: 'M4,20 L18,19 L32,21 L46,19.5 L60,20.5 L74,19 L88,21 L102,19.5 L116,20.5 L128,20',
+        sine: 'M4,18 Q10,6 16,18 T28,18 T40,18 T52,18 T64,18 T76,18 T88,18 T100,18 T112,18 T128,18',
+        drop: 'M4,10 L36,10 L42,27 L128,27',
+        step: 'M4,26 L36,26 L42,8 L128,8',
+        ramp: 'M4,27 L34,27 Q74,24 128,9',
+        impacts: 'M4,23 L22,22 L28,6 L34,24 L54,23 L60,9 L66,24 L82,22 L88,5 L94,25 L112,23 L118,10 L124,23 L128,22',
+        noise: 'M4,22 L26,21 L32,12 L38,24 L44,10 L50,25 L56,11 L62,23 L68,13 L74,24 L80,10 L86,23 L92,12 L98,25 L104,11 L110,23 L116,13 L122,22 L128,15'
+      };
+
+      const renderSparkline = (svgEl, waveType, color, isMuted) => {
+        if (!svgEl) return;
+        const d = wavePaths[waveType] || wavePaths.baseline;
+        const strokeCol = isMuted ? 'rgba(89,89,89,0.28)' : color;
+        const strokeW = isMuted ? '1.3' : (waveType === 'baseline' ? '1.8' : '2.2');
+        svgEl.innerHTML =
+          '<line x1="2" y1="20" x2="130" y2="20" stroke="rgba(89,89,89,0.16)" stroke-width="1" stroke-dasharray="2 2" />' +
+          `<path d="${d}" fill="none" stroke="${strokeCol}" stroke-width="${strokeW}" stroke-linejoin="round" stroke-linecap="round" />`;
+      };
+
+      const renderIdleMeters = () => {
+        sensorCards.forEach((card) => {
+          const sid = card.getAttribute('data-du-sensor');
+          const detects = (card.getAttribute('data-du-detects') || '').split(',').filter(Boolean);
+          const col = sensorColors[sid] || '#2b6f6b';
+          renderSparkline(card.querySelector('.du-spark-svg'), 'baseline', col, false);
+          const zCol = card.querySelector('.du-z-col');
+          if (zCol) {
+            const pillsHtml = detects
+              .map((fid) => {
+                const info = faultBadgeInfo[fid];
+                return info
+                  ? `<span class="du-fault-pill" style="color:${info.color};">${info.text}</span>`
+                  : '';
+              })
+              .join('');
+            zCol.innerHTML = `<div class="du-fault-pills">${pillsHtml}</div>`;
           }
         });
-      });
+      };
+
+      const pState = {
+        pinnedFault: null,
+        pinnedSensor: null,
+        hoverFault: null,
+        hoverSensor: null
+      };
+
+      const applyPilotView = () => {
+        const activeFault = pState.hoverFault || (pState.hoverSensor ? null : pState.pinnedFault);
+        const activeSensor = pState.hoverFault
+          ? null
+          : (pState.hoverSensor || (!pState.pinnedFault ? pState.pinnedSensor : null));
+
+        if (activeFault && faultMeta[activeFault]) {
+          const meta = faultMeta[activeFault];
+          faultNodes.forEach((f) => {
+            const match = f.getAttribute('data-du-fault') === activeFault;
+            f.classList.toggle('is-linked', match);
+            f.classList.toggle('is-dimmed', !match);
+            f.setAttribute('aria-pressed', pState.pinnedFault === activeFault && match ? 'true' : 'false');
+          });
+          hotspotNodes.forEach((h) => {
+            const match = h.getAttribute('data-du-fault') === activeFault;
+            h.classList.toggle('is-linked', match);
+            h.classList.toggle('is-dimmed', !match);
+          });
+          sensorCards.forEach((s) => {
+            const sid = s.getAttribute('data-du-sensor');
+            const detects = (s.getAttribute('data-du-detects') || '').split(',');
+            const match = detects.includes(activeFault);
+            const sig = meta.sensors[sid] || { wave: 'baseline', z: 0.2, tag: 'RUHIG' };
+            const col = sensorColors[sid] || '#2b6f6b';
+            s.classList.toggle('is-linked', match);
+            s.classList.toggle('is-dimmed', !match);
+            s.setAttribute('aria-pressed', 'false');
+
+            renderSparkline(s.querySelector('.du-spark-svg'), sig.wave, col, !match);
+            const zCol = s.querySelector('.du-z-col');
+            if (zCol) {
+              const pct = Math.min(100, (sig.z / 5) * 100).toFixed(0);
+              const fillCol = match ? col : 'rgba(89,89,89,0.28)';
+              const tagCol = match ? col : '#8a867a';
+              zCol.innerHTML =
+                `<div class="du-z-top">` +
+                `<span class="du-z-val">|Z| ${sig.z.toFixed(1)} σ</span>` +
+                `<span class="du-z-tag" style="color:${tagCol};">${sig.tag}</span>` +
+                `</div>` +
+                `<div class="du-z-track"><div class="du-z-fill" style="width:${pct}%;background:${fillCol};"></div></div>`;
+            }
+          });
+          if (pilotStatusEl) {
+            pilotStatusEl.textContent = meta.label;
+            pilotStatusEl.classList.add('is-fault-active');
+            pilotStatusEl.style.color = meta.color;
+          }
+        } else if (activeSensor) {
+          const sid = activeSensor.getAttribute('data-du-sensor');
+          const detects = (activeSensor.getAttribute('data-du-detects') || '').split(',');
+          sensorCards.forEach((s) => {
+            const match = s === activeSensor;
+            const sId = s.getAttribute('data-du-sensor');
+            s.classList.toggle('is-linked', match);
+            s.classList.toggle('is-dimmed', !match);
+            s.setAttribute('aria-pressed', pState.pinnedSensor === activeSensor && match ? 'true' : 'false');
+            renderSparkline(
+              s.querySelector('.du-spark-svg'),
+              match ? (detects.includes('f4') && sId === 'bmm150' ? 'step' : 'sine') : 'baseline',
+              sensorColors[sId] || '#2b6f6b',
+              !match
+            );
+          });
+          faultNodes.forEach((f) => {
+            const match = detects.includes(f.getAttribute('data-du-fault'));
+            f.classList.toggle('is-linked', match);
+            f.classList.toggle('is-dimmed', !match);
+            f.setAttribute('aria-pressed', 'false');
+          });
+          hotspotNodes.forEach((h) => {
+            const match = detects.includes(h.getAttribute('data-du-fault'));
+            h.classList.toggle('is-linked', match);
+            h.classList.toggle('is-dimmed', !match);
+          });
+          if (pilotStatusEl) {
+            pilotStatusEl.textContent = sensorDesc[sid] || 'Sensor-Auswahl';
+            pilotStatusEl.classList.add('is-fault-active');
+            pilotStatusEl.style.color = sensorColors[sid] || 'var(--text-strong)';
+          }
+        } else {
+          faultNodes.forEach((f) => {
+            f.classList.remove('is-linked', 'is-dimmed');
+            f.setAttribute('aria-pressed', 'false');
+          });
+          hotspotNodes.forEach((h) => h.classList.remove('is-linked', 'is-dimmed'));
+          sensorCards.forEach((s) => {
+            s.classList.remove('is-linked', 'is-dimmed');
+            s.setAttribute('aria-pressed', 'false');
+          });
+          renderIdleMeters();
+          if (pilotStatusEl) {
+            pilotStatusEl.textContent = 'Normalbetrieb · |Z| ≈ 0';
+            pilotStatusEl.classList.remove('is-fault-active');
+            pilotStatusEl.style.color = '';
+          }
+        }
+      };
+
+      const bindFaultTarget = (el) => {
+        const fid = el.getAttribute('data-du-fault');
+        el.addEventListener('mouseenter', () => {
+          pState.hoverFault = fid;
+          applyPilotView();
+        });
+        el.addEventListener('mouseleave', () => {
+          pState.hoverFault = null;
+          applyPilotView();
+        });
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          pState.pinnedSensor = null;
+          if (pState.pinnedFault === fid) {
+            pState.pinnedFault = null;
+            pState.hoverFault = null;
+          } else {
+            pState.pinnedFault = fid;
+          }
+          applyPilotView();
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          }
+        });
+      };
+
+      faultNodes.forEach(bindFaultTarget);
+      hotspotNodes.forEach(bindFaultTarget);
 
       sensorCards.forEach((card) => {
-        card.addEventListener('mouseenter', () => linkSensor(card));
-        card.addEventListener('mouseleave', clearLinks);
+        card.addEventListener('mouseenter', () => {
+          pState.hoverSensor = card;
+          applyPilotView();
+        });
+        card.addEventListener('mouseleave', () => {
+          pState.hoverSensor = null;
+          applyPilotView();
+        });
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          pState.pinnedFault = null;
+          if (pState.pinnedSensor === card) {
+            pState.pinnedSensor = null;
+            pState.hoverSensor = null;
+          } else {
+            pState.pinnedSensor = card;
+          }
+          applyPilotView();
+        });
       });
+
+      if (pilotPanel) {
+        pilotPanel.addEventListener('click', (e) => {
+          if (e.target.closest('.du-fault-node, .du-hotspot, .du-sensor-card, a, button')) return;
+          if (pState.pinnedFault || pState.pinnedSensor) {
+            pState.pinnedFault = null;
+            pState.pinnedSensor = null;
+            applyPilotView();
+          }
+        });
+      }
+
+      applyPilotView();
     }
   }
 
