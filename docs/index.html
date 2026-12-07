@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=112" />
+  <link rel="stylesheet" href="styles.css?v=120" />
 </head>
 <body>
   <div class="page-container">
@@ -3966,165 +3966,226 @@
           <div class="stage-visual-card orig-slide-deck" data-stage-for="modeling">
             <div class="stage-card-topbar">
               <div class="stage-step-pills" role="tablist" aria-label="Data Preparation und Modeling Slides">
-                <button class="stage-step-btn is-active" type="button" data-step="0" role="tab" aria-selected="true">14 · Time Windows</button>
-                <button class="stage-step-btn" type="button" data-step="1" role="tab" aria-selected="false">15 · Labeling</button>
-                <button class="stage-step-btn" type="button" data-step="2" role="tab" aria-selected="false">16 · Train/Test Split</button>
-                <button class="stage-step-btn" type="button" data-step="3" role="tab" aria-selected="false">17 · ML-Methoden</button>
+                <button class="stage-step-btn is-active" type="button" data-step="0" role="tab" aria-selected="true">17 · Time Windows</button>
+                <button class="stage-step-btn" type="button" data-step="1" role="tab" aria-selected="false">18 · Labeling</button>
+                <button class="stage-step-btn" type="button" data-step="2" role="tab" aria-selected="false">19 · Train/Test Split</button>
+                <button class="stage-step-btn" type="button" data-step="3" role="tab" aria-selected="false">20 · ML-Methoden</button>
               </div>
-              <span class="stage-step-counter" data-prefix="Slide">Slide 14 / 20</span>
+              <span class="stage-step-counter" data-prefix="Slide">Slide 17 / 23</span>
             </div>
 
             <div class="stage-panels orig-slide-panels">
-              <!-- Slide 14: Time Windows & Statistical Features -->
+              <!-- Slide 17: Time Windows & Statistical Features -->
               <div class="stage-step-panel orig-slide-panel is-active" data-step="0" data-slide-tab="Time Windows">
                 <div>
-                  <h2 class="orig-slide-title">Phase 3: Feature Engineering — Rolling vs. Tumbling Windows</h2>
+                  <h2 class="orig-slide-title">Feature Engineering: Zeitfenster &amp; Statistik-Features</h2>
                 </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM Phase 3</span>
-                    <span class="skel-time-badge">~10 min</span>
-                  </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Lernziel</span>
-                      <ul class="skel-list">
-                        <li><strong>Zeitfenster machen Physik lernbar:</strong> Einzelne Zeitpunkte enthalten keine Dynamik — erst Rolling (gleitend) und Tumbling (nicht-überlappend) fassen Trends und Stösse.</li>
-                        <li><strong>Lag- &amp; Statistik-Features:</strong> Lage (Mean, Median, Mode), Streuung (Variance, Std Dev, Range) und Verteilungsform (Skewness, Kurtosis für Lagerschläge).</li>
-                      </ul>
-                    </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Interaktion (aus sse.lukasschweiger.ch)</span>
-                        <h3 class="skel-widget-title">Animierte Rolling vs. Tumbling Windows + 8 Statistik-Features</h3>
-                        <p class="skel-widget-desc">Play/Pause-Animation auf 9 Messpunkten mit wählbarem Feature-Dropdown (Mean, Median, Mode, Variance, Std Dev, Range, Skewness, Kurtosis) inkl. Formel und PdM-Intuition.</p>
-                      </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">Rolling Window</span>
-                        <span class="skel-pill">Tumbling Window</span>
-                        <span class="skel-pill">8 Features + Formeln</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="orig-slide-footer">
-                  <span class="orig-slide-citation"></span>
-                  <span class="orig-slide-num" aria-label="Slide 14">14</span>
-                </div>
-              </div>
 
-              <!-- Slide 15: Labeling Strategy -->
-              <div class="stage-step-panel orig-slide-panel" data-step="1" data-slide-tab="Labeling">
-                <div>
-                  <h2 class="orig-slide-title">Phase 3: Labeling Strategy der Zielvariable</h2>
-                </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM Phase 3</span>
-                    <span class="skel-time-badge">~10 min</span>
-                  </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Lernziel</span>
-                      <ul class="skel-list">
-                        <li><strong>Vom Ausfallzeitpunkt zum Vorwarnfenster:</strong> Ein reines Failure-Label im Moment des Stillstands kommt für die Einsatzplanung zu spät.</li>
-                        <li><strong>Vier Modellierungsziele:</strong> Binary (Warnfenster <em>X</em>), Multiclass (Fehlerklassen P1/P2/P3 für Ersatzteile), Regression (RUL-Countdown <em>Y</em>) und Time-Bucket (<em>Z</em>-Intervalle).</li>
-                      </ul>
-                    </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Interaktion (aus sse.lukasschweiger.ch)</span>
-                        <h3 class="skel-widget-title">4-Modi Labeling-Timeline vor dem Failure Point</h3>
-                        <p class="skel-widget-desc">Interaktive 15-Punkte-Zeitreihe mit Umschalter zwischen Binary (Slider <em>X</em>), Multiclass (P1–P3), RUL-Regression (Slider <em>Y</em>) und Time-Buckets (Slider <em>Z</em>).</p>
-                      </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">Binary (X)</span>
-                        <span class="skel-pill">Multiclass (P1–P3)</span>
-                        <span class="skel-pill">RUL (Y)</span>
-                        <span class="skel-pill">Buckets (Z)</span>
+                <div class="ml-split2-grid">
+                  <!-- Left: Clickable Window Timeline Stage -->
+                  <div class="info-box ml-visual-card" id="mlWinCard" style="--ml-c: var(--c-vib);">
+                    <div class="ml-visual-head">
+                      <strong id="mlWinTitle">FAN-017 · Vibration [g] (Fenster t₄–t₆)</strong>
+                      <div class="ml-pill-group" role="group" aria-label="Fenstermodus">
+                        <button type="button" class="btn-pill active" data-ml-win-mode="rolling" aria-pressed="true">Rolling</button>
+                        <button type="button" class="btn-pill" data-ml-win-mode="tumbling" aria-pressed="false">Tumbling</button>
                       </div>
                     </div>
-                  </div>
-                </div>
-                <div class="orig-slide-footer">
-                  <span class="orig-slide-citation"></span>
-                  <span class="orig-slide-num" aria-label="Slide 15">15</span>
-                </div>
-              </div>
 
-              <!-- Slide 16: Train/Test Split & Data Leakage -->
-              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Train/Test Split">
-                <div>
-                  <h2 class="orig-slide-title">Phase 3: Zeitreihen-Split &amp; Data Leakage vermeiden</h2>
-                </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM Phase 3 / Quality Gate</span>
-                    <span class="skel-time-badge">~10 min</span>
-                  </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Lernziel</span>
-                      <ul class="skel-list">
-                        <li><strong>Warum Random Split bei Sensordaten trügt:</strong> Zufälliges Mischen lässt Modelle aus der Zukunft spicken — unrealistisch hohe Test-Scores im Labor, Enttäuschung im Feld.</li>
-                        <li><strong>Chronologischer Split + Purged Gap:</strong> Vergangene Wochen trainieren, Sicherheitslücke für überlappende Rolling-Windows lassen, zukünftige Wochen testen.</li>
-                      </ul>
-                    </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Interaktion (aus sse.lukasschweiger.ch)</span>
-                        <h3 class="skel-widget-title">Random Split (Data Leakage Alert) vs. Chronological Split + Gap</h3>
-                        <p class="skel-widget-desc">20-Punkte-Timeline zum direkten Umschalten zwischen gemischtem Split mit Leakage-Warnung und sauberem chronologischem Split inkl. Purged Gap.</p>
-                      </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">Random Split ⚠</span>
-                        <span class="skel-pill">Chronological Split</span>
-                        <span class="skel-pill">Purged Gap</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="orig-slide-footer">
-                  <span class="orig-slide-citation"></span>
-                  <span class="orig-slide-num" aria-label="Slide 16">16</span>
-                </div>
-              </div>
+                    <svg id="mlWinSvg" class="ml-stage-svg" viewBox="0 0 500 265" role="img" aria-label="Rolling vs. Tumbling Fenster auf Vibrations-Zeitreihe"></svg>
 
-              <!-- Slide 17: ML Methods & Bagging vs Boosting -->
-              <div class="stage-step-panel orig-slide-panel" data-step="3" data-slide-tab="ML-Methoden">
-                <div>
-                  <h2 class="orig-slide-title">Phase 4: Modeling — ML-Überblick &amp; Bagging vs. Boosting</h2>
-                </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM Phase 4</span>
-                    <span class="skel-time-badge">~15 min (inkl. Python Lab)</span>
-                  </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Lernziel</span>
-                      <ul class="skel-list">
-                        <li><strong>Supervised vs. Unsupervised im PdM-Alltag:</strong> Anomalie-Erkennung startet oft ohne Labels; für Fehlerklassen greifen Decision Tree, Random Forest und Gradient Boosting.</li>
-                        <li><strong>Bagging vs. Boosting verstehen:</strong> Parallele Bootstrap-Bäume senken Varianz (Random Forest); sequentielles Nachlernen auf Fehlern senkt Bias (Gradient Boosting).</li>
-                      </ul>
-                    </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Interaktion (aus sse.lukasschweiger.ch)</span>
-                        <h3 class="skel-widget-title">3-Step Bagging vs. Boosting Trainer + Browser Pyodide ML Lab</h3>
-                        <p class="skel-widget-desc">Schrittweiser Trainer für Bootstrap-Voting vs. gewichtete Residuen — danach direkt in Python (<code>scikit-learn</code>) im Lab darunter auf der 100-Maschinen-Flotte testen.</p>
-                      </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">Decision Tree</span>
-                        <span class="skel-pill">Random Forest (Bagging)</span>
-                        <span class="skel-pill">Gradient Boosting</span>
-                      </div>
+                    <div class="du-fleet-sample-strip" id="mlWinStrip">
+                      <span class="du-fleet-origin-pill" style="color: var(--c-vib);">FENSTER</span>
+                      <span class="du-fleet-sample-text">[t₄, t₅, t₆] = [0.10, 0.12, 0.62] g · Klick auf Band verschiebt Fenster</span>
                     </div>
                   </div>
+
+                  <!-- Right: 4 Clickable Feature Cards (Hover Previews, Click Pins) -->
+                  <div class="ml-card-col" aria-label="Statistik-Features im Zeitfenster">
+                    <button type="button" class="info-box ml-opt-card" data-ml-feat="mean" aria-pressed="false" style="--ml-c: var(--c-press);">
+                      <div class="ml-opt-main">
+                        <strong>Mean / Median</strong>
+                        <small>Lage · Ø glättet Rauschen</small>
+                      </div>
+                      <span class="ml-opt-val" id="mlValMean">0.28 g</span>
+                      <span class="du-fleet-role-pill" style="color: var(--c-press);">Träge</span>
+                    </button>
+
+                    <button type="button" class="info-box ml-opt-card is-active" data-ml-feat="range" aria-pressed="true" style="--ml-c: var(--c-vib);">
+                      <div class="ml-opt-main">
+                        <strong>Range (max − min)</strong>
+                        <small>Hub · erfasst Einzel-Stoss</small>
+                      </div>
+                      <span class="ml-opt-val" id="mlValRange">0.52 g</span>
+                      <span class="du-fleet-role-pill" style="color: var(--c-vib);">Stoss-Hub</span>
+                    </button>
+
+                    <button type="button" class="info-box ml-opt-card" data-ml-feat="std" aria-pressed="false" style="--ml-c: var(--c-snd);">
+                      <div class="ml-opt-main">
+                        <strong>Std Dev / Variance (σ)</strong>
+                        <small>Streuung · misst Unruhe</small>
+                      </div>
+                      <span class="ml-opt-val" id="mlValStd">0.29 g</span>
+                      <span class="du-fleet-role-pill" style="color: var(--c-snd);">Unruhe</span>
+                    </button>
+
+                    <button type="button" class="info-box ml-opt-card" data-ml-feat="kurt" aria-pressed="false" style="--ml-c: var(--c-temp);">
+                      <div class="ml-opt-main">
+                        <strong>Kurtosis / Skewness</strong>
+                        <small>Form · reagiert auf Spitzen</small>
+                      </div>
+                      <span class="ml-opt-val" id="mlValKurt">3.8×</span>
+                      <span class="du-fleet-role-pill" style="color: var(--c-temp);">Lagerschlag</span>
+                    </button>
+                  </div>
                 </div>
+
                 <div class="orig-slide-footer">
                   <span class="orig-slide-citation"></span>
                   <span class="orig-slide-num" aria-label="Slide 17">17</span>
+                </div>
+              </div>
+
+              <!-- Slide 18: Labeling Strategy (Option L2 Folder-Tab Fokus) -->
+              <div class="stage-step-panel orig-slide-panel" data-step="1" data-slide-tab="Labeling">
+                <div>
+                  <h2 class="orig-slide-title" id="mlLblTitle">Labeling Strategy — 01 · Binary (Ja/Nein)</h2>
+                </div>
+
+                <div class="ml-b1-wrap">
+                  <div class="folder-tab-bar ml-b1-tab-bar" role="tablist" aria-label="Labeling-Strategie wählen">
+                    <button type="button" class="folder-tab is-active" data-ml-lbl-step="0" role="tab" aria-selected="true" style="--tab-accent: var(--c-temp);">01 · Binary</button>
+                    <button type="button" class="folder-tab" data-ml-lbl-step="1" role="tab" aria-selected="false" style="--tab-accent: var(--c-mag);">02 · Multiclass</button>
+                    <button type="button" class="folder-tab" data-ml-lbl-step="2" role="tab" aria-selected="false" style="--tab-accent: var(--c-vib);">03 · RUL</button>
+                    <button type="button" class="folder-tab" data-ml-lbl-step="3" role="tab" aria-selected="false" style="--tab-accent: var(--c-snd);">04 · Time-Buckets</button>
+                  </div>
+
+                  <div class="ml-b1-folder-body ml-lbl-folder-body" id="mlLblFolderBody">
+                    <div class="ml-lbl-stage" id="mlLblStageArea" title="Klicken für nächste Strategie (1 → 4)">
+                      <div class="ml-lbl-meta-row">
+                        <span class="ml-lbl-service-pill" id="mlLblServicePill">Service-Frage: «Fällt die Anlage bald aus?» · Target: y ∈ {0, 1}</span>
+                        <div class="ml-lbl-meta-right">
+                          <span class="ml-lbl-diff-pill" id="mlLblDiffPill" title="Daten- &amp; Labeling-Aufwand">Aufwand: <span class="ml-lbl-diff-bars" aria-hidden="true">■□□□</span> Einfach</span>
+                          <button type="button" class="btn-pill ml-lbl-reality-btn" id="mlLblRealityBtn" aria-pressed="false" title="Menschliche Labeling-Fehler direkt auf der Zeitachse einblenden">⚠ Praxis-Realität: Mensch-Fehler</button>
+                        </div>
+                      </div>
+                      <svg id="mlLblSvg" class="ml-lbl-svg" viewBox="0 0 860 230" role="img" aria-label="Labeling-Strategie entlang der Degradationskurve"></svg>
+                    </div>
+
+                    <div class="ml-lbl-bottom-grid">
+                      <div class="du-fleet-sample-strip ml-lbl-strip" id="mlLblTakeawayStrip">
+                        <span class="du-fleet-sample-text"><strong>Service-Nutzen:</strong> Einfachster Einstieg für den ersten Alarm — Vorlauf (4 h) deckt die 3 h-Anfahrt ab.</span>
+                      </div>
+                      <div class="du-fleet-sample-strip ml-lbl-strip ml-lbl-strip--risk" id="mlLblChallengeStrip">
+                        <span class="du-fleet-sample-text"><strong>Hürde (Mensch):</strong> Einfachstes Label, braucht «nur» den Ausfall-Zeitpunkt — ein im ERP verspätet eingetragenes <code>F</code> verschiebt aber das ganze Lernfenster.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="orig-slide-footer">
+                  <span class="orig-slide-citation"></span>
+                  <span class="orig-slide-num" aria-label="Slide 18">18</span>
+                </div>
+              </div>
+
+              <!-- Slide 19: Train/Test Split & Data Leakage -->
+              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Train/Test Split">
+                <div>
+                  <h2 class="orig-slide-title">Zeitreihen-Split: Data Leakage systematisch verhindern</h2>
+                </div>
+
+                <div class="ml-split-matrix" aria-label="Vergleich Random Split vs. Chronologischer Split">
+                  <div class="du-m-corner" aria-hidden="true"></div>
+
+                  <button type="button" class="du-m-head" data-ml-split-col="random" aria-pressed="false" style="--du-c: var(--c-temp);">
+                    <span class="du-m-name">Random Split</span>
+                    <span class="du-m-tag" style="color: var(--c-temp);">✕ Data Leakage</span>
+                  </button>
+
+                  <button type="button" class="du-m-head" data-ml-split-col="chrono" aria-pressed="false" style="--du-c: var(--c-vib);">
+                    <span class="du-m-name">Chronologisch + Gap</span>
+                    <span class="du-m-tag" style="color: var(--c-vib);">✓ CRISP-ML(Q)</span>
+                  </button>
+
+                  <div class="du-m-rowlabel">Zeitachse</div>
+
+                  <div class="du-m-cell" data-ml-split-col="random">
+                    <svg id="mlSplitRandTime" class="ml-m-svg" viewBox="0 0 380 148" role="img" aria-label="Random Split mischt Zukunft und Vergangenheit mit Leakage-Bögen"></svg>
+                  </div>
+
+                  <div class="du-m-cell" data-ml-split-col="chrono">
+                    <svg id="mlSplitChronoTime" class="ml-m-svg" viewBox="0 0 380 148" role="img" aria-label="Chronologischer Split trennt Vergangenheit und Zukunft mit Purged Gap"></svg>
+                  </div>
+
+                  <div class="du-m-rowlabel">Resultat</div>
+
+                  <div class="du-m-cell" data-ml-split-col="random">
+                    <svg id="mlSplitRandRes" class="ml-m-svg" viewBox="0 0 380 112" role="img" aria-label="Random Split erreicht 99 Prozent im Labor aber bricht auf 61 Prozent im Feld ein"></svg>
+                  </div>
+
+                  <div class="du-m-cell" data-ml-split-col="chrono">
+                    <svg id="mlSplitChronoRes" class="ml-m-svg" viewBox="0 0 380 112" role="img" aria-label="Chronologischer Split liefert konsistente 86 Prozent Labor und 85 Prozent Feldwert"></svg>
+                  </div>
+                </div>
+
+                <div class="orig-slide-footer">
+                  <span class="orig-slide-citation" data-cite="studer2021crispmlq"></span>
+                  <span class="orig-slide-num" aria-label="Slide 19">19</span>
+                </div>
+              </div>
+
+              <!-- Slide 20: ML Methods & Bagging vs Boosting (B1 Single-Layer 5-Step) -->
+              <div class="stage-step-panel orig-slide-panel" data-step="3" data-slide-tab="ML-Methoden">
+                <div>
+                  <h2 class="orig-slide-title" id="mlEnsTitle">Single vs. Bagging vs. Boosting — 01 · Modelle</h2>
+                </div>
+
+                <div class="ml-b1-wrap">
+                  <div class="folder-tab-bar ml-b1-tab-bar" role="tablist" aria-label="Ebene wählen">
+                    <button type="button" class="folder-tab is-active" role="tab" data-ml-ens-step="0" aria-selected="true">01 · Modelle</button>
+                    <button type="button" class="folder-tab" role="tab" data-ml-ens-step="1" aria-selected="false">02 · Daten</button>
+                    <button type="button" class="folder-tab" role="tab" data-ml-ens-step="2" aria-selected="false">03 · Training</button>
+                    <button type="button" class="folder-tab" role="tab" data-ml-ens-step="3" aria-selected="false">04 · Bewerten</button>
+                    <button type="button" class="folder-tab" role="tab" data-ml-ens-step="4" aria-selected="false">05 · Vorhersage</button>
+                  </div>
+
+                  <div class="ml-b1-folder-body">
+                    <div class="ml-b1-3col" id="mlEnsStageArea" title="Klicken für nächste Ebene (1 → 5)">
+                      <div class="info-box ml-b1-col-card" style="--ml-c: var(--c-snd);">
+                        <div class="ml-b1-col-head">
+                          <strong>Single</strong>
+                          <span>Decision Tree</span>
+                        </div>
+                        <svg id="mlEnsSvgSingle" class="ml-b1-svg" viewBox="0 0 280 180" role="img" aria-label="Single Decision Tree"></svg>
+                      </div>
+
+                      <div class="info-box ml-b1-col-card" style="--ml-c: var(--c-press);">
+                        <div class="ml-b1-col-head">
+                          <strong>Bagging</strong>
+                          <span>Random Forest</span>
+                        </div>
+                        <svg id="mlEnsSvgBag" class="ml-b1-svg" viewBox="0 0 280 180" role="img" aria-label="Bagging Random Forest"></svg>
+                      </div>
+
+                      <div class="info-box ml-b1-col-card" style="--ml-c: var(--c-temp);">
+                        <div class="ml-b1-col-head">
+                          <strong>Boosting</strong>
+                          <span>Gradient Boosting</span>
+                        </div>
+                        <svg id="mlEnsSvgBoost" class="ml-b1-svg" viewBox="0 0 280 180" role="img" aria-label="Gradient Boosting"></svg>
+                      </div>
+                    </div>
+
+                    <div class="du-fleet-sample-strip" id="mlEnsTakeawayStrip">
+                      <span class="du-fleet-sample-text">Ein Single Tree bleibt ein einzelner Baum; Bagging und Boosting kombinieren N schwächere Bäume.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="orig-slide-footer">
+                  <span class="orig-slide-citation"></span>
+                  <span class="orig-slide-num" aria-label="Slide 20">20</span>
                 </div>
               </div>
             </div>
@@ -4471,7 +4532,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=61"></script>
+  <script src="app.js?v=68"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>

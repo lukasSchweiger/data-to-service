@@ -4948,11 +4948,874 @@ def _execute_crisp_cell(code_str, rows_json):
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Section 04 Visuals: Time Windows, Labeling, Time-Series Split & ML Methods
+  // ---------------------------------------------------------------------------
+  function initSection04Visuals() {
+    // Slide 17: Time Windows & Statistical Features (12 points, W = 4)
+    const winSvg = document.getElementById('mlWinSvg');
+    const winCard = document.getElementById('mlWinCard');
+    const winTitle = document.getElementById('mlWinTitle');
+    const winStrip = document.getElementById('mlWinStrip');
+    const winModeBtns = document.querySelectorAll('[data-ml-win-mode]');
+    const featCards = document.querySelectorAll('[data-ml-feat]');
+    const valMeanEl = document.getElementById('mlValMean');
+    const valRangeEl = document.getElementById('mlValRange');
+    const valStdEl = document.getElementById('mlValStd');
+    const valKurtEl = document.getElementById('mlValKurt');
+
+    if (winSvg && featCards.length) {
+      const series = [0.08, 0.09, 0.11, 0.10, 0.09, 0.11, 0.62, 0.12, 0.14, 0.15, 0.46, 0.16];
+      const W = 4;
+      const winState = {
+        mode: 'rolling',
+        winIdx: 4, // default t5..t8 captures the 0.62 g Stoss (valid in both rolling & tumbling)
+        pinnedFeat: 'range',
+        hoverFeat: null
+      };
+
+      const featMeta = {
+        mean: { col: '#3d6b99', cssVar: 'var(--c-press)', label: 'Lage Ø' },
+        range: { col: '#2b6f6b', cssVar: 'var(--c-vib)', label: 'Hub Δ' },
+        std: { col: '#88743e', cssVar: 'var(--c-snd)', label: 'Streuung σ' },
+        kurt: { col: '#c06038', cssVar: 'var(--c-temp)', label: 'Form κ' }
+      };
+
+      const calcStats = (slice) => {
+        const n = slice.length;
+        const mean = slice.reduce((a, b) => a + b, 0) / n;
+        const min = Math.min(...slice);
+        const max = Math.max(...slice);
+        const range = max - min;
+        const m2 = slice.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / n;
+        const std = Math.sqrt(slice.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / (n - 1));
+        const m4 = slice.reduce((acc, v) => acc + Math.pow(v - mean, 4), 0) / n;
+        const kurt = m2 > 1e-9 ? m4 / (m2 * m2) : 1.0;
+        const maxIdx = slice.indexOf(max);
+        return { mean, min, max, range, std, kurt, maxIdx };
+      };
+
+      const drawWinSvg = (stats, activeFeat) => {
+        const x0 = 56;
+        const stepX = 38;
+        const yBase = 196;
+        const yTop = 36;
+        const yMax = 0.70;
+        const px = (i) => x0 + i * stepX;
+        const py = (v) => yBase - (v / yMax) * (yBase - yTop);
+        const meta = featMeta[activeFeat] || featMeta.range;
+
+        let h = '';
+        // Axes & threshold line
+        const yThresh = py(0.35).toFixed(1);
+        h += '<line x1="42" y1="' + yBase + '" x2="486" y2="' + yBase + '" stroke="rgba(89,89,89,0.35)" stroke-width="1" />';
+        h += '<line x1="42" y1="' + yThresh + '" x2="486" y2="' + yThresh + '" stroke="rgba(192,96,56,0.45)" stroke-width="1" stroke-dasharray="4 3" />';
+        h += '<text x="38" y="' + (Number(yThresh) + 3) + '" text-anchor="end" fill="#c06038" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">0.35</text>';
+        h += '<text x="38" y="' + (yBase + 3) + '" text-anchor="end" fill="#8a867a" font-family="ui-monospace, monospace" font-size="8.5">0.0</text>';
+
+        // Tumbling background blocks if tumbling mode
+        if (winState.mode === 'tumbling') {
+          [0, 4, 8].forEach((bStart, idx) => {
+            const bx = px(bStart) - 14;
+            const bw = (W - 1) * stepX + 28;
+            const active = winState.winIdx === bStart;
+            h += '<rect class="ml-win-hit" data-win-idx="' + bStart + '" x="' + bx + '" y="24" width="' + bw + '" height="174" rx="2" fill="' + (active ? '#f7f2e2' : 'transparent') + '" stroke="' + (active ? meta.col : 'rgba(89,89,89,0.22)') + '" stroke-width="' + (active ? '1.8' : '1') + '" stroke-dasharray="' + (active ? '' : '3 3') + '" style="cursor:pointer;" />';
+            h += '<text x="' + (bx + bw / 2) + '" y="20" text-anchor="middle" fill="' + (active ? meta.col : '#8a867a') + '" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Block ' + (idx + 1) + '</text>';
+          });
+        } else {
+          const wx = px(winState.winIdx) - 14;
+          const ww = (W - 1) * stepX + 28;
+          h += '<rect x="' + wx + '" y="24" width="' + ww + '" height="174" rx="2" fill="#f7f2e2" stroke="' + meta.col + '" stroke-width="1.8" />';
+          h += '<text x="' + (wx + ww / 2) + '" y="20" text-anchor="middle" fill="' + meta.col + '" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">W = 4 h (gleitend)</text>';
+        }
+
+        // Feature-specific overlay inside active window
+        const wx0 = px(winState.winIdx) - 10;
+        const wx1 = px(winState.winIdx + W - 1) + 10;
+        if (activeFeat === 'mean') {
+          const ym = py(stats.mean);
+          h += '<line x1="' + wx0 + '" y1="' + ym.toFixed(1) + '" x2="' + wx1 + '" y2="' + ym.toFixed(1) + '" stroke="#3d6b99" stroke-width="2.2" stroke-dasharray="5 3" />';
+          h += '<text x="' + (wx1 + 4) + '" y="' + (ym + 3).toFixed(1) + '" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Ø ' + stats.mean.toFixed(2) + ' g</text>';
+        } else if (activeFeat === 'range') {
+          const yHi = py(stats.max);
+          const yLo = py(stats.min);
+          const bx = wx1 + 4;
+          h += '<line x1="' + bx + '" y1="' + yHi.toFixed(1) + '" x2="' + bx + '" y2="' + yLo.toFixed(1) + '" stroke="#2b6f6b" stroke-width="2" />';
+          h += '<line x1="' + (bx - 4) + '" y1="' + yHi.toFixed(1) + '" x2="' + (bx + 4) + '" y2="' + yHi.toFixed(1) + '" stroke="#2b6f6b" stroke-width="1.6" />';
+          h += '<line x1="' + (bx - 4) + '" y1="' + yLo.toFixed(1) + '" x2="' + (bx + 4) + '" y2="' + yLo.toFixed(1) + '" stroke="#2b6f6b" stroke-width="1.6" />';
+          h += '<text x="' + (bx + 6) + '" y="' + ((yHi + yLo) / 2 + 3).toFixed(1) + '" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Δ ' + stats.range.toFixed(2) + ' g</text>';
+        } else if (activeFeat === 'std') {
+          const yTopBand = Math.max(26, py(stats.mean + stats.std));
+          const yBotBand = Math.min(yBase, py(Math.max(0, stats.mean - stats.std)));
+          h += '<rect x="' + wx0 + '" y="' + yTopBand.toFixed(1) + '" width="' + (wx1 - wx0) + '" height="' + (yBotBand - yTopBand).toFixed(1) + '" fill="#88743e" fill-opacity="0.14" />';
+          h += '<line x1="' + wx0 + '" y1="' + py(stats.mean).toFixed(1) + '" x2="' + wx1 + '" y2="' + py(stats.mean).toFixed(1) + '" stroke="#88743e" stroke-width="1.5" stroke-dasharray="3 2" />';
+          h += '<text x="' + (wx1 + 4) + '" y="' + (yTopBand + 10).toFixed(1) + '" fill="#88743e" font-family="ui-monospace, monospace" font-size="9" font-weight="700">±σ ' + stats.std.toFixed(2) + '</text>';
+        } else if (activeFeat === 'kurt') {
+          const pkIdx = winState.winIdx + stats.maxIdx;
+          const kx = px(pkIdx);
+          const ky = py(series[pkIdx]);
+          h += '<circle cx="' + kx + '" cy="' + ky.toFixed(1) + '" r="10" fill="none" stroke="#c06038" stroke-width="1.6" stroke-dasharray="3 2" />';
+          h += '<text x="' + (kx + 12) + '" y="' + (ky + 3).toFixed(1) + '" fill="#c06038" font-family="ui-monospace, monospace" font-size="9" font-weight="700">κ ' + stats.kurt.toFixed(1) + '</text>';
+        }
+
+        // Line & points
+        const poly = series.map((v, i) => px(i) + ',' + py(v).toFixed(1)).join(' ');
+        h += '<polyline points="' + poly + '" fill="none" stroke="#595959" stroke-width="1.8" stroke-linejoin="round" />';
+
+        series.forEach((v, i) => {
+          const inWin = i >= winState.winIdx && i < winState.winIdx + W;
+          const x = px(i);
+          const y = py(v);
+          const isShock = v >= 0.35;
+          const dotCol = inWin ? (isShock ? '#c06038' : meta.col) : '#8a867a';
+          const r = inWin ? (isShock ? 5 : 4.2) : 3;
+          const targetIdx = winState.mode === 'tumbling' ? Math.floor(i / W) * W : Math.min(series.length - W, i);
+          h += '<circle class="ml-win-hit" data-win-idx="' + targetIdx + '" cx="' + x + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="' + dotCol + '" stroke="#fffbee" stroke-width="1.2" style="cursor:pointer;" />';
+          h += '<text x="' + x + '" y="' + (yBase + 14) + '" text-anchor="middle" fill="' + (inWin ? '#3d3d3d' : '#8a867a') + '" font-family="ui-monospace, monospace" font-size="8.5" font-weight="' + (inWin ? '700' : '400') + '">t' + (i + 1) + '</text>';
+        });
+
+        // Bottom clickable window pills
+        const starts = winState.mode === 'tumbling' ? [0, 4, 8] : [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        if (winState.mode === 'rolling') {
+          for (let s = 0; s <= series.length - W; s++) {
+            const bx = 46 + s * 48;
+            const active = s === winState.winIdx;
+            h += '<g class="ml-win-hit" data-win-idx="' + s + '" style="cursor:pointer;">';
+            h += '<rect x="' + bx + '" y="226" width="44" height="22" rx="2" fill="' + (active ? meta.col : '#fffbee') + '" stroke="' + (active ? meta.col : 'rgba(89,89,89,0.28)') + '" />';
+            h += '<text x="' + (bx + 22) + '" y="241" text-anchor="middle" fill="' + (active ? '#fffbee' : '#595959') + '" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">t' + (s + 1) + '–t' + (s + W) + '</text>';
+            h += '</g>';
+          }
+        } else {
+          [0, 4, 8].forEach((s, bi) => {
+            const bx = 76 + bi * 124;
+            const active = s === winState.winIdx;
+            h += '<g class="ml-win-hit" data-win-idx="' + s + '" style="cursor:pointer;">';
+            h += '<rect x="' + bx + '" y="226" width="108" height="22" rx="2" fill="' + (active ? meta.col : '#fffbee') + '" stroke="' + (active ? meta.col : 'rgba(89,89,89,0.28)') + '" />';
+            h += '<text x="' + (bx + 54) + '" y="241" text-anchor="middle" fill="' + (active ? '#fffbee' : '#595959') + '" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Block ' + (bi + 1) + ' (t' + (s + 1) + '–t' + (s + W) + ')</text>';
+            h += '</g>';
+          });
+        }
+        winSvg.innerHTML = h;
+      };
+
+      const renderWinSlide = () => {
+        const activeFeat = winState.hoverFeat || winState.pinnedFeat;
+        const slice = series.slice(winState.winIdx, winState.winIdx + W);
+        const stats = calcStats(slice);
+        const meta = featMeta[activeFeat] || featMeta.range;
+
+        if (winCard) winCard.style.setProperty('--ml-c', meta.cssVar);
+        if (winTitle) {
+          winTitle.textContent = 'FAN-017 · Vibration [g] (t' + (winState.winIdx + 1) + '–t' + (winState.winIdx + W) + ')';
+        }
+        if (valMeanEl) valMeanEl.textContent = stats.mean.toFixed(2) + ' g';
+        if (valRangeEl) valRangeEl.textContent = stats.range.toFixed(2) + ' g';
+        if (valStdEl) valStdEl.textContent = stats.std.toFixed(2) + ' g';
+        if (valKurtEl) valKurtEl.textContent = stats.kurt.toFixed(2) + ' κ';
+
+        if (winStrip) {
+          const valsTxt = slice.map((v) => v.toFixed(2)).join(', ');
+          const hasShock = stats.max >= 0.35;
+          winStrip.innerHTML =
+            '<span class="du-fleet-origin-pill" style="color:' + meta.col + ';">' + meta.label + '</span>' +
+            '<span class="du-fleet-sample-text">[t' + (winState.winIdx + 1) + '..t' + (winState.winIdx + W) + '] = [' + valsTxt + '] g' + (hasShock ? ' · Stoss im Fenster' : ' · Ruhige Phase') + '</span>';
+        }
+
+        winModeBtns.forEach((b) => {
+          const act = b.dataset.mlWinMode === winState.mode;
+          b.classList.toggle('active', act);
+          b.setAttribute('aria-pressed', act ? 'true' : 'false');
+        });
+
+        featCards.forEach((c) => {
+          const fid = c.dataset.mlFeat;
+          c.classList.toggle('is-active', fid === activeFeat);
+          c.setAttribute('aria-pressed', fid === winState.pinnedFeat ? 'true' : 'false');
+        });
+
+        drawWinSvg(stats, activeFeat);
+      };
+
+      winModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          winState.mode = btn.dataset.mlWinMode;
+          if (winState.mode === 'tumbling') {
+            winState.winIdx = Math.round(winState.winIdx / W) * W;
+            if (winState.winIdx > 8) winState.winIdx = 8;
+          }
+          renderWinSlide();
+        });
+      });
+
+      winSvg.addEventListener('click', (e) => {
+        const hit = e.target.closest('[data-win-idx]');
+        if (!hit) return;
+        winState.winIdx = Number(hit.dataset.winIdx);
+        renderWinSlide();
+      });
+
+      featCards.forEach((card) => {
+        const fid = card.dataset.mlFeat;
+        card.addEventListener('mouseenter', () => {
+          winState.hoverFeat = fid;
+          renderWinSlide();
+        });
+        card.addEventListener('mouseleave', () => {
+          winState.hoverFeat = null;
+          renderWinSlide();
+        });
+        card.addEventListener('click', () => {
+          winState.pinnedFeat = fid;
+          winState.hoverFeat = null;
+          renderWinSlide();
+        });
+      });
+
+      renderWinSlide();
+    }
+
+    // Slide 18: Labeling Strategy (Option L2 Folder-Tab Fokus + Difficulty & Human-Error Toggle)
+    const lblTitle = document.getElementById('mlLblTitle');
+    const lblServicePill = document.getElementById('mlLblServicePill');
+    const lblDiffPill = document.getElementById('mlLblDiffPill');
+    const lblRealityBtn = document.getElementById('mlLblRealityBtn');
+    const lblFolderBody = document.getElementById('mlLblFolderBody');
+    const lblSvg = document.getElementById('mlLblSvg');
+    const lblTakeawayStrip = document.getElementById('mlLblTakeawayStrip');
+    const lblChallengeStrip = document.getElementById('mlLblChallengeStrip');
+    const lblStageArea = document.getElementById('mlLblStageArea');
+    const lblTabs = Array.from(document.querySelectorAll('[data-ml-lbl-step]'));
+
+    if (lblSvg && lblTabs.length) {
+      const lblSteps = [
+        {
+          title: 'Labeling Strategy — 01 · Binary (Ja/Nein)',
+          pill: 'Service-Frage: «Fällt die Anlage bald aus?» · Target: y ∈ {0, 1}',
+          diffBars: '■□□□',
+          diffLabel: 'Einfach',
+          takeaway: '<strong>Service-Nutzen:</strong> Einfachster Einstieg für den ersten Alarm — Vorlauf (4 h) deckt die 3 h-Anfahrt ab.',
+          challenge: '<strong>Hürde (Mensch):</strong> Einfachstes Label, braucht «nur» den Ausfall-Zeitpunkt — ein im ERP verspätet eingetragenes <code>F</code> verschiebt aber das ganze Lernfenster.',
+          accent: '#c06038',
+          boxStatusIdeal: '✕ Zu spät!',
+          boxStatusReality: '⚠ +2h im ERP',
+          tier1Reality:
+            '<line x1="630" y1="32" x2="630" y2="112" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="3,2" />' +
+            '<circle cx="630" cy="52" r="4" fill="#fffbee" stroke="#b91c1c" stroke-width="2" />' +
+            '<text x="622" y="43" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">Echter Defekt (−2 h)</text>',
+          tier2Ideal:
+            '<rect x="80" y="114" width="440" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="300" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">y = 0 · Normalbetrieb</text>' +
+            '<rect x="520" y="114" width="220" height="36" rx="2" fill="#c06038" fill-opacity="0.22" stroke="#c06038" stroke-width="1.5" />' +
+            '<text x="630" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#c06038">y = 1 · Alarm (4 h Vorlauf)</text>',
+          tier2Reality:
+            '<rect x="80" y="114" width="440" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="300" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">y = 0 · Normalbetrieb</text>' +
+            '<rect x="520" y="114" width="110" height="36" rx="2" fill="#c06038" fill-opacity="0.20" stroke="#c06038" stroke-width="1.4" />' +
+            '<text x="575" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#c06038">y = 1 (2 h)</text>' +
+            '<rect x="630" y="114" width="110" height="36" rx="2" fill="#b91c1c" fill-opacity="0.14" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="4,2" />' +
+            '<text x="685" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">⚠ Nach Defekt</text>',
+          tier3Ideal:
+            '<line x1="520" y1="150" x2="520" y2="176" stroke="#c06038" stroke-width="1.4" stroke-dasharray="3,2" />' +
+            '<rect x="520" y="176" width="194" height="34" rx="2" fill="#2b6f6b" fill-opacity="0.18" stroke="#2b6f6b" stroke-width="1.4" />' +
+            '<text x="617" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#2b6f6b">✓ Ticket + Anfahrt (3 h) vor F</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#595959">Kein Alarm — normaler Betrieb ohne Eingriff</text>',
+          tier3Reality:
+            '<line x1="520" y1="150" x2="520" y2="176" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="3,2" />' +
+            '<rect x="520" y="176" width="214" height="34" rx="2" fill="#b91c1c" fill-opacity="0.13" stroke="#b91c1c" stroke-width="1.4" />' +
+            '<text x="627" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">✕ Einsatz endet nach Defekt!</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#b91c1c">Verschobenes F täuscht 4 h Vorlauf vor — real bleiben nur 2 h</text>'
+        },
+        {
+          title: 'Labeling Strategy — 02 · Multiclass (Ursache)',
+          pill: 'Service-Frage: «Welches Ersatzteil mitnehmen?» · Target: y ∈ {OK, Lager, Unwucht}',
+          diffBars: '■■■□',
+          diffLabel: 'Hoch',
+          takeaway: '<strong>Service-Nutzen:</strong> Kombiniert Zeitstempel und Schadensbild — Techniker nimmt direkt das passende Ersatzteil mit.',
+          challenge: '<strong>Hürde (Mensch):</strong> Deutlich schwerer als Binary — Techniker müssen Ursache sauber codieren (oft «Sonstiges», Tippfehler, seltene Klassen).',
+          accent: '#6b5b95',
+          boxStatusIdeal: '✕ Zu spät!',
+          boxStatusReality: '⚠ Falsch-Code!',
+          tier1Reality:
+            '<text x="635" y="80" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">Physik: Lagerschaden</text>',
+          tier2Ideal:
+            '<rect x="80" y="114" width="440" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="300" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">Klasse: OK</text>' +
+            '<rect x="520" y="114" width="220" height="36" rx="2" fill="#6b5b95" fill-opacity="0.22" stroke="#6b5b95" stroke-width="1.5" />' +
+            '<text x="630" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#6b5b95">Klasse: Lagerschaden</text>',
+          tier2Reality:
+            '<rect x="80" y="114" width="440" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="300" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">Klasse: OK</text>' +
+            '<rect x="520" y="114" width="220" height="36" rx="2" fill="#b91c1c" fill-opacity="0.12" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,2" />' +
+            '<text x="630" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="700" fill="#b91c1c">⚠ Log: «Unwucht» statt Lager</text>',
+          tier3Ideal:
+            '<line x1="520" y1="150" x2="520" y2="176" stroke="#6b5b95" stroke-width="1.4" stroke-dasharray="3,2" />' +
+            '<rect x="520" y="176" width="212" height="34" rx="2" fill="#6b5b95" fill-opacity="0.14" stroke="#6b5b95" stroke-width="1.4" />' +
+            '<text x="626" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#6b5b95">✓ Lager-Kit direkt mitnehmen</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#595959">Bedingung: Saubere Fehlercodes im Wartungs-Log</text>',
+          tier3Reality:
+            '<line x1="520" y1="150" x2="520" y2="176" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="3,2" />' +
+            '<rect x="520" y="176" width="214" height="34" rx="2" fill="#b91c1c" fill-opacity="0.13" stroke="#b91c1c" stroke-width="1.4" />' +
+            '<text x="627" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">✕ Falsches Teil → 2. Anfahrt!</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#b91c1c">Modell lernt falsche Diagnose-Korrelation aus dem Log</text>'
+        },
+        {
+          title: 'Labeling Strategy — 03 · RUL-Regression (Restlaufzeit)',
+          pill: 'Service-Frage: «Wie viele Stunden bleiben noch?» · Target: y ∈ ℝ⁺ (Std.)',
+          diffBars: '■■■■',
+          diffLabel: 'Sehr hoch',
+          takeaway: '<strong>Service-Nutzen:</strong> Liefert einen exakten Stunden-Countdown bis <code>F</code> — optimal zum Bündeln von Wartungstouren.',
+          challenge: '<strong>Hürde (Mensch):</strong> Am schwersten — braucht viele komplette Run-to-Failure-Läufe; tauscht ein Techniker präventiv, fehlt der echte Ausfallpunkt <code>F</code>.',
+          accent: '#2b6f6b',
+          boxStatusIdeal: '✕ Zu spät!',
+          boxStatusReality: '⚠ F fehlt!',
+          tier1Reality:
+            '<line x1="575" y1="22" x2="575" y2="92" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3,2" />' +
+            '<text x="568" y="42" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">Präventiv getauscht (−3 h)</text>',
+          tier2Ideal:
+            '<rect x="80" y="114" width="660" height="38" rx="2" fill="#fffbee" stroke="#595959" stroke-opacity="0.25" />' +
+            '<polygon points="80,118 740,148 80,148" fill="#2b6f6b" fill-opacity="0.20" />' +
+            '<line x1="80" y1="118" x2="740" y2="148" stroke="#2b6f6b" stroke-width="2.6" />' +
+            '<circle cx="80" cy="118" r="3.5" fill="#2b6f6b" />' +
+            '<circle cx="410" cy="133" r="3.5" fill="#2b6f6b" />' +
+            '<circle cx="740" cy="148" r="4" fill="#b91c1c" />' +
+            '<text x="94" y="139" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#2b6f6b">y = 12 h</text>' +
+            '<text x="410" y="126" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#2b6f6b">y = 6 h</text>' +
+            '<text x="728" y="136" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">y = 0 h</text>',
+          tier2Reality:
+            '<rect x="80" y="114" width="495" height="38" rx="2" fill="#fffbee" stroke="#595959" stroke-opacity="0.25" />' +
+            '<polygon points="80,118 575,141 575,148 80,148" fill="#2b6f6b" fill-opacity="0.16" />' +
+            '<line x1="80" y1="118" x2="575" y2="141" stroke="#2b6f6b" stroke-width="2.4" />' +
+            '<text x="94" y="139" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#2b6f6b">y = ? h</text>' +
+            '<text x="340" y="142" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#2b6f6b">Restzeit unbekannt</text>' +
+            '<rect x="575" y="114" width="165" height="38" rx="2" fill="#b91c1c" fill-opacity="0.12" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="4,2" />' +
+            '<text x="657" y="137" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#b91c1c">⚠ Ausfall F fehlt!</text>',
+          tier3Ideal:
+            '<rect x="330" y="176" width="380" height="34" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-width="1.4" />' +
+            '<text x="520" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#2b6f6b">Wartungsfenster exakt nach verbleibenden Stunden buchen</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#595959">Stetiger Countdown statt harter Schwelle</text>',
+          tier3Reality:
+            '<rect x="410" y="176" width="322" height="34" rx="2" fill="#b91c1c" fill-opacity="0.13" stroke="#b91c1c" stroke-width="1.4" />' +
+            '<text x="571" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">✕ Zensierte Daten: echte RUL unbekannt</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#b91c1c">Guter Service verhindert echte RUL-Labels</text>'
+        },
+        {
+          title: 'Labeling Strategy — 04 · Time-Buckets (Dringlichkeit)',
+          pill: 'Service-Frage: «Sofort fahren oder regulär einplanen?» · Target: y ∈ {OK, Planen, Sofort}',
+          diffBars: '■■□□',
+          diffLabel: 'Mittel',
+          takeaway: '<strong>Service-Nutzen:</strong> Vermeidet Scheingenauigkeit von RUL und liefert dem Disponenten drei klare Einsatzstufen.',
+          challenge: '<strong>Hürde (Mensch):</strong> Robuster gegen ±1 h Log-Ungenauigkeit als RUL, aber harte Klassengrenzen (<code>3 h</code> / <code>6 h</code>) bleiben künstlich.',
+          accent: '#88743e',
+          boxStatusIdeal: '✕ Zu spät!',
+          boxStatusReality: '⚠ ±1 h Log!',
+          tier1Reality: '',
+          tier2Ideal:
+            '<rect x="80" y="114" width="330" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="245" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">OK (&gt;6 h)</text>' +
+            '<rect x="410" y="114" width="165" height="36" rx="2" fill="#88743e" fill-opacity="0.22" stroke="#88743e" stroke-width="1.4" />' +
+            '<text x="492" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#88743e">Planen (3–6 h)</text>' +
+            '<rect x="575" y="114" width="165" height="36" rx="2" fill="#c06038" fill-opacity="0.24" stroke="#c06038" stroke-width="1.5" />' +
+            '<text x="657" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#c06038">Sofort (0–3 h)</text>',
+          tier2Reality:
+            '<rect x="80" y="114" width="330" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="245" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">OK (&gt;6 h)</text>' +
+            '<rect x="410" y="114" width="165" height="36" rx="2" fill="#88743e" fill-opacity="0.22" stroke="#88743e" stroke-width="1.4" />' +
+            '<text x="480" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#88743e">Planen (3–6 h)</text>' +
+            '<rect x="575" y="114" width="165" height="36" rx="2" fill="#c06038" fill-opacity="0.24" stroke="#c06038" stroke-width="1.5" />' +
+            '<text x="670" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#c06038">Sofort (0–3 h)</text>' +
+            '<rect x="548" y="110" width="54" height="44" rx="2" fill="#b91c1c" fill-opacity="0.16" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="3,2" />' +
+            '<text x="575" y="167" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700" fill="#b91c1c">±1 h Grenze</text>',
+          tier3Ideal:
+            '<text x="245" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#2b6f6b">Weiter beobachten</text>' +
+            '<rect x="410" y="176" width="161" height="34" rx="2" fill="#88743e" fill-opacity="0.16" stroke="#88743e" stroke-width="1.3" />' +
+            '<text x="490" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#88743e">Nächste Schicht</text>' +
+            '<rect x="579" y="176" width="161" height="34" rx="2" fill="#c06038" fill-opacity="0.18" stroke="#c06038" stroke-width="1.3" />' +
+            '<text x="659" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#c06038">Notfall-Dispatch!</text>',
+          tier3Reality:
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#2b6f6b">✓ Robuster als RUL: nur Grenze (±1 h) unscharf</text>' +
+            '<rect x="410" y="176" width="161" height="34" rx="2" fill="#88743e" fill-opacity="0.16" stroke="#88743e" stroke-width="1.3" />' +
+            '<text x="490" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#88743e">Nächste Schicht</text>' +
+            '<rect x="579" y="176" width="161" height="34" rx="2" fill="#c06038" fill-opacity="0.18" stroke="#c06038" stroke-width="1.3" />' +
+            '<text x="659" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#c06038">Notfall-Dispatch!</text>'
+        }
+      ];
+
+      let lblStep = 0;
+      let lblReality = false;
+
+      const renderLblSvg = () => {
+        const d = lblSteps[lblStep];
+        if (lblTitle) lblTitle.textContent = d.title;
+        if (lblServicePill) lblServicePill.textContent = d.pill;
+        if (lblDiffPill) {
+          lblDiffPill.style.setProperty('--ml-c', d.accent);
+          lblDiffPill.innerHTML =
+            'Aufwand: <span class="ml-lbl-diff-bars" aria-hidden="true">' + d.diffBars + '</span> ' + d.diffLabel;
+        }
+        if (lblRealityBtn) {
+          lblRealityBtn.classList.toggle('active', lblReality);
+          lblRealityBtn.setAttribute('aria-pressed', lblReality ? 'true' : 'false');
+        }
+        if (lblFolderBody) {
+          lblFolderBody.classList.toggle('is-reality-on', lblReality);
+        }
+        if (lblTakeawayStrip) {
+          lblTakeawayStrip.innerHTML = '<span class="du-fleet-sample-text">' + d.takeaway + '</span>';
+          lblTakeawayStrip.style.setProperty('--ml-c', d.accent);
+        }
+        if (lblChallengeStrip) {
+          lblChallengeStrip.innerHTML = '<span class="du-fleet-sample-text">' + d.challenge + '</span>';
+        }
+        lblTabs.forEach((tab) => {
+          const act = Number(tab.dataset.mlLblStep) === lblStep;
+          tab.classList.toggle('is-active', act);
+          tab.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+
+        const boxBorder = lblReality ? '#b91c1c' : '#b91c1c';
+        const boxStatus = lblReality ? d.boxStatusReality : d.boxStatusIdeal;
+        const curveAfter575 = (lblReality && lblStep === 2)
+          ? '<path d="M 80,82 L 190,80 L 310,81 L 410,76 L 495,70 L 575,60" fill="none" stroke="#3d3d3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
+            '<path d="M 575,60 L 645,50 L 700,41 L 740,36" fill="none" stroke="#999999" stroke-width="2" stroke-dasharray="4,3" stroke-linecap="round" />' +
+            '<circle cx="575" cy="60" r="4.5" fill="#b91c1c" stroke="#fffbee" stroke-width="1.5" />'
+          : '<path d="M 80,82 L 190,80 L 310,81 L 410,76 L 495,70 L 570,61 L 645,50 L 700,41 L 740,36" fill="none" stroke="#3d3d3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
+            '<circle cx="740" cy="36" r="4.5" fill="#b91c1c" stroke="#fffbee" stroke-width="1.5" />';
+
+        lblSvg.innerHTML =
+          '<defs>' +
+          '  <marker id="ml-lbl-back-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">' +
+          '    <path d="M8,1 L1,4 L8,7 Z" fill="' + d.accent + '" />' +
+          '  </marker>' +
+          '</defs>' +
+          '<text x="12" y="54" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#595959">SIGNAL</text>' +
+          '<text x="12" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#777">FAN-017</text>' +
+          '<text x="12" y="136" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="' + d.accent + '">LABEL y(t)</text>' +
+          '<text x="12" y="197" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#3d3d3d">SERVICE</text>' +
+          '<rect x="520" y="18" width="220" height="74" fill="' + d.accent + '" fill-opacity="0.09" />' +
+          '<path d="M 734,28 Q 630,18 526,28" fill="none" stroke="' + d.accent + '" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#ml-lbl-back-arr)" />' +
+          '<text x="630" y="15" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="700" fill="' + d.accent + '">← Rückwärts ab F labeln = Vorlauf</text>' +
+          '<line x1="80" y1="22" x2="80" y2="92" stroke="#595959" stroke-opacity="0.25" />' +
+          '<line x1="245" y1="22" x2="245" y2="92" stroke="#595959" stroke-opacity="0.16" stroke-dasharray="3,3" />' +
+          '<line x1="410" y1="22" x2="410" y2="92" stroke="#595959" stroke-opacity="0.16" stroke-dasharray="3,3" />' +
+          '<line x1="575" y1="22" x2="575" y2="92" stroke="#595959" stroke-opacity="0.16" stroke-dasharray="3,3" />' +
+          '<line x1="740" y1="16" x2="740" y2="212" stroke="#b91c1c" stroke-width="2" />' +
+          curveAfter575 +
+          (lblReality ? d.tier1Reality : '') +
+          /* Always-visible Human Origin Callout Box right of Ausfall F (x=748..854) */
+          '<rect x="748" y="8" width="106" height="58" rx="2" fill="#fffbee" stroke="' + boxBorder + '" stroke-width="1.25" />' +
+          '<circle cx="762" cy="18" r="2.7" fill="none" stroke="#3d3d3d" stroke-width="1.2" />' +
+          '<path d="M 757,26 C 757,22.5 767,22.5 767,26" fill="none" stroke="#3d3d3d" stroke-width="1.2" stroke-linecap="round" />' +
+          '<text x="772" y="22.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700" fill="#3d3d3d">Mensch / Log</text>' +
+          '<line x1="754" y1="30" x2="848" y2="30" stroke="#595959" stroke-opacity="0.24" stroke-width="1" />' +
+          '<text x="801" y="43" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">Ausfall F (0h)</text>' +
+          '<text x="801" y="57" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#b91c1c">' + boxStatus + '</text>' +
+          '<line x1="80" y1="92" x2="740" y2="92" stroke="#595959" stroke-width="1.3" />' +
+          '<text x="80" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#595959">−12 h</text>' +
+          '<text x="245" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#595959">−9 h</text>' +
+          '<text x="410" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#595959">−6 h</text>' +
+          '<text x="520" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700" fill="' + d.accent + '">−4 h</text>' +
+          '<text x="575" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#595959">−3 h</text>' +
+          '<text x="740" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700" fill="#b91c1c">0 h (F)</text>' +
+          (lblReality ? d.tier2Reality : d.tier2Ideal) +
+          (lblReality ? d.tier3Reality : d.tier3Ideal);
+      };
+
+      const setLblStep = (next) => {
+        lblStep = Math.max(0, Math.min(lblSteps.length - 1, Number(next) || 0));
+        renderLblSvg();
+      };
+
+      lblTabs.forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setLblStep(tab.dataset.mlLblStep);
+        });
+      });
+
+      if (lblRealityBtn) {
+        lblRealityBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          lblReality = !lblReality;
+          renderLblSvg();
+        });
+      }
+
+      if (lblStageArea) {
+        lblStageArea.addEventListener('click', (e) => {
+          if (e.target.closest('#mlLblRealityBtn')) return;
+          setLblStep((lblStep + 1) % lblSteps.length);
+        });
+      }
+
+      const lblPanel = lblSvg.closest('.stage-step-panel');
+      if (lblPanel) {
+        lblPanel._revealCtrl = {
+          getStep: () => lblStep,
+          setStep: setLblStep,
+          max: lblSteps.length - 1,
+          advance: () => {
+            if (lblStep >= lblSteps.length - 1) return false;
+            setLblStep(lblStep + 1);
+            return true;
+          },
+          retreat: () => {
+            if (lblStep <= 0) return false;
+            setLblStep(lblStep - 1);
+            return true;
+          }
+        };
+      }
+
+      setLblStep(0);
+    }
+
+    // Slide 19: Synchronized Train/Test Split Matrix (Matches Slide 14 Spotlight)
+    const splitRandTime = document.getElementById('mlSplitRandTime');
+    const splitChronoTime = document.getElementById('mlSplitChronoTime');
+    const splitRandRes = document.getElementById('mlSplitRandRes');
+    const splitChronoRes = document.getElementById('mlSplitChronoRes');
+
+    if (splitRandTime && splitChronoTime && splitRandRes && splitChronoRes) {
+      const randAssignment = ['T', 'T', 'V', 'T', 'T', 'V', 'T', 'V', 'T', 'T', 'V', 'T', 'T', 'V', 'T', 'T'];
+      let rt = '<line x1="16" y1="62" x2="364" y2="62" stroke="rgba(89,89,89,0.25)" stroke-width="1" />';
+      randAssignment.forEach((kind, i) => {
+        const x = 18 + i * 21.5;
+        const col = kind === 'V' ? '#c06038' : '#3d6b99';
+        rt += '<rect x="' + x.toFixed(1) + '" y="68" width="18" height="24" rx="2" fill="' + col + '" />';
+        rt += '<text x="' + (x + 9).toFixed(1) + '" y="83" text-anchor="middle" fill="#fffbee" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">' + (kind === 'V' ? 'Te' : 'Tr') + '</text>';
+      });
+      // Leakage arcs showing future Test bleeding into past/neighbor Train Rolling Windows
+      rt += '<path d="M70,68 C70,38 49,38 49,68" fill="none" stroke="#c06038" stroke-width="1.6" stroke-dasharray="3 2" />';
+      rt += '<path d="M177,68 C177,32 146,32 146,68" fill="none" stroke="#c06038" stroke-width="1.6" stroke-dasharray="3 2" />';
+      rt += '<path d="M306,68 C306,36 276,36 276,68" fill="none" stroke="#c06038" stroke-width="1.6" stroke-dasharray="3 2" />';
+      rt += '<text x="190" y="24" text-anchor="middle" fill="#c06038" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Rolling Windows spicken in Test-Punkte!</text>';
+      rt += '<text x="190" y="124" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Zukunft &amp; Vergangenheit zufällig durchmischt</text>';
+      splitRandTime.innerHTML = rt;
+
+      let ct = '<line x1="16" y1="62" x2="364" y2="62" stroke="rgba(89,89,89,0.25)" stroke-width="1" />';
+      for (let i = 0; i < 16; i++) {
+        const x = 18 + i * 21.5;
+        if (i < 10) {
+          ct += '<rect x="' + x.toFixed(1) + '" y="68" width="18" height="24" rx="2" fill="#3d6b99" />';
+          ct += '<text x="' + (x + 9).toFixed(1) + '" y="83" text-anchor="middle" fill="#fffbee" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Tr</text>';
+        } else if (i < 12) {
+          ct += '<rect x="' + x.toFixed(1) + '" y="68" width="18" height="24" rx="2" fill="#fffbee" stroke="#88743e" stroke-width="1.3" stroke-dasharray="3 2" />';
+          ct += '<text x="' + (x + 9).toFixed(1) + '" y="83" text-anchor="middle" fill="#88743e" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700">Gap</text>';
+        } else {
+          ct += '<rect x="' + x.toFixed(1) + '" y="68" width="18" height="24" rx="2" fill="#2b6f6b" />';
+          ct += '<text x="' + (x + 9).toFixed(1) + '" y="83" text-anchor="middle" fill="#fffbee" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Te</text>';
+        }
+      }
+      ct += '<text x="115" y="42" text-anchor="middle" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Vergangenheit (Train)</text>';
+      ct += '<text x="255" y="42" text-anchor="middle" fill="#88743e" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Gap ≥ W</text>';
+      ct += '<text x="328" y="42" text-anchor="middle" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Zukunft</text>';
+      ct += '<text x="190" y="124" text-anchor="middle" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Pflicht in der Flotte: Trennung pro machine_id</text>';
+      splitChronoTime.innerHTML = ct;
+
+      const drawResBar = (svgEl, labPct, fldPct, badgeTxt, col, isBad) => {
+        let s = '';
+        s += '<text x="18" y="34" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">Labor F1</text>';
+        s += '<rect x="88" y="21" width="225" height="16" rx="2" fill="#f7f2e2" stroke="rgba(89,89,89,0.2)" />';
+        s += '<rect x="88" y="21" width="' + Math.round(2.25 * labPct) + '" height="16" rx="2" fill="' + (isBad ? '#c06038' : '#3d6b99') + '" />';
+        s += '<text x="322" y="34" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">0.' + labPct + '</text>';
+
+        s += '<text x="18" y="64" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">Feld F1</text>';
+        s += '<rect x="88" y="51" width="225" height="16" rx="2" fill="#f7f2e2" stroke="rgba(89,89,89,0.2)" />';
+        s += '<rect x="88" y="51" width="' + Math.round(2.25 * fldPct) + '" height="16" rx="2" fill="' + col + '" />';
+        s += '<text x="322" y="64" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">0.' + fldPct + '</text>';
+
+        s += '<rect x="52" y="80" width="276" height="22" rx="2" fill="#fffbee" stroke="' + col + '" stroke-width="1.2" />';
+        s += '<text x="190" y="95" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">' + badgeTxt + '</text>';
+        svgEl.innerHTML = s;
+      };
+
+      drawResBar(splitRandRes, 99, 61, '✕ Schein-Genauigkeit (−38 pp im Feld)', '#c06038', true);
+      drawResBar(splitChronoRes, 86, 85, '✓ Belastbare Flotten-Prognose', '#2b6f6b', false);
+
+      // Spotlight column interaction (matches Slide 14)
+      const splitPanel = splitRandTime.closest('.stage-step-panel');
+      const splitColEls = splitPanel ? Array.from(splitPanel.querySelectorAll('[data-ml-split-col]')) : [];
+      let focusedSplit = null;
+      const syncSplitFocus = () => {
+        splitColEls.forEach((el) => {
+          const match = focusedSplit === el.dataset.mlSplitCol;
+          el.classList.toggle('is-focused', Boolean(focusedSplit) && match);
+          el.classList.toggle('is-dimmed', Boolean(focusedSplit) && !match);
+          if (el.tagName === 'BUTTON') {
+            el.setAttribute('aria-pressed', match ? 'true' : 'false');
+          }
+        });
+      };
+      splitColEls.forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const col = el.dataset.mlSplitCol;
+          focusedSplit = focusedSplit === col ? null : col;
+          syncSplitFocus();
+        });
+      });
+      if (splitPanel) {
+        splitPanel.addEventListener('click', (e) => {
+          if (!e.target.closest('[data-ml-split-col]') && focusedSplit) {
+            focusedSplit = null;
+            syncSplitFocus();
+          }
+        });
+      }
+    }
+
+    // Slide 20: Single-Layer 5-Step Comparison Stage (Option B1 + Clicker Stepping)
+    const ensTitle = document.getElementById('mlEnsTitle');
+    const ensSvgSingle = document.getElementById('mlEnsSvgSingle');
+    const ensSvgBag = document.getElementById('mlEnsSvgBag');
+    const ensSvgBoost = document.getElementById('mlEnsSvgBoost');
+    const ensTakeawayStrip = document.getElementById('mlEnsTakeawayStrip');
+    const ensStepPills = Array.from(document.querySelectorAll('[data-ml-ens-step]'));
+    const ensStageArea = document.getElementById('mlEnsStageArea');
+
+    if (ensSvgSingle && ensSvgBag && ensSvgBoost) {
+      const treeBadgeMarkup = (cx, cy, r, accentCol) => {
+        const y0 = cy - r * 0.46;
+        const y1 = cy - r * 0.02;
+        const y2 = cy + r * 0.48;
+        const dx1 = r * 0.34;
+        const dx2 = r * 0.19;
+        const nodeR = Math.max(1.4, r * 0.095);
+        return (
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#f7f2e2" stroke="rgba(89,89,89,0.34)" stroke-width="1.2" />' +
+          '<line x1="' + cx + '" y1="' + y0.toFixed(1) + '" x2="' + (cx - dx1).toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.3" />' +
+          '<line x1="' + cx + '" y1="' + y0.toFixed(1) + '" x2="' + (cx + dx1).toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.3" />' +
+          '<line x1="' + (cx - dx1).toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + (cx - dx1 - dx2).toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.2" />' +
+          '<line x1="' + (cx - dx1).toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + (cx - dx1 + dx2).toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.2" />' +
+          '<line x1="' + (cx + dx1).toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + (cx + dx1 - dx2).toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.2" />' +
+          '<line x1="' + (cx + dx1).toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + (cx + dx1 + dx2).toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.2" />' +
+          '<circle cx="' + cx + '" cy="' + y0.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx - dx1).toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx + dx1).toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx - dx1 - dx2).toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx - dx1 + dx2).toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx + dx1 - dx2).toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx + dx1 + dx2).toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />'
+        );
+      };
+
+      const dataCircleMarkup = (cx, cy, r, mode) => {
+        const pts = [
+          [-0.48, -0.45], [-0.10, -0.58], [0.35, -0.48], [0.58, -0.14],
+          [-0.56, 0.02], [-0.22, -0.18], [0.16, -0.10], [0.44, 0.24],
+          [-0.44, 0.42], [-0.08, 0.22], [0.24, 0.50], [-0.14, 0.58],
+          [0.02, -0.34], [-0.34, 0.18], [0.46, -0.26], [0.18, 0.16]
+        ];
+        const bagPicks = new Set([1, 4, 6, 8, 10, 13, 14]);
+        const boostHeavy = new Set([2, 5, 9, 14]);
+        const boostMed = new Set([0, 4, 8, 11]);
+
+        let out = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fffbee" stroke="#3d3d3d" stroke-width="1.35" />';
+        pts.forEach(([ox, oy], idx) => {
+          const px = cx + ox * r;
+          const py = cy + oy * r;
+          let dotR = r * 0.072;
+          let col = '#595959';
+          if (mode === 'bagging') {
+            if (bagPicks.has(idx)) { col = '#3d6b99'; dotR = r * 0.088; }
+            else { col = '#b5afa1'; dotR = r * 0.058; }
+          } else if (mode === 'boosting') {
+            if (boostHeavy.has(idx)) { col = '#c06038'; dotR = r * 0.148; }
+            else if (boostMed.has(idx)) { col = '#3d3d3d'; dotR = r * 0.095; }
+            else { col = '#9c9689'; dotR = r * 0.045; }
+          }
+          out += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + dotR.toFixed(1) + '" fill="' + col + '" />';
+        });
+        return out;
+      };
+
+      const arrowMarkup = (x1, y1, x2, y2, col) => {
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        const head = 6.2;
+        const p1x = x2 - head * Math.cos(ang - 0.42);
+        const p1y = y2 - head * Math.sin(ang - 0.42);
+        const p2x = x2 - head * Math.cos(ang + 0.42);
+        const p2y = y2 - head * Math.sin(ang + 0.42);
+        return (
+          '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="1.35" />' +
+          '<polygon points="' + x2 + ',' + y2 + ' ' + p1x.toFixed(1) + ',' + p1y.toFixed(1) + ' ' + p2x.toFixed(1) + ',' + p2y.toFixed(1) + '" fill="' + col + '" />'
+        );
+      };
+
+      const renderPhaseSvg = (phase, method) => {
+        const cols = { single: '#88743e', bagging: '#3d6b99', boosting: '#c06038' };
+        const col = cols[method];
+
+        if (phase === 0) {
+          if (method === 'single') {
+            return treeBadgeMarkup(140, 74, 34, col) +
+              '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="11" font-weight="700">1 Learner</text>';
+          }
+          const coords = [
+            [62, 34], [114, 34], [166, 34], [218, 34],
+            [88, 68], [140, 68], [192, 68],
+            [62, 102], [114, 102], [166, 102], [218, 102]
+          ];
+          let h = '';
+          coords.forEach(([x, y]) => { h += treeBadgeMarkup(x, y, 16.5, col); });
+          h += '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="11" font-weight="700">N Learners</text>';
+          return h;
+        }
+
+        if (phase === 1) {
+          const cap = method === 'single'
+            ? 'Kompletter Datensatz'
+            : (method === 'bagging' ? 'Zufälliges Ziehen (Bootstrap)' : 'Gewichtete Daten (Fehler ↑)');
+          return dataCircleMarkup(140, 72, 43, method) +
+            '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700">' + cap + '</text>';
+        }
+
+        if (phase === 2) {
+          if (method === 'single') {
+            return dataCircleMarkup(78, 72, 26, 'single') +
+              arrowMarkup(111, 72, 168, 72, '#595959') +
+              treeBadgeMarkup(202, 72, 26, col) +
+              '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">1 Durchlauf</text>';
+          }
+          let h = '';
+          [24, 68, 116].forEach((y) => {
+            h += dataCircleMarkup(82, y, 16.5, method);
+            h += arrowMarkup(104, y, 174, y, method === 'bagging' ? col : '#595959');
+            h += treeBadgeMarkup(198, y, 16.5, col);
+          });
+          if (method === 'boosting') {
+            h += arrowMarkup(181, 33, 101, 60, col);
+            h += arrowMarkup(181, 77, 101, 108, col);
+          }
+          h += '<circle cx="140" cy="87" r="1.4" fill="#8a867a" /><circle cx="140" cy="92" r="1.4" fill="#8a867a" /><circle cx="140" cy="97" r="1.4" fill="#8a867a" />';
+          h += '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">' + (method === 'bagging' ? 'parallel' : 'sequentiell') + '</text>';
+          return h;
+        }
+
+        if (phase === 3) {
+          if (method !== 'boosting') {
+            return dataCircleMarkup(76, 62, 24, method) +
+              arrowMarkup(106, 62, 170, 62, '#595959') +
+              '<text x="138" y="53" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="9" font-weight="700">train</text>' +
+              treeBadgeMarkup(200, 62, 24, col) +
+              '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">train &amp; keep</text>';
+          }
+          let h = '';
+          h += dataCircleMarkup(78, 34, 20, 'boosting');
+          h += arrowMarkup(104, 34, 170, 34, '#595959');
+          h += '<text x="137" y="26" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700">train</text>';
+          h += treeBadgeMarkup(198, 34, 20, col);
+          h += '<polygon points="150,70 182,86 150,102 118,86" fill="#fffbee" stroke="#3d3d3d" stroke-width="1.3" />';
+          h += '<text x="150" y="89" text-anchor="middle" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="9" font-weight="700">keep?</text>';
+          h += '<text x="112" y="80" text-anchor="end" fill="#c06038" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Ja</text>';
+          h += arrowMarkup(118, 86, 74, 114, col);
+          h += '<text x="72" y="126" text-anchor="middle" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="8">Gewicht wᵢ setzen</text>';
+          h += '<text x="72" y="137" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="8" font-weight="700">Daten-Gewichte ↑</text>';
+          h += '<text x="188" y="80" fill="#8a867a" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Nein</text>';
+          h += arrowMarkup(182, 86, 224, 86, '#8a867a');
+          h += '<text x="230" y="101" text-anchor="middle" fill="#8a867a" font-family="ui-monospace, monospace" font-size="8">verwerfen</text>';
+          h += '<text x="140" y="160" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">train &amp; evaluate</text>';
+          return h;
+        }
+
+        if (method === 'single') {
+          return treeBadgeMarkup(96, 68, 27, col) +
+            arrowMarkup(130, 68, 174, 68, '#595959') +
+            '<text x="192" y="75" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="21" font-weight="700">e</text>' +
+            '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700">Einzel-Schätzung (Single)</text>';
+        }
+        let h = '';
+        const tags = ['e₁', 'e₂', 'eₙ'];
+        [26, 68, 114].forEach((y, i) => {
+          h += treeBadgeMarkup(54, y, 16, col);
+          h += arrowMarkup(75, y, 112, y, col);
+          h += '<text x="122" y="' + (y + 4) + '" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="12" font-weight="700">' + tags[i] + '</text>';
+        });
+        h += '<circle cx="54" cy="87" r="1.4" fill="#8a867a" /><circle cx="54" cy="92" r="1.4" fill="#8a867a" /><circle cx="54" cy="97" r="1.4" fill="#8a867a" />';
+        h += '<rect x="154" y="40" width="114" height="58" rx="2" fill="#fffbee" stroke="' + col + '" stroke-width="1.25" />';
+        h += '<text x="211" y="57" text-anchor="middle" fill="#8a867a" font-family="ui-monospace, monospace" font-size="8.2" font-weight="700">' + (method === 'bagging' ? 'GLEICHE GEWICHTE' : 'MODELL-GEWICHTE wᵢ') + '</text>';
+        h += '<text x="211" y="80" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">' + (method === 'bagging' ? 'e = (1/N) Σ eᵢ' : 'e = Σ wᵢ · eᵢ') + '</text>';
+        h += '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700">' + (method === 'bagging' ? 'Einfacher Mittelwert (↓ Varianz)' : 'Gewichteter Mittelwert (↓ Bias)') + '</text>';
+        return h;
+      };
+
+      const phaseMeta = [
+        {
+          title: 'Single vs. Bagging vs. Boosting — 01 · Modelle',
+          note: 'Ein Single Tree bleibt ein einzelner Baum; Bagging und Boosting kombinieren N schwächere Bäume.'
+        },
+        {
+          title: 'Single vs. Bagging vs. Boosting — 02 · Daten',
+          note: 'Bagging zieht Bootstrap-Stichproben gleichmässig; Boosting hebt schwer klassifizierbare Fälle (Fehler ↑) hervor.'
+        },
+        {
+          title: 'Single vs. Bagging vs. Boosting — 03 · Training',
+          note: 'Bagging trainiert alle Bäume parallel und unabhängig; Boosting korrigiert sequentiell die Fehler des Vorgängers.'
+        },
+        {
+          title: 'Single vs. Bagging vs. Boosting — 04 · Bewerten',
+          note: 'Single & Bagging behalten jeden Baum direkt; Boosting bewertet Fehler, setzt Gewicht wᵢ und passt Daten-Gewichte an.'
+        },
+        {
+          title: 'Single vs. Bagging vs. Boosting — 05 · Vorhersage',
+          note: 'Bagging mittelt alle Stimmen gleich (↓ Varianz); Boosting gewichtet treffsichere Bäume stärker (↓ Bias).'
+        }
+      ];
+
+      let ensStep = 0;
+      const setEnsStep = (next) => {
+        ensStep = Math.max(0, Math.min(4, Number(next) || 0));
+        const m = phaseMeta[ensStep];
+        if (ensTitle) ensTitle.textContent = m.title;
+        ensStepPills.forEach((p) => {
+          const act = Number(p.dataset.mlEnsStep) === ensStep;
+          p.classList.toggle('is-active', act);
+          p.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+        if (ensTakeawayStrip) {
+          ensTakeawayStrip.innerHTML = '<span class="du-fleet-sample-text">' + m.note + '</span>';
+        }
+        ensSvgSingle.innerHTML = renderPhaseSvg(ensStep, 'single');
+        ensSvgBag.innerHTML = renderPhaseSvg(ensStep, 'bagging');
+        ensSvgBoost.innerHTML = renderPhaseSvg(ensStep, 'boosting');
+      };
+
+      ensStepPills.forEach((pill) => {
+        pill.addEventListener('click', () => setEnsStep(pill.dataset.mlEnsStep));
+      });
+      if (ensStageArea) {
+        ensStageArea.addEventListener('click', () => setEnsStep((ensStep + 1) % 5));
+      }
+
+      const ensPanel = ensSvgSingle.closest('.stage-step-panel');
+      if (ensPanel) {
+        ensPanel._revealCtrl = {
+          getStep: () => ensStep,
+          setStep: setEnsStep,
+          max: 4,
+          advance: () => {
+            if (ensStep >= 4) return false;
+            setEnsStep(ensStep + 1);
+            return true;
+          },
+          retreat: () => {
+            if (ensStep <= 0) return false;
+            setEnsStep(ensStep - 1);
+            return true;
+          }
+        };
+      }
+
+      setEnsStep(0);
+    }
+  }
+
   // Initial modular section setup, layout & render
   initSlideStepReveals();
   initBusinessCaseDilemma();
   initStakeholderSpider();
   initSection03Visuals();
+  initSection04Visuals();
   initSwissMapSpotlight();
   initServiceTiers();
   initModularSections();

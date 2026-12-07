@@ -120,19 +120,20 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 ## 11.55 – 12.40 | Block 4 – Data Preparation & Modeling (04 / Data Prep & Modeling)
 
 ### 17 · Time Windows — Rolling vs. Tumbling Windows (`time-windows`)
-- **Klick:** Im künftigen Widget Rolling vs. Tumbling animieren und zeigen, warum Streuungs- und Formmasse (*Range*, *Std Dev*, *Kurtosis*) mechanische Stösse besser erfassen als der blosse Mittelwert.
-- **Kernbotschaft:** Einzelne Messpunkte zeigen keine Dynamik; Zeitfenster und Lag-Features übersetzen Physik in ML-Merkmale.
+- **Klick:** Rechts über *Mean / Median*, *Range*, *Std Dev / Variance* und *Kurtosis / Skewness* fahren oder klicken; oben links zwischen `Rolling` (gleitend) und `Tumbling` (Block) umschalten und direkt in der SVG-Zeitreihe auf einen anderen Zeitabschnitt (`t₁–t₁₂`) klicken.
+- **Kernbotschaft:** Einzelne Messpunkte zeigen keine Dynamik. Im Stoss-Fenster `t₅–t₈` bleibt der Mittelwert (`0.24 g`) unter der `0.35 g`-Schwelle, während **Range (`0.53 g`)**, **Std Dev (`0.26 g`)** und **Kurtosis (`2.33 κ`)** den mechanischen Impuls klar sichtbar machen.
 
 ### 18 · Labeling — Labeling Strategy der Zielvariable (`labeling`)
-- **Klick:** Die vier Modi vergleichen: Binary (Vorwarnfenster X), Multiclass (Fehlerarten P1–P3), RUL (Restlebensdauer Y) und Time-Buckets (Z).
-- **Kernbotschaft:** Ein Label exakt im Moment des Ausfalls nützt der Serviceplanung nichts – das Vorwarnfenster muss zur Reaktionszeit des Serviceteams passen.
+- **Klick:** Die vier Folder-Tabs (`01 · Binary`, `02 · Multiclass`, `03 · RUL`, `04 · Time-Buckets`) schalten direkt zwischen den Zielvariablen um (`Klick` in die Grafik oder `→`/`←` im Presentation Mode schaltet `01 → 04`). Das **Aufwands-Meter** (`■□□□` → `■■■■`) zeigt die steigende Komplexität; **`⚠ Praxis-Realität: Mensch-Fehler`** blendet direkt auf der Zeitachse typische Fehleinträge aus dem Service-Log ein.
+- **Kernbotschaft:** Ein Label erst im Ausfallmoment (`0 h`, `✕ Zu spät!`) nützt dem Service nichts — und der Punkt **`F` stammt vom Menschen (`Mensch / Log`)**: *Binary* prüft das Vorlauf-Fenster (`4 h`), leidet aber bei `+2 h` ERP-Verzug; *Multiclass* liefert zwar das Ersatzteil, scheitert in der Praxis oft an «Sonstiges» oder falschen Fehlercodes (→ `2. Anfahrt!`); *RUL* benötigt echte Run-to-Failure-Läufe (präventive Wartung zensiert die Daten); *Time-Buckets* fangen `±1 h` Unschärfe deutlich robuster auf.
 
 ### 19 · Train/Test Split — Zeitreihen-Split & Data Leakage (`train-test-split`)
-- **Klick:** *Random Split* (Leakage-Warnung) gegen *Chronological Split + Purged Gap* umschalten.
-- **Kernbotschaft:** Zufälliges Mischen lässt Rolling-Window-Features aus der Zukunft in das Training leaken; ein chronologischer Split mit Sicherheitslücke ist ein zentrales CRISP-ML(Q)-Quality-Gate.
+- **Klick:** Eine der beiden Matrix-Spalten anklicken (`Random Split` vs. `Chronologisch + Gap`), um den Vergleich freizustellen.
+- **Kernbotschaft:** Zufälliges Mischen lässt überlappende Rolling-Windows aus der Zukunft in das Training spicken (`0.99` im Labor vs. Absturz auf `0.61` im Feld). Ein chronologischer Split mit **Purged Gap ≥ W** sowie sauberer Trennung nach `machine_id` bildet ein zentrales CRISP-ML(Q)-Quality-Gate.
 
 ### 20 · ML-Methoden — Überblick & Bagging vs. Boosting (`ml-methoden`)
-- **Klick:** Nach kurzem Überblick (*Supervised* vs. *Unsupervised*) im Trainer den Unterschied zwischen parallelem Bootstrap-Voting (*Random Forest / Bagging*, senkt Varianz) und sequentiellem Fehler-Nachlernen (*Gradient Boosting*, senkt Bias) Schritt für Schritt zeigen.
+- **Klick:** Im Presentation Mode baut `→` (oder ein Klick auf die 3-Spalten-Bühne / die oberen Schritt-Pills) den Vergleich auf einer Ebene durch **5 Schritte** auf: **01 · Modelle** (`1` vs. `N Learners`) → **02 · Daten** (voll vs. Bootstrap vs. Fehler-gewichtet) → **03 · Training** (1 Durchlauf vs. parallel vs. sequentiell) → **04 · Bewerten** (`train & keep` vs. `train & evaluate` mit `keep?`-Raute) → **05 · Vorhersage** (`e` vs. `(1/N) Σ eᵢ` vs. `Σ wᵢ · eᵢ`).
+- **Kernbotschaft:** Auf den *Unsupervised*-Pilot (Slide 15, ohne Labels) folgt auf der 100-Maschinen-Flotte *Supervised Learning* mit `F1–F4`-Labels: **Bagging (`Random Forest`)** mittelt parallele Bootstrap-Bäume gleichmässig (↓ Varianz), während **Boosting (`Gradient Boosting`)** schwer klassifizierbare Punkte höher gewichtet, jeden Baum bewertet und gewichtete Fehler sequentiell nachlernt (↓ Bias).
 
 ### Live-Lab — In-Browser Python Lab (Data Prep & Modeling)
 - **Klick:** Studierende führen die Python-Zellen direkt im Browser (`Pyodide`) aus (aktuell Live-`df`-Verifikation, im Ausbau auf 100-Maschinen-Flotte + `scikit-learn` Vergleich von Decision Tree, Random Forest und Gradient Boosting; Take-Home-Colab als Backup).
