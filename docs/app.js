@@ -4948,11 +4948,747 @@ def _execute_crisp_cell(code_str, rows_json):
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Section 04 Visuals: Time Windows, Labeling, Time-Series Split & ML Methods
+  // ---------------------------------------------------------------------------
+  function initSection04Visuals() {
+    // Slide 17: Time Windows & Statistical Features (12 points, W = 4)
+    const winSvg = document.getElementById('mlWinSvg');
+    const winCard = document.getElementById('mlWinCard');
+    const winTitle = document.getElementById('mlWinTitle');
+    const winStrip = document.getElementById('mlWinStrip');
+    const winModeBtns = document.querySelectorAll('[data-ml-win-mode]');
+    const featCards = document.querySelectorAll('[data-ml-feat]');
+    const valMeanEl = document.getElementById('mlValMean');
+    const valRangeEl = document.getElementById('mlValRange');
+    const valStdEl = document.getElementById('mlValStd');
+    const valKurtEl = document.getElementById('mlValKurt');
+
+    if (winSvg && featCards.length) {
+      const series = [0.08, 0.09, 0.11, 0.10, 0.09, 0.11, 0.62, 0.12, 0.14, 0.15, 0.46, 0.16];
+      const W = 4;
+      const winState = {
+        mode: 'rolling',
+        winIdx: 4, // default t5..t8 captures the 0.62 g Stoss (valid in both rolling & tumbling)
+        pinnedFeat: 'range',
+        hoverFeat: null
+      };
+
+      const featMeta = {
+        mean: { col: '#3d6b99', cssVar: 'var(--c-press)', label: 'Lage Ø' },
+        range: { col: '#2b6f6b', cssVar: 'var(--c-vib)', label: 'Hub Δ' },
+        std: { col: '#88743e', cssVar: 'var(--c-snd)', label: 'Streuung σ' },
+        kurt: { col: '#c06038', cssVar: 'var(--c-temp)', label: 'Form κ' }
+      };
+
+      const calcStats = (slice) => {
+        const n = slice.length;
+        const mean = slice.reduce((a, b) => a + b, 0) / n;
+        const min = Math.min(...slice);
+        const max = Math.max(...slice);
+        const range = max - min;
+        const m2 = slice.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / n;
+        const std = Math.sqrt(slice.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / (n - 1));
+        const m4 = slice.reduce((acc, v) => acc + Math.pow(v - mean, 4), 0) / n;
+        const kurt = m2 > 1e-9 ? m4 / (m2 * m2) : 1.0;
+        const maxIdx = slice.indexOf(max);
+        return { mean, min, max, range, std, kurt, maxIdx };
+      };
+
+      const drawWinSvg = (stats, activeFeat) => {
+        const x0 = 56;
+        const stepX = 38;
+        const yBase = 196;
+        const yTop = 36;
+        const yMax = 0.70;
+        const px = (i) => x0 + i * stepX;
+        const py = (v) => yBase - (v / yMax) * (yBase - yTop);
+        const meta = featMeta[activeFeat] || featMeta.range;
+
+        let h = '';
+        // Axes & threshold line
+        const yThresh = py(0.35).toFixed(1);
+        h += '<line x1="42" y1="' + yBase + '" x2="486" y2="' + yBase + '" stroke="rgba(89,89,89,0.35)" stroke-width="1" />';
+        h += '<line x1="42" y1="' + yThresh + '" x2="486" y2="' + yThresh + '" stroke="rgba(192,96,56,0.45)" stroke-width="1" stroke-dasharray="4 3" />';
+        h += '<text x="38" y="' + (Number(yThresh) + 3) + '" text-anchor="end" fill="#c06038" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">0.35</text>';
+        h += '<text x="38" y="' + (yBase + 3) + '" text-anchor="end" fill="#8a867a" font-family="ui-monospace, monospace" font-size="8.5">0.0</text>';
+
+        // Tumbling background blocks if tumbling mode
+        if (winState.mode === 'tumbling') {
+          [0, 4, 8].forEach((bStart, idx) => {
+            const bx = px(bStart) - 14;
+            const bw = (W - 1) * stepX + 28;
+            const active = winState.winIdx === bStart;
+            h += '<rect class="ml-win-hit" data-win-idx="' + bStart + '" x="' + bx + '" y="24" width="' + bw + '" height="174" rx="2" fill="' + (active ? '#f7f2e2' : 'transparent') + '" stroke="' + (active ? meta.col : 'rgba(89,89,89,0.22)') + '" stroke-width="' + (active ? '1.8' : '1') + '" stroke-dasharray="' + (active ? '' : '3 3') + '" style="cursor:pointer;" />';
+            h += '<text x="' + (bx + bw / 2) + '" y="20" text-anchor="middle" fill="' + (active ? meta.col : '#8a867a') + '" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Block ' + (idx + 1) + '</text>';
+          });
+        } else {
+          const wx = px(winState.winIdx) - 14;
+          const ww = (W - 1) * stepX + 28;
+          h += '<rect x="' + wx + '" y="24" width="' + ww + '" height="174" rx="2" fill="#f7f2e2" stroke="' + meta.col + '" stroke-width="1.8" />';
+          h += '<text x="' + (wx + ww / 2) + '" y="20" text-anchor="middle" fill="' + meta.col + '" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">W = 4 h (gleitend)</text>';
+        }
+
+        // Feature-specific overlay inside active window
+        const wx0 = px(winState.winIdx) - 10;
+        const wx1 = px(winState.winIdx + W - 1) + 10;
+        if (activeFeat === 'mean') {
+          const ym = py(stats.mean);
+          h += '<line x1="' + wx0 + '" y1="' + ym.toFixed(1) + '" x2="' + wx1 + '" y2="' + ym.toFixed(1) + '" stroke="#3d6b99" stroke-width="2.2" stroke-dasharray="5 3" />';
+          h += '<text x="' + (wx1 + 4) + '" y="' + (ym + 3).toFixed(1) + '" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Ø ' + stats.mean.toFixed(2) + ' g</text>';
+        } else if (activeFeat === 'range') {
+          const yHi = py(stats.max);
+          const yLo = py(stats.min);
+          const bx = wx1 + 4;
+          h += '<line x1="' + bx + '" y1="' + yHi.toFixed(1) + '" x2="' + bx + '" y2="' + yLo.toFixed(1) + '" stroke="#2b6f6b" stroke-width="2" />';
+          h += '<line x1="' + (bx - 4) + '" y1="' + yHi.toFixed(1) + '" x2="' + (bx + 4) + '" y2="' + yHi.toFixed(1) + '" stroke="#2b6f6b" stroke-width="1.6" />';
+          h += '<line x1="' + (bx - 4) + '" y1="' + yLo.toFixed(1) + '" x2="' + (bx + 4) + '" y2="' + yLo.toFixed(1) + '" stroke="#2b6f6b" stroke-width="1.6" />';
+          h += '<text x="' + (bx + 6) + '" y="' + ((yHi + yLo) / 2 + 3).toFixed(1) + '" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Δ ' + stats.range.toFixed(2) + ' g</text>';
+        } else if (activeFeat === 'std') {
+          const yTopBand = Math.max(26, py(stats.mean + stats.std));
+          const yBotBand = Math.min(yBase, py(Math.max(0, stats.mean - stats.std)));
+          h += '<rect x="' + wx0 + '" y="' + yTopBand.toFixed(1) + '" width="' + (wx1 - wx0) + '" height="' + (yBotBand - yTopBand).toFixed(1) + '" fill="#88743e" fill-opacity="0.14" />';
+          h += '<line x1="' + wx0 + '" y1="' + py(stats.mean).toFixed(1) + '" x2="' + wx1 + '" y2="' + py(stats.mean).toFixed(1) + '" stroke="#88743e" stroke-width="1.5" stroke-dasharray="3 2" />';
+          h += '<text x="' + (wx1 + 4) + '" y="' + (yTopBand + 10).toFixed(1) + '" fill="#88743e" font-family="ui-monospace, monospace" font-size="9" font-weight="700">±σ ' + stats.std.toFixed(2) + '</text>';
+        } else if (activeFeat === 'kurt') {
+          const pkIdx = winState.winIdx + stats.maxIdx;
+          const kx = px(pkIdx);
+          const ky = py(series[pkIdx]);
+          h += '<circle cx="' + kx + '" cy="' + ky.toFixed(1) + '" r="10" fill="none" stroke="#c06038" stroke-width="1.6" stroke-dasharray="3 2" />';
+          h += '<text x="' + (kx + 12) + '" y="' + (ky + 3).toFixed(1) + '" fill="#c06038" font-family="ui-monospace, monospace" font-size="9" font-weight="700">κ ' + stats.kurt.toFixed(1) + '</text>';
+        }
+
+        // Line & points
+        const poly = series.map((v, i) => px(i) + ',' + py(v).toFixed(1)).join(' ');
+        h += '<polyline points="' + poly + '" fill="none" stroke="#595959" stroke-width="1.8" stroke-linejoin="round" />';
+
+        series.forEach((v, i) => {
+          const inWin = i >= winState.winIdx && i < winState.winIdx + W;
+          const x = px(i);
+          const y = py(v);
+          const isShock = v >= 0.35;
+          const dotCol = inWin ? (isShock ? '#c06038' : meta.col) : '#8a867a';
+          const r = inWin ? (isShock ? 5 : 4.2) : 3;
+          const targetIdx = winState.mode === 'tumbling' ? Math.floor(i / W) * W : Math.min(series.length - W, i);
+          h += '<circle class="ml-win-hit" data-win-idx="' + targetIdx + '" cx="' + x + '" cy="' + y.toFixed(1) + '" r="' + r + '" fill="' + dotCol + '" stroke="#fffbee" stroke-width="1.2" style="cursor:pointer;" />';
+          h += '<text x="' + x + '" y="' + (yBase + 14) + '" text-anchor="middle" fill="' + (inWin ? '#3d3d3d' : '#8a867a') + '" font-family="ui-monospace, monospace" font-size="8.5" font-weight="' + (inWin ? '700' : '400') + '">t' + (i + 1) + '</text>';
+        });
+
+        // Bottom clickable window pills
+        const starts = winState.mode === 'tumbling' ? [0, 4, 8] : [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        if (winState.mode === 'rolling') {
+          for (let s = 0; s <= series.length - W; s++) {
+            const bx = 46 + s * 48;
+            const active = s === winState.winIdx;
+            h += '<g class="ml-win-hit" data-win-idx="' + s + '" style="cursor:pointer;">';
+            h += '<rect x="' + bx + '" y="226" width="44" height="22" rx="2" fill="' + (active ? meta.col : '#fffbee') + '" stroke="' + (active ? meta.col : 'rgba(89,89,89,0.28)') + '" />';
+            h += '<text x="' + (bx + 22) + '" y="241" text-anchor="middle" fill="' + (active ? '#fffbee' : '#595959') + '" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">t' + (s + 1) + '–t' + (s + W) + '</text>';
+            h += '</g>';
+          }
+        } else {
+          [0, 4, 8].forEach((s, bi) => {
+            const bx = 76 + bi * 124;
+            const active = s === winState.winIdx;
+            h += '<g class="ml-win-hit" data-win-idx="' + s + '" style="cursor:pointer;">';
+            h += '<rect x="' + bx + '" y="226" width="108" height="22" rx="2" fill="' + (active ? meta.col : '#fffbee') + '" stroke="' + (active ? meta.col : 'rgba(89,89,89,0.28)') + '" />';
+            h += '<text x="' + (bx + 54) + '" y="241" text-anchor="middle" fill="' + (active ? '#fffbee' : '#595959') + '" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Block ' + (bi + 1) + ' (t' + (s + 1) + '–t' + (s + W) + ')</text>';
+            h += '</g>';
+          });
+        }
+        winSvg.innerHTML = h;
+      };
+
+      const renderWinSlide = () => {
+        const activeFeat = winState.hoverFeat || winState.pinnedFeat;
+        const slice = series.slice(winState.winIdx, winState.winIdx + W);
+        const stats = calcStats(slice);
+        const meta = featMeta[activeFeat] || featMeta.range;
+
+        if (winCard) winCard.style.setProperty('--ml-c', meta.cssVar);
+        if (winTitle) {
+          winTitle.textContent = 'FAN-017 · Vibration [g] (t' + (winState.winIdx + 1) + '–t' + (winState.winIdx + W) + ')';
+        }
+        if (valMeanEl) valMeanEl.textContent = stats.mean.toFixed(2) + ' g';
+        if (valRangeEl) valRangeEl.textContent = stats.range.toFixed(2) + ' g';
+        if (valStdEl) valStdEl.textContent = stats.std.toFixed(2) + ' g';
+        if (valKurtEl) valKurtEl.textContent = stats.kurt.toFixed(2) + ' κ';
+
+        if (winStrip) {
+          const valsTxt = slice.map((v) => v.toFixed(2)).join(', ');
+          const hasShock = stats.max >= 0.35;
+          winStrip.innerHTML =
+            '<span class="du-fleet-origin-pill" style="color:' + meta.col + ';">' + meta.label + '</span>' +
+            '<span class="du-fleet-sample-text">[t' + (winState.winIdx + 1) + '..t' + (winState.winIdx + W) + '] = [' + valsTxt + '] g' + (hasShock ? ' · Stoss im Fenster' : ' · Ruhige Phase') + '</span>';
+        }
+
+        winModeBtns.forEach((b) => {
+          const act = b.dataset.mlWinMode === winState.mode;
+          b.classList.toggle('active', act);
+          b.setAttribute('aria-pressed', act ? 'true' : 'false');
+        });
+
+        featCards.forEach((c) => {
+          const fid = c.dataset.mlFeat;
+          c.classList.toggle('is-active', fid === activeFeat);
+          c.setAttribute('aria-pressed', fid === winState.pinnedFeat ? 'true' : 'false');
+        });
+
+        drawWinSvg(stats, activeFeat);
+      };
+
+      winModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          winState.mode = btn.dataset.mlWinMode;
+          if (winState.mode === 'tumbling') {
+            winState.winIdx = Math.round(winState.winIdx / W) * W;
+            if (winState.winIdx > 8) winState.winIdx = 8;
+          }
+          renderWinSlide();
+        });
+      });
+
+      winSvg.addEventListener('click', (e) => {
+        const hit = e.target.closest('[data-win-idx]');
+        if (!hit) return;
+        winState.winIdx = Number(hit.dataset.winIdx);
+        renderWinSlide();
+      });
+
+      featCards.forEach((card) => {
+        const fid = card.dataset.mlFeat;
+        card.addEventListener('mouseenter', () => {
+          winState.hoverFeat = fid;
+          renderWinSlide();
+        });
+        card.addEventListener('mouseleave', () => {
+          winState.hoverFeat = null;
+          renderWinSlide();
+        });
+        card.addEventListener('click', () => {
+          winState.pinnedFeat = fid;
+          winState.hoverFeat = null;
+          renderWinSlide();
+        });
+      });
+
+      renderWinSlide();
+    }
+
+    // Slide 18: Labeling Strategy (4 Modes Interactive Hover/Click)
+    const lblSvg = document.getElementById('mlLblSvg');
+    const lblCard = document.getElementById('mlLblCard');
+    const lblTitle = document.getElementById('mlLblTitle');
+    const lblKicker = document.getElementById('mlLblKicker');
+    const lblStrip = document.getElementById('mlLblStrip');
+    const lblCards = document.querySelectorAll('[data-ml-lbl-mode]');
+
+    if (lblSvg && lblCards.length) {
+      const lblMeta = {
+        binary: {
+          title: 'Binary: Vorwarnfenster X = 4 h vor Ausfall',
+          kicker: 'KLASSIFIKATION · y ∈ {0, 1}',
+          col: '#c06038',
+          cssVar: 'var(--c-temp)',
+          service: 'Ticket 4 h vor Stillstand auslösen (Anfahrt + Disposition abdecken)'
+        },
+        multiclass: {
+          title: 'Multiclass: Fehlerklasse F1–F4 direkt mitlernen',
+          kicker: 'KLASSIFIKATION · y ∈ {OK, F1..F4}',
+          col: '#6b5b95',
+          cssVar: 'var(--c-mag)',
+          service: 'Techniker nimmt passendes Ersatzteil (Rotor / Filter / Motor) direkt mit'
+        },
+        rul: {
+          title: 'RUL Regression: Restlebensdauer in Stunden',
+          kicker: 'REGRESSION · y = RESTSTUNDEN',
+          col: '#2b6f6b',
+          cssVar: 'var(--c-vib)',
+          service: 'Kontinuierlicher Countdown erlaubt Bündelung mehrerer Einsätze pro Tour'
+        },
+        buckets: {
+          title: 'Time-Buckets: Dringlichkeits-Stufen planen',
+          kicker: 'DISPOSITION · {OK, PLAN, AKUT}',
+          col: '#3d6b99',
+          cssVar: 'var(--c-press)',
+          service: 'Unterscheidet planbare Wartung (3–6 h) von sofortigem Eingriff (0–3 h)'
+        }
+      };
+
+      const vibTrend = [0.07, 0.08, 0.08, 0.09, 0.10, 0.12, 0.15, 0.20, 0.27, 0.37, 0.50, 0.62];
+      const lblState = { pinned: 'binary', hover: null };
+
+      const drawLblSvg = (mode) => {
+        const meta = lblMeta[mode] || lblMeta.binary;
+        const x0 = 36;
+        const stepX = 35;
+        const px = (i) => x0 + i * stepX;
+        const py = (v) => 126 - (v / 0.70) * 96;
+
+        let h = '';
+        // Upper degradation curve
+        h += '<line x1="22" y1="126" x2="438" y2="126" stroke="rgba(89,89,89,0.28)" stroke-width="1" />';
+        h += '<line x1="22" y1="' + py(0.35).toFixed(1) + '" x2="438" y2="' + py(0.35).toFixed(1) + '" stroke="rgba(192,96,56,0.35)" stroke-width="1" stroke-dasharray="4 3" />';
+        const poly = vibTrend.map((v, i) => px(i) + ',' + py(v).toFixed(1)).join(' ');
+        h += '<polyline points="' + poly + '" fill="none" stroke="' + meta.col + '" stroke-width="2.2" stroke-linejoin="round" />';
+        vibTrend.forEach((v, i) => {
+          const isFail = i === 11;
+          h += '<circle cx="' + px(i) + '" cy="' + py(v).toFixed(1) + '" r="' + (isFail ? 5.5 : 3.2) + '" fill="' + (isFail ? '#3d3d3d' : meta.col) + '" stroke="#fffbee" stroke-width="1.2" />';
+        });
+        h += '<text x="' + px(11) + '" y="18" text-anchor="middle" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Ausfall F (0h)</text>';
+        h += '<line x1="' + px(11) + '" y1="22" x2="' + px(11) + '" y2="188" stroke="#3d3d3d" stroke-width="1.2" stroke-dasharray="3 2" />';
+
+        // Service lead-time bracket
+        let brStart = 7;
+        let brTxt = 'Vorwarnfenster X = 4 h';
+        if (mode === 'multiclass') { brStart = 7; brTxt = 'Diagnose-Fenster F1 (Unwucht)'; }
+        if (mode === 'rul') { brStart = 3; brTxt = 'RUL-Countdown Y = 8 h → 0 h'; }
+        if (mode === 'buckets') { brStart = 5; brTxt = 'Stufen: Plan (3–6 h) · Akut (0–3 h)'; }
+
+        const bx1 = px(brStart) - 14;
+        const bx2 = px(10) + 14;
+        h += '<path d="M' + bx1 + ',146 L' + bx1 + ',138 L' + bx2 + ',138 L' + bx2 + ',146" fill="none" stroke="' + meta.col + '" stroke-width="1.5" />';
+        h += '<text x="' + ((bx1 + bx2) / 2) + '" y="133" text-anchor="middle" fill="' + meta.col + '" font-family="ui-monospace, monospace" font-size="9" font-weight="700">' + brTxt + '</text>';
+
+        // 12 hourly y(t) blocks
+        for (let i = 0; i < 12; i++) {
+          const rx = px(i) - 14;
+          const ry = 152;
+          let fill = '#f7f2e2';
+          let stroke = 'rgba(89,89,89,0.28)';
+          let txt = '0';
+          let txtCol = '#8a867a';
+
+          if (i === 11) {
+            fill = '#3d3d3d';
+            stroke = '#3d3d3d';
+            txt = 'F';
+            txtCol = '#fffbee';
+          } else if (mode === 'binary') {
+            if (i >= 7) { fill = '#c06038'; stroke = '#c06038'; txt = '1'; txtCol = '#fffbee'; }
+          } else if (mode === 'multiclass') {
+            if (i >= 7) { fill = '#6b5b95'; stroke = '#6b5b95'; txt = 'F1'; txtCol = '#fffbee'; }
+            else { txt = 'OK'; }
+          } else if (mode === 'rul') {
+            const rem = 11 - i;
+            if (rem <= 8) {
+              const barH = Math.max(4, Math.round((rem / 8) * 26));
+              h += '<rect x="' + rx + '" y="' + ry + '" width="28" height="28" rx="2" fill="#fffbee" stroke="#2b6f6b" stroke-width="1.1" />';
+              h += '<rect x="' + (rx + 2) + '" y="' + (ry + 26 - barH + 1) + '" width="24" height="' + barH + '" rx="1" fill="#2b6f6b" fill-opacity="' + (0.28 + (1 - rem / 8) * 0.62).toFixed(2) + '" />';
+              h += '<text x="' + (rx + 14) + '" y="' + (ry + 17) + '" text-anchor="middle" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">' + rem + 'h</text>';
+              continue;
+            }
+            txt = '8h+';
+          } else if (mode === 'buckets') {
+            if (i >= 8) { fill = '#c06038'; stroke = '#c06038'; txt = 'AK'; txtCol = '#fffbee'; }
+            else if (i >= 5) { fill = '#3d6b99'; stroke = '#3d6b99'; txt = 'PL'; txtCol = '#fffbee'; }
+            else { txt = 'OK'; }
+          }
+
+          h += '<rect x="' + rx + '" y="' + ry + '" width="28" height="28" rx="2" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2" />';
+          h += '<text x="' + (rx + 14) + '" y="' + (ry + 17.5) + '" text-anchor="middle" fill="' + txtCol + '" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700">' + txt + '</text>';
+        }
+
+        // Hour ticks & legend
+        [0, 3, 7, 11].forEach((idx) => {
+          const hr = idx === 11 ? '0h' : '-' + (11 - idx) + 'h';
+          h += '<text x="' + px(idx) + '" y="198" text-anchor="middle" fill="#8a867a" font-family="ui-monospace, monospace" font-size="8.5">' + hr + '</text>';
+        });
+        const legends = {
+          binary: 'Ziel: 0 = Normalbetrieb · 1 = Positives Vorwarnfenster (4 h)',
+          multiclass: 'Ziel: OK vs. F1 (Unwucht) / F2 (Luftstau) / F3 / F4',
+          rul: 'Ziel: Stündlicher Restlebensdauer-Countdown bis zum Ausfall F',
+          buckets: 'Ziel: OK = Ruhig · PL = Planen (3–6 h) · AK = Sofort (0–3 h)'
+        };
+        h += '<text x="230" y="236" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="10" font-weight="700">' + legends[mode] + '</text>';
+        lblSvg.innerHTML = h;
+      };
+
+      const renderLblSlide = () => {
+        const active = lblState.hover || lblState.pinned;
+        const meta = lblMeta[active] || lblMeta.binary;
+        if (lblCard) lblCard.style.setProperty('--ml-c', meta.cssVar);
+        if (lblTitle) lblTitle.textContent = meta.title;
+        if (lblKicker) lblKicker.textContent = meta.kicker;
+        if (lblStrip) {
+          lblStrip.innerHTML =
+            '<span class="du-fleet-origin-pill" style="color:' + meta.col + ';">SERVICE</span>' +
+            '<span class="du-fleet-sample-text">' + meta.service + '</span>';
+        }
+        lblCards.forEach((c) => {
+          const m = c.dataset.mlLblMode;
+          c.classList.toggle('is-active', m === active);
+          c.setAttribute('aria-pressed', m === lblState.pinned ? 'true' : 'false');
+        });
+        drawLblSvg(active);
+      };
+
+      lblCards.forEach((card) => {
+        const m = card.dataset.mlLblMode;
+        card.addEventListener('mouseenter', () => {
+          lblState.hover = m;
+          renderLblSlide();
+        });
+        card.addEventListener('mouseleave', () => {
+          lblState.hover = null;
+          renderLblSlide();
+        });
+        card.addEventListener('click', () => {
+          lblState.pinned = m;
+          lblState.hover = null;
+          renderLblSlide();
+        });
+      });
+
+      renderLblSlide();
+    }
+
+    // Slide 19: Synchronized Train/Test Split Matrix (Matches Slide 14 Spotlight)
+    const splitRandTime = document.getElementById('mlSplitRandTime');
+    const splitChronoTime = document.getElementById('mlSplitChronoTime');
+    const splitRandRes = document.getElementById('mlSplitRandRes');
+    const splitChronoRes = document.getElementById('mlSplitChronoRes');
+
+    if (splitRandTime && splitChronoTime && splitRandRes && splitChronoRes) {
+      const randAssignment = ['T', 'T', 'V', 'T', 'T', 'V', 'T', 'V', 'T', 'T', 'V', 'T', 'T', 'V', 'T', 'T'];
+      let rt = '<line x1="16" y1="62" x2="364" y2="62" stroke="rgba(89,89,89,0.25)" stroke-width="1" />';
+      randAssignment.forEach((kind, i) => {
+        const x = 18 + i * 21.5;
+        const col = kind === 'V' ? '#c06038' : '#3d6b99';
+        rt += '<rect x="' + x.toFixed(1) + '" y="68" width="18" height="24" rx="2" fill="' + col + '" />';
+        rt += '<text x="' + (x + 9).toFixed(1) + '" y="83" text-anchor="middle" fill="#fffbee" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">' + (kind === 'V' ? 'Te' : 'Tr') + '</text>';
+      });
+      // Leakage arcs showing future Test bleeding into past/neighbor Train Rolling Windows
+      rt += '<path d="M70,68 C70,38 49,38 49,68" fill="none" stroke="#c06038" stroke-width="1.6" stroke-dasharray="3 2" />';
+      rt += '<path d="M177,68 C177,32 146,32 146,68" fill="none" stroke="#c06038" stroke-width="1.6" stroke-dasharray="3 2" />';
+      rt += '<path d="M306,68 C306,36 276,36 276,68" fill="none" stroke="#c06038" stroke-width="1.6" stroke-dasharray="3 2" />';
+      rt += '<text x="190" y="24" text-anchor="middle" fill="#c06038" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Rolling Windows spicken in Test-Punkte!</text>';
+      rt += '<text x="190" y="124" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Zukunft &amp; Vergangenheit zufällig durchmischt</text>';
+      splitRandTime.innerHTML = rt;
+
+      let ct = '<line x1="16" y1="62" x2="364" y2="62" stroke="rgba(89,89,89,0.25)" stroke-width="1" />';
+      for (let i = 0; i < 16; i++) {
+        const x = 18 + i * 21.5;
+        if (i < 10) {
+          ct += '<rect x="' + x.toFixed(1) + '" y="68" width="18" height="24" rx="2" fill="#3d6b99" />';
+          ct += '<text x="' + (x + 9).toFixed(1) + '" y="83" text-anchor="middle" fill="#fffbee" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Tr</text>';
+        } else if (i < 12) {
+          ct += '<rect x="' + x.toFixed(1) + '" y="68" width="18" height="24" rx="2" fill="#fffbee" stroke="#88743e" stroke-width="1.3" stroke-dasharray="3 2" />';
+          ct += '<text x="' + (x + 9).toFixed(1) + '" y="83" text-anchor="middle" fill="#88743e" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700">Gap</text>';
+        } else {
+          ct += '<rect x="' + x.toFixed(1) + '" y="68" width="18" height="24" rx="2" fill="#2b6f6b" />';
+          ct += '<text x="' + (x + 9).toFixed(1) + '" y="83" text-anchor="middle" fill="#fffbee" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Te</text>';
+        }
+      }
+      ct += '<text x="115" y="42" text-anchor="middle" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Vergangenheit (Train)</text>';
+      ct += '<text x="255" y="42" text-anchor="middle" fill="#88743e" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Gap ≥ W</text>';
+      ct += '<text x="328" y="42" text-anchor="middle" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Zukunft</text>';
+      ct += '<text x="190" y="124" text-anchor="middle" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="9" font-weight="700">Pflicht in der Flotte: Trennung pro machine_id</text>';
+      splitChronoTime.innerHTML = ct;
+
+      const drawResBar = (svgEl, labPct, fldPct, badgeTxt, col, isBad) => {
+        let s = '';
+        s += '<text x="18" y="34" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">Labor F1</text>';
+        s += '<rect x="88" y="21" width="225" height="16" rx="2" fill="#f7f2e2" stroke="rgba(89,89,89,0.2)" />';
+        s += '<rect x="88" y="21" width="' + Math.round(2.25 * labPct) + '" height="16" rx="2" fill="' + (isBad ? '#c06038' : '#3d6b99') + '" />';
+        s += '<text x="322" y="34" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">0.' + labPct + '</text>';
+
+        s += '<text x="18" y="64" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="10" font-weight="700">Feld F1</text>';
+        s += '<rect x="88" y="51" width="225" height="16" rx="2" fill="#f7f2e2" stroke="rgba(89,89,89,0.2)" />';
+        s += '<rect x="88" y="51" width="' + Math.round(2.25 * fldPct) + '" height="16" rx="2" fill="' + col + '" />';
+        s += '<text x="322" y="64" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">0.' + fldPct + '</text>';
+
+        s += '<rect x="52" y="80" width="276" height="22" rx="2" fill="#fffbee" stroke="' + col + '" stroke-width="1.2" />';
+        s += '<text x="190" y="95" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">' + badgeTxt + '</text>';
+        svgEl.innerHTML = s;
+      };
+
+      drawResBar(splitRandRes, 99, 61, '✕ Schein-Genauigkeit (−38 pp im Feld)', '#c06038', true);
+      drawResBar(splitChronoRes, 86, 85, '✓ Belastbare Flotten-Prognose', '#2b6f6b', false);
+
+      // Spotlight column interaction (matches Slide 14)
+      const splitPanel = splitRandTime.closest('.stage-step-panel');
+      const splitColEls = splitPanel ? Array.from(splitPanel.querySelectorAll('[data-ml-split-col]')) : [];
+      let focusedSplit = null;
+      const syncSplitFocus = () => {
+        splitColEls.forEach((el) => {
+          const match = focusedSplit === el.dataset.mlSplitCol;
+          el.classList.toggle('is-focused', Boolean(focusedSplit) && match);
+          el.classList.toggle('is-dimmed', Boolean(focusedSplit) && !match);
+          if (el.tagName === 'BUTTON') {
+            el.setAttribute('aria-pressed', match ? 'true' : 'false');
+          }
+        });
+      };
+      splitColEls.forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const col = el.dataset.mlSplitCol;
+          focusedSplit = focusedSplit === col ? null : col;
+          syncSplitFocus();
+        });
+      });
+      if (splitPanel) {
+        splitPanel.addEventListener('click', (e) => {
+          if (!e.target.closest('[data-ml-split-col]') && focusedSplit) {
+            focusedSplit = null;
+            syncSplitFocus();
+          }
+        });
+      }
+    }
+
+    // Slide 20: Single-Layer 5-Step Comparison Stage (Option B1 + Clicker Stepping)
+    const ensTitle = document.getElementById('mlEnsTitle');
+    const ensSvgSingle = document.getElementById('mlEnsSvgSingle');
+    const ensSvgBag = document.getElementById('mlEnsSvgBag');
+    const ensSvgBoost = document.getElementById('mlEnsSvgBoost');
+    const ensTakeawayStrip = document.getElementById('mlEnsTakeawayStrip');
+    const ensStepPills = Array.from(document.querySelectorAll('[data-ml-ens-step]'));
+    const ensStageArea = document.getElementById('mlEnsStageArea');
+
+    if (ensSvgSingle && ensSvgBag && ensSvgBoost) {
+      const treeBadgeMarkup = (cx, cy, r, accentCol) => {
+        const y0 = cy - r * 0.46;
+        const y1 = cy - r * 0.02;
+        const y2 = cy + r * 0.48;
+        const dx1 = r * 0.34;
+        const dx2 = r * 0.19;
+        const nodeR = Math.max(1.4, r * 0.095);
+        return (
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#f7f2e2" stroke="rgba(89,89,89,0.34)" stroke-width="1.2" />' +
+          '<line x1="' + cx + '" y1="' + y0.toFixed(1) + '" x2="' + (cx - dx1).toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.3" />' +
+          '<line x1="' + cx + '" y1="' + y0.toFixed(1) + '" x2="' + (cx + dx1).toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.3" />' +
+          '<line x1="' + (cx - dx1).toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + (cx - dx1 - dx2).toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.2" />' +
+          '<line x1="' + (cx - dx1).toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + (cx - dx1 + dx2).toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.2" />' +
+          '<line x1="' + (cx + dx1).toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + (cx + dx1 - dx2).toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.2" />' +
+          '<line x1="' + (cx + dx1).toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + (cx + dx1 + dx2).toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + accentCol + '" stroke-width="1.2" />' +
+          '<circle cx="' + cx + '" cy="' + y0.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx - dx1).toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx + dx1).toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx - dx1 - dx2).toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx - dx1 + dx2).toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx + dx1 - dx2).toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />' +
+          '<circle cx="' + (cx + dx1 + dx2).toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="' + nodeR.toFixed(1) + '" fill="#3d3d3d" />'
+        );
+      };
+
+      const dataCircleMarkup = (cx, cy, r, mode) => {
+        const pts = [
+          [-0.48, -0.45], [-0.10, -0.58], [0.35, -0.48], [0.58, -0.14],
+          [-0.56, 0.02], [-0.22, -0.18], [0.16, -0.10], [0.44, 0.24],
+          [-0.44, 0.42], [-0.08, 0.22], [0.24, 0.50], [-0.14, 0.58],
+          [0.02, -0.34], [-0.34, 0.18], [0.46, -0.26], [0.18, 0.16]
+        ];
+        const bagPicks = new Set([1, 4, 6, 8, 10, 13, 14]);
+        const boostHeavy = new Set([2, 5, 9, 14]);
+        const boostMed = new Set([0, 4, 8, 11]);
+
+        let out = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fffbee" stroke="#3d3d3d" stroke-width="1.35" />';
+        pts.forEach(([ox, oy], idx) => {
+          const px = cx + ox * r;
+          const py = cy + oy * r;
+          let dotR = r * 0.072;
+          let col = '#595959';
+          if (mode === 'bagging') {
+            if (bagPicks.has(idx)) { col = '#3d6b99'; dotR = r * 0.088; }
+            else { col = '#b5afa1'; dotR = r * 0.058; }
+          } else if (mode === 'boosting') {
+            if (boostHeavy.has(idx)) { col = '#c06038'; dotR = r * 0.148; }
+            else if (boostMed.has(idx)) { col = '#3d3d3d'; dotR = r * 0.095; }
+            else { col = '#9c9689'; dotR = r * 0.045; }
+          }
+          out += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + dotR.toFixed(1) + '" fill="' + col + '" />';
+        });
+        return out;
+      };
+
+      const arrowMarkup = (x1, y1, x2, y2, col) => {
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        const head = 6.2;
+        const p1x = x2 - head * Math.cos(ang - 0.42);
+        const p1y = y2 - head * Math.sin(ang - 0.42);
+        const p2x = x2 - head * Math.cos(ang + 0.42);
+        const p2y = y2 - head * Math.sin(ang + 0.42);
+        return (
+          '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="1.35" />' +
+          '<polygon points="' + x2 + ',' + y2 + ' ' + p1x.toFixed(1) + ',' + p1y.toFixed(1) + ' ' + p2x.toFixed(1) + ',' + p2y.toFixed(1) + '" fill="' + col + '" />'
+        );
+      };
+
+      const renderPhaseSvg = (phase, method) => {
+        const cols = { single: '#88743e', bagging: '#3d6b99', boosting: '#c06038' };
+        const col = cols[method];
+
+        if (phase === 0) {
+          if (method === 'single') {
+            return treeBadgeMarkup(140, 74, 34, col) +
+              '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="11" font-weight="700">1 Learner</text>';
+          }
+          const coords = [
+            [62, 34], [114, 34], [166, 34], [218, 34],
+            [88, 68], [140, 68], [192, 68],
+            [62, 102], [114, 102], [166, 102], [218, 102]
+          ];
+          let h = '';
+          coords.forEach(([x, y]) => { h += treeBadgeMarkup(x, y, 16.5, col); });
+          h += '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="11" font-weight="700">N Learners</text>';
+          return h;
+        }
+
+        if (phase === 1) {
+          const cap = method === 'single'
+            ? 'Kompletter Datensatz'
+            : (method === 'bagging' ? 'Zufälliges Ziehen (Bootstrap)' : 'Gewichtete Daten (Fehler ↑)');
+          return dataCircleMarkup(140, 72, 43, method) +
+            '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700">' + cap + '</text>';
+        }
+
+        if (phase === 2) {
+          if (method === 'single') {
+            return dataCircleMarkup(78, 72, 26, 'single') +
+              arrowMarkup(111, 72, 168, 72, '#595959') +
+              treeBadgeMarkup(202, 72, 26, col) +
+              '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">1 Durchlauf</text>';
+          }
+          let h = '';
+          [24, 68, 116].forEach((y) => {
+            h += dataCircleMarkup(82, y, 16.5, method);
+            h += arrowMarkup(104, y, 174, y, method === 'bagging' ? col : '#595959');
+            h += treeBadgeMarkup(198, y, 16.5, col);
+          });
+          if (method === 'boosting') {
+            h += arrowMarkup(181, 33, 101, 60, col);
+            h += arrowMarkup(181, 77, 101, 108, col);
+          }
+          h += '<circle cx="140" cy="87" r="1.4" fill="#8a867a" /><circle cx="140" cy="92" r="1.4" fill="#8a867a" /><circle cx="140" cy="97" r="1.4" fill="#8a867a" />';
+          h += '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">' + (method === 'bagging' ? 'parallel' : 'sequentiell') + '</text>';
+          return h;
+        }
+
+        if (phase === 3) {
+          if (method !== 'boosting') {
+            return dataCircleMarkup(76, 62, 24, method) +
+              arrowMarkup(106, 62, 170, 62, '#595959') +
+              '<text x="138" y="53" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="9" font-weight="700">train</text>' +
+              treeBadgeMarkup(200, 62, 24, col) +
+              '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">train &amp; keep</text>';
+          }
+          let h = '';
+          h += dataCircleMarkup(78, 34, 20, 'boosting');
+          h += arrowMarkup(104, 34, 170, 34, '#595959');
+          h += '<text x="137" y="26" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700">train</text>';
+          h += treeBadgeMarkup(198, 34, 20, col);
+          h += '<polygon points="150,70 182,86 150,102 118,86" fill="#fffbee" stroke="#3d3d3d" stroke-width="1.3" />';
+          h += '<text x="150" y="89" text-anchor="middle" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="9" font-weight="700">keep?</text>';
+          h += '<text x="112" y="80" text-anchor="end" fill="#c06038" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Ja</text>';
+          h += arrowMarkup(118, 86, 74, 114, col);
+          h += '<text x="72" y="126" text-anchor="middle" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="8">Gewicht wᵢ setzen</text>';
+          h += '<text x="72" y="137" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="8" font-weight="700">Daten-Gewichte ↑</text>';
+          h += '<text x="188" y="80" fill="#8a867a" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">Nein</text>';
+          h += arrowMarkup(182, 86, 224, 86, '#8a867a');
+          h += '<text x="230" y="101" text-anchor="middle" fill="#8a867a" font-family="ui-monospace, monospace" font-size="8">verwerfen</text>';
+          h += '<text x="140" y="160" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">train &amp; evaluate</text>';
+          return h;
+        }
+
+        if (method === 'single') {
+          return treeBadgeMarkup(96, 68, 27, col) +
+            arrowMarkup(130, 68, 174, 68, '#595959') +
+            '<text x="192" y="75" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="21" font-weight="700">e</text>' +
+            '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700">Einzel-Schätzung (Single)</text>';
+        }
+        let h = '';
+        const tags = ['e₁', 'e₂', 'eₙ'];
+        [26, 68, 114].forEach((y, i) => {
+          h += treeBadgeMarkup(54, y, 16, col);
+          h += arrowMarkup(75, y, 112, y, col);
+          h += '<text x="122" y="' + (y + 4) + '" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="12" font-weight="700">' + tags[i] + '</text>';
+        });
+        h += '<circle cx="54" cy="87" r="1.4" fill="#8a867a" /><circle cx="54" cy="92" r="1.4" fill="#8a867a" /><circle cx="54" cy="97" r="1.4" fill="#8a867a" />';
+        h += '<rect x="154" y="40" width="114" height="58" rx="2" fill="#fffbee" stroke="' + col + '" stroke-width="1.25" />';
+        h += '<text x="211" y="57" text-anchor="middle" fill="#8a867a" font-family="ui-monospace, monospace" font-size="8.2" font-weight="700">' + (method === 'bagging' ? 'GLEICHE GEWICHTE' : 'MODELL-GEWICHTE wᵢ') + '</text>';
+        h += '<text x="211" y="80" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">' + (method === 'bagging' ? 'e = (1/N) Σ eᵢ' : 'e = Σ wᵢ · eᵢ') + '</text>';
+        h += '<text x="140" y="158" text-anchor="middle" fill="' + col + '" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700">' + (method === 'bagging' ? 'Einfacher Mittelwert (↓ Varianz)' : 'Gewichteter Mittelwert (↓ Bias)') + '</text>';
+        return h;
+      };
+
+      const phaseMeta = [
+        {
+          title: 'Single vs. Bagging vs. Boosting — 01 · Modelle',
+          note: 'Ein Single Tree bleibt ein einzelner Baum; Bagging und Boosting kombinieren N schwächere Bäume.'
+        },
+        {
+          title: 'Single vs. Bagging vs. Boosting — 02 · Daten',
+          note: 'Bagging zieht Bootstrap-Stichproben gleichmässig; Boosting hebt schwer klassifizierbare Fälle (Fehler ↑) hervor.'
+        },
+        {
+          title: 'Single vs. Bagging vs. Boosting — 03 · Training',
+          note: 'Bagging trainiert alle Bäume parallel und unabhängig; Boosting korrigiert sequentiell die Fehler des Vorgängers.'
+        },
+        {
+          title: 'Single vs. Bagging vs. Boosting — 04 · Bewerten',
+          note: 'Single & Bagging behalten jeden Baum direkt; Boosting bewertet Fehler, setzt Gewicht wᵢ und passt Daten-Gewichte an.'
+        },
+        {
+          title: 'Single vs. Bagging vs. Boosting — 05 · Vorhersage',
+          note: 'Bagging mittelt alle Stimmen gleich (↓ Varianz); Boosting gewichtet treffsichere Bäume stärker (↓ Bias).'
+        }
+      ];
+
+      let ensStep = 0;
+      const setEnsStep = (next) => {
+        ensStep = Math.max(0, Math.min(4, Number(next) || 0));
+        const m = phaseMeta[ensStep];
+        if (ensTitle) ensTitle.textContent = m.title;
+        ensStepPills.forEach((p) => {
+          const act = Number(p.dataset.mlEnsStep) === ensStep;
+          p.classList.toggle('is-active', act);
+          p.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+        if (ensTakeawayStrip) {
+          ensTakeawayStrip.innerHTML = '<span class="du-fleet-sample-text">' + m.note + '</span>';
+        }
+        ensSvgSingle.innerHTML = renderPhaseSvg(ensStep, 'single');
+        ensSvgBag.innerHTML = renderPhaseSvg(ensStep, 'bagging');
+        ensSvgBoost.innerHTML = renderPhaseSvg(ensStep, 'boosting');
+      };
+
+      ensStepPills.forEach((pill) => {
+        pill.addEventListener('click', () => setEnsStep(pill.dataset.mlEnsStep));
+      });
+      if (ensStageArea) {
+        ensStageArea.addEventListener('click', () => setEnsStep((ensStep + 1) % 5));
+      }
+
+      const ensPanel = ensSvgSingle.closest('.stage-step-panel');
+      if (ensPanel) {
+        ensPanel._revealCtrl = {
+          getStep: () => ensStep,
+          setStep: setEnsStep,
+          max: 4,
+          advance: () => {
+            if (ensStep >= 4) return false;
+            setEnsStep(ensStep + 1);
+            return true;
+          },
+          retreat: () => {
+            if (ensStep <= 0) return false;
+            setEnsStep(ensStep - 1);
+            return true;
+          }
+        };
+      }
+
+      setEnsStep(0);
+    }
+  }
+
   // Initial modular section setup, layout & render
   initSlideStepReveals();
   initBusinessCaseDilemma();
   initStakeholderSpider();
   initSection03Visuals();
+  initSection04Visuals();
   initSwissMapSpotlight();
   initServiceTiers();
   initModularSections();
