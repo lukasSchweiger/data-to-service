@@ -108,6 +108,9 @@ Never invent rounded gradient pills or ad-hoc button styles when an existing dec
 - **Interactive Diagnostic Sensor Fingerprint Row (e.g. Slide 15 `.du-sensor-card`):**
   - Structure each Arduino `.info-box` sensor card as a clickable `3`-zone horizontal CSS Grid (`minmax(158px, 1.15fr) minmax(108px, 0.95fr) minmax(118px, 0.9fr)`): sensor identity + unit, inline `.du-spark-svg` waveform (`viewBox="0 0 132 34"`), and `.du-z-col` (fault-mapping badges `.du-fault-pill` at rest; `|Z|` meter `.du-z-track` with dashed `3σ` marker at `60%` + timing/character badge `.du-z-tag` when hovered or pinned).
   - Pair with pulsing SVG target halos (`.du-hotspot`, `@keyframes duHotspotPulse`) on the physical hardware asset and hover-preview / click-to-pin linking.
+- **Interactive `10×10` Fleet Matrix & Origin-Grouped Schema Bars (Slide 16 `.du-fleet-grid`):**
+  - Left panel (`.info-box.du-fleet-wall-card`) renders an interactive `10×10` SVG asset grid (`#duFleetWallSvg`, `viewBox="0 0 440 278"`) where every cell displays a reusable `#duVentGlyph` ventilator symbol centered (calm/status fill) or left-aligned alongside a compact monospace state badge (`F`, `W`, `NaN`, `+3d`, `01`), plus an embedded `10⁶×` scale bar (`press` vs. `vib`) in `telemetry` mode and a read-only `.du-fleet-sample-strip` below showing one representative row.
+  - Right column (`.du-fleet-right`) groups the schema table buttons (`.info-box.du-fleet-tbl-btn`, `4 px` `--du-c` left accent strip, hover-preview + click-to-pin) under `.du-fleet-group-hdr` origin banners (`SENSORIK · AUTOMATISCH` vs. `MENSCH · MANUELL`), each displaying table name/count, concise schema columns (`.du-fleet-cols`), and a framed monospace `.du-fleet-role-pill`.
 - Verify every new or modified diagram visually in both Normal Mode and Presentation Mode (`P`) at `1280×800` and `1920×1080`.
 
 ---

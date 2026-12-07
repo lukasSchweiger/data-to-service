@@ -6872,142 +6872,170 @@ body.is-beamer-mode .wartung-pf-svg {
   transition: width 0.22s ease, background-color 0.22s ease;
 }
 
-/* --- Slide 15: Fleet Time Jump (+12 Months) --- */
-.du-fleet-layout {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.65rem, 1.25vw, 0.9rem);
-  flex: 1 1 auto;
-}
-
-.du-jump-strip {
-  border-left: 4px solid var(--c-vib);
-  padding: 0.58rem 0.95rem;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.05rem;
-}
-
-.du-jump-node {
-  display: flex;
-  flex-direction: column;
-  gap: 0.08rem;
-}
-
-.du-jump-badge {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--c-vib);
-}
-
-.du-jump-node strong {
-  font-size: clamp(0.92rem, 1.12vw, 1.04rem);
-  color: var(--text-strong);
-}
-
-.du-jump-arrow {
-  font-family: var(--font-mono);
-  font-size: clamp(0.78rem, 0.95vw, 0.88rem);
-  font-weight: 700;
-  color: var(--text-strong);
-  background: var(--bg-subtle);
-  border: 1px solid rgba(89, 89, 89, 0.28);
-  border-radius: 2px;
-  padding: 0.2rem 0.55rem;
-}
-
-.du-jump-note {
-  margin: 0;
-  flex: 1 1 220px;
-  font-size: clamp(0.82rem, 0.98vw, 0.92rem);
-  color: var(--text-muted);
-  line-height: 1.35;
-}
-
+/* --- Slide 16: Fleet Time Jump (+12 Months · 10x10 Matrix + Origin Schema) --- */
 .du-fleet-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(0.85rem, 1.6vw, 1.2rem);
   align-items: stretch;
   flex: 1 1 auto;
 }
 
-.du-schema-col,
-.du-traps-col {
+.du-fleet-wall-card {
+  border-left: 4px solid var(--du-c, var(--c-temp));
+  padding: 0.72rem 0.9rem;
   display: flex;
   flex-direction: column;
-  gap: 0.44rem;
+  justify-content: space-between;
+  gap: 0.42rem;
 }
 
-.du-table-card {
+.du-fleet-wall-head {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.14rem;
-  padding: 0.52rem 0.85rem;
-  flex: 1 1 auto;
-}
-
-.du-table-head {
-  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
-.du-table-head strong {
+.du-fleet-wall-head strong {
   font-size: clamp(0.9rem, 1.08vw, 1rem);
   color: var(--text-strong);
 }
 
-.du-table-meta {
+.du-fleet-wall-svg {
+  width: 100%;
+  height: auto;
+  max-height: 305px;
+  display: block;
+}
+
+.du-fleet-sample-strip {
+  background: var(--bg-subtle);
+  border: 1px solid rgba(89, 89, 89, 0.24);
+  border-radius: 2px;
+  padding: 0.36rem 0.62rem;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
+  color: var(--text-strong);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.du-fleet-sample-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.du-fleet-origin-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
   font-weight: 700;
-  color: var(--du-c, var(--c-vib));
+  padding: 0.08rem 0.36rem;
+  border-radius: 2px;
+  border: 1px solid currentColor;
+  background: var(--bg);
+  flex: 0 0 auto;
 }
 
-.du-table-card small {
-  font-size: clamp(0.79rem, 0.92vw, 0.86rem);
-  color: var(--text-muted);
-  line-height: 1.3;
-}
-
-.du-trap-card {
+.du-fleet-right {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  border-left: 4px solid var(--du-c, var(--c-vib));
-  padding: 0.66rem 0.92rem;
-  gap: 0.2rem;
-  flex: 1 1 auto;
+  justify-content: space-between;
+  gap: 0.52rem;
 }
 
-.du-trap-kicker {
+.du-fleet-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.du-fleet-group-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.28rem 0.55rem;
+  background: var(--bg-subtle);
+  border: 1px solid rgba(89, 89, 89, 0.2);
+  border-radius: 2px;
+}
+
+.du-fleet-hdr-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.73rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--du-c, var(--c-vib));
+  letter-spacing: 0.05em;
 }
 
-.du-trap-card strong {
-  font-size: clamp(0.92rem, 1.12vw, 1.02rem);
+.du-fleet-hdr-icon {
+  width: 22px;
+  height: 18px;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.du-fleet-tbl-btn {
+  border-left: 4px solid var(--du-c, var(--c-vib));
+  padding: 0.44rem 0.72rem;
+  display: grid;
+  grid-template-columns: minmax(142px, auto) minmax(0, 1fr) 86px;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+}
+
+.du-fleet-tbl-btn:hover,
+.du-fleet-tbl-btn.is-active {
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+  border-left-color: var(--du-c, var(--c-vib));
+}
+
+.du-fleet-tbl-name strong {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
   color: var(--text-strong);
-  line-height: 1.25;
+  display: block;
 }
 
-.du-trap-card p {
-  margin: 0;
-  font-size: clamp(0.82rem, 0.96vw, 0.91rem);
+.du-fleet-tbl-name small {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
   color: var(--text-muted);
-  line-height: 1.38;
+  white-space: nowrap;
+}
+
+.du-fleet-cols {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.du-fleet-role-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.12rem 0.34rem;
+  border-radius: 2px;
+  border: 1px solid currentColor;
+  background: var(--bg);
+  white-space: nowrap;
 }
 
 /* Beamer Mode Refinements for Section 03 */
@@ -7068,8 +7096,12 @@ body.is-beamer-mode .du-sensor-card {
   padding: 0.62rem 0.95rem;
 }
 
-body.is-beamer-mode .du-table-card {
-  padding: 0.62rem 0.92rem;
+body.is-beamer-mode .du-fleet-wall-svg {
+  max-height: clamp(300px, 56vh, 580px);
+}
+
+body.is-beamer-mode .du-fleet-tbl-btn {
+  padding: 0.56rem 0.85rem;
 }
 
 @media (max-width: 860px) {
@@ -7077,6 +7109,14 @@ body.is-beamer-mode .du-table-card {
   .du-pilot-grid,
   .du-fleet-grid {
     grid-template-columns: 1fr;
+  }
+
+  .du-fleet-tbl-btn {
+    grid-template-columns: 1fr auto;
+  }
+
+  .du-fleet-cols {
+    grid-column: 1 / -1;
   }
 
   .du-sensor-card {

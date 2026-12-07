@@ -4718,6 +4718,234 @@ def _execute_crisp_cell(code_str, rows_json):
 
       applyPilotView();
     }
+
+    // Slide 16: Table-Driven 10x10 Fleet Wall + Origin Schema
+    const fleetWallCard = document.getElementById('duFleetWallCard');
+    const fleetWallTitle = document.getElementById('duFleetWallTitle');
+    const fleetWallKicker = document.getElementById('duFleetWallKicker');
+    const fleetWallSvg = document.getElementById('duFleetWallSvg');
+    const fleetSampleStrip = document.getElementById('duFleetSampleStrip');
+    const fleetTblBtns = document.querySelectorAll('[data-du-fleet-tbl]');
+
+    if (fleetWallSvg && fleetTblBtns.length) {
+      const fleetTableMeta = {
+        failures: {
+          origin: 'MENSCH',
+          originCol: '#c06038',
+          cssVar: 'var(--c-temp)',
+          title: 'failures.csv: 99.7 % Normal · nur 0.3 % Ausfälle',
+          kicker: 'MENSCH · LABELS',
+          sample: 'failures.csv → FAN-017 | 09:00 | failure_type = F1 (Unwucht)'
+        },
+        telemetry: {
+          origin: 'SENSORIK',
+          originCol: '#2b6f6b',
+          cssVar: 'var(--c-vib)',
+          title: 'telemetry.csv: 100× Sensordaten · 10⁶× Skalenfaktor & NaN',
+          kicker: 'SENSORIK · FEATURES',
+          sample: 'telemetry.csv → FAN-017 | 09:00 | 0.0048 g | 956.2 hPa | 44.5 µT | 26.9 °C'
+        },
+        errors: {
+          origin: 'SENSORIK',
+          originCol: '#2b6f6b',
+          cssVar: 'var(--c-press)',
+          title: 'errors.csv: Automatische Warnungen (Warnung ≠ Ausfall)',
+          kicker: 'SENSORIK · EVENTS',
+          sample: 'errors.csv → FAN-017 | 07:42 | E_VIB_WARN (Schwellwert überschritten)'
+        },
+        maintenance: {
+          origin: 'MENSCH',
+          originCol: '#c06038',
+          cssVar: 'var(--c-snd)',
+          title: 'maintenance.csv: Wartungs-Logs oft Tage verspätet erfasst',
+          kicker: 'MENSCH · LOGBUCH',
+          sample: 'maintenance.csv → FAN-017 | 15.11. (+3d nach Einsatz) | Lager-Tausch (reaktiv)'
+        },
+        machines: {
+          origin: 'MENSCH',
+          originCol: '#c06038',
+          cssVar: 'var(--c-mag)',
+          title: 'machines.csv: 100 Geräte in 3 Hallenzonen (Kontext)',
+          kicker: 'MENSCH · STAMMDATEN',
+          sample: 'machines.csv → FAN-017 | FT-532-PRO | 28 Monate | Produktion Süd (staubig)'
+        }
+      };
+
+      const failCells = [17, 54, 82];
+      const warnCells = [4, 12, 21, 27, 33, 39, 41, 48, 58, 63, 68, 72, 76, 85, 88, 95];
+      const gapCells = [6, 15, 22, 29, 36, 44, 53, 61, 67, 79, 84, 91, 96, 8];
+      const delayCells = [11, 19, 25, 34, 46, 57, 65, 74, 83, 89, 93, 99, 14, 51];
+
+      const drawFleetWallSvg = (svgEl, mode) => {
+        let h = '<defs><symbol id="duVentGlyph" viewBox="0 0 24 24">'
+          + '<circle cx="12" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8" />'
+          + '<circle cx="12" cy="10" r="1.9" fill="currentColor" />'
+          + '<path d="M12,8.1 C9.6,3.6 14.4,3.6 12,8.1 Z" fill="currentColor" />'
+          + '<path d="M12,8.1 C9.6,3.6 14.4,3.6 12,8.1 Z" fill="currentColor" transform="rotate(120 12 10)" />'
+          + '<path d="M12,8.1 C9.6,3.6 14.4,3.6 12,8.1 Z" fill="currentColor" transform="rotate(240 12 10)" />'
+          + '<line x1="12" y1="17.5" x2="12" y2="21.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />'
+          + '<line x1="7.2" y1="21.5" x2="16.8" y2="21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />'
+          + '</symbol></defs>';
+
+        const cols = 10;
+        const x0 = 10;
+        const y0 = 8;
+        const cellW = 38;
+        const cellH = mode === 'telemetry' ? 17.5 : 21;
+        const gapX = 4.5;
+        const gapY = mode === 'telemetry' ? 3.4 : 3.8;
+
+        for (let i = 0; i < 100; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const x = x0 + c * (cellW + gapX);
+          const y = y0 + r * (cellH + gapY);
+
+          let fill = '#f7f2e2';
+          let stroke = 'rgba(89,89,89,0.22)';
+          let dash = '';
+          let text = '';
+          let txtCol = '#8a867a';
+
+          if (mode === 'failures') {
+            if (failCells.includes(i)) {
+              fill = '#c06038';
+              stroke = '#c06038';
+              text = 'F';
+              txtCol = '#fffbee';
+            } else if (warnCells.slice(0, 10).includes(i)) {
+              fill = '#fffbee';
+              stroke = '#3d6b99';
+              text = 'W';
+              txtCol = '#3d6b99';
+            }
+          } else if (mode === 'telemetry') {
+            if (gapCells.includes(i)) {
+              fill = '#fffbee';
+              stroke = '#c06038';
+              dash = ' stroke-dasharray="3 2"';
+              text = 'NaN';
+              txtCol = '#c06038';
+            } else {
+              fill = '#fffbee';
+              stroke = '#2b6f6b';
+            }
+          } else if (mode === 'errors') {
+            if (warnCells.includes(i)) {
+              fill = '#3d6b99';
+              stroke = '#3d6b99';
+              text = 'W';
+              txtCol = '#fffbee';
+            } else if (failCells.includes(i)) {
+              fill = '#fffbee';
+              stroke = '#c06038';
+              text = 'F';
+              txtCol = '#c06038';
+            }
+          } else if (mode === 'maintenance') {
+            if (delayCells.includes(i)) {
+              fill = '#88743e';
+              stroke = '#88743e';
+              text = '+3d';
+              txtCol = '#fffbee';
+            }
+          } else if (mode === 'machines') {
+            if (i === 0) {
+              fill = '#2b6f6b';
+              stroke = '#2b6f6b';
+              text = '01';
+              txtCol = '#fffbee';
+            } else if (r < 4) {
+              fill = '#fffbee';
+              stroke = '#c06038';
+            } else if (r < 7) {
+              fill = '#fffbee';
+              stroke = '#6b5b95';
+            } else {
+              fill = '#fffbee';
+              stroke = '#3d6b99';
+            }
+          }
+
+          h += '<rect x="' + x + '" y="' + y + '" width="' + cellW + '" height="' + cellH + '" rx="2" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"' + dash + ' />';
+          const glyphCol = text ? txtCol : (stroke.startsWith('#') ? stroke : '#8f8878');
+          if (text) {
+            const gSize = mode === 'telemetry' ? 11.5 : 13;
+            const gx = x + 2.5;
+            const gy = y + (cellH - gSize) / 2;
+            const fs = text.length >= 3 ? (mode === 'telemetry' ? '7.2' : '7.5') : '8.5';
+            const ty = y + cellH / 2 + 3;
+            h += '<use href="#duVentGlyph" x="' + gx + '" y="' + gy + '" width="' + gSize + '" height="' + gSize + '" style="color:' + glyphCol + ';" />';
+            h += '<text x="' + (x + cellW - 3) + '" y="' + ty + '" text-anchor="end" fill="' + txtCol + '" font-family="ui-monospace, monospace" font-size="' + fs + '" font-weight="700">' + text + '</text>';
+          } else {
+            const gSize = mode === 'telemetry' ? 14 : 16;
+            const gx = x + (cellW - gSize) / 2;
+            const gy = y + (cellH - gSize) / 2;
+            h += '<use href="#duVentGlyph" x="' + gx + '" y="' + gy + '" width="' + gSize + '" height="' + gSize + '" style="color:' + glyphCol + ';" />';
+          }
+        }
+
+        if (mode === 'telemetry') {
+          const barY = 220;
+          h += '<rect x="10" y="' + barY + '" width="420" height="46" rx="2" fill="#f7f2e2" stroke="rgba(89,89,89,0.22)" />';
+          h += '<text x="22" y="' + (barY + 17) + '" fill="#3d6b99" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">press: 950 hPa</text>';
+          h += '<rect x="120" y="' + (barY + 8) + '" width="180" height="10" rx="1.5" fill="#3d6b99" />';
+          h += '<text x="22" y="' + (barY + 35) + '" fill="#2b6f6b" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">vib: 0.0006 g</text>';
+          h += '<rect x="120" y="' + (barY + 26) + '" width="3" height="10" rx="1" fill="#2b6f6b" />';
+          h += '<text x="312" y="' + (barY + 27) + '" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">10⁶× → Z-Norm!</text>';
+        } else {
+          const legends = {
+            failures: '87 OK · 10 Warnung · 3 Ausfälle (F)',
+            errors: '16× Warn-Events (W) vs. 3× echte Ausfälle (F)',
+            maintenance: '14× erst Tage später im ERP erfasst (+3d) · falsche Zeitstempel',
+            machines: '01 Pilot (Grün) · Süd staubig (Rot) · Mitte (Violett) · Kühl (Blau)'
+          };
+          h += '<text x="220" y="270" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="10.2" font-weight="700">' + (legends[mode] || '') + '</text>';
+        }
+        svgEl.innerHTML = h;
+      };
+
+      let pinnedTbl = 'failures';
+      let hoverTbl = null;
+
+      const applyFleetView = () => {
+        const activeTbl = hoverTbl || pinnedTbl;
+        const meta = fleetTableMeta[activeTbl] || fleetTableMeta.failures;
+        if (fleetWallTitle) fleetWallTitle.textContent = meta.title;
+        if (fleetWallKicker) fleetWallKicker.textContent = meta.kicker;
+        if (fleetWallCard) fleetWallCard.style.setProperty('--du-c', meta.cssVar);
+        if (fleetSampleStrip) {
+          fleetSampleStrip.innerHTML =
+            '<span class="du-fleet-origin-pill" style="color:' + meta.originCol + ';">' + meta.origin + '</span>' +
+            '<span class="du-fleet-sample-text">' + meta.sample + '</span>';
+        }
+        fleetTblBtns.forEach((b) => {
+          const isPin = b.dataset.duFleetTbl === pinnedTbl;
+          b.classList.toggle('is-active', b.dataset.duFleetTbl === activeTbl);
+          b.setAttribute('aria-pressed', isPin ? 'true' : 'false');
+        });
+        drawFleetWallSvg(fleetWallSvg, activeTbl);
+      };
+
+      fleetTblBtns.forEach((btn) => {
+        const id = btn.dataset.duFleetTbl;
+        btn.addEventListener('mouseenter', () => {
+          hoverTbl = id;
+          applyFleetView();
+        });
+        btn.addEventListener('mouseleave', () => {
+          hoverTbl = null;
+          applyFleetView();
+        });
+        btn.addEventListener('click', () => {
+          pinnedTbl = id;
+          hoverTbl = null;
+          applyFleetView();
+        });
+      });
+
+      applyFleetView();
+    }
   }
 
   // Initial modular section setup, layout & render

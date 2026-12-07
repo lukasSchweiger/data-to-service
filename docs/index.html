@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=110" />
+  <link rel="stylesheet" href="styles.css?v=112" />
 </head>
 <body>
   <div class="page-container">
@@ -3369,203 +3369,101 @@
               <!-- Slide 16: Fleet Time Jump (+12 Months) -->
               <div class="stage-step-panel orig-slide-panel" data-step="3" data-slide-tab="Flotten-Zeitsprung">
                 <div>
-                  <h2 class="orig-slide-title">Phase 2b: Zeitsprung (+12 Monate) — 100-Maschinen-Flotte</h2>
-                </div>
-                <div class="du-fleet-layout">
-                  <!-- Top Time-Jump Banner -->
-                  <div class="info-box du-jump-strip">
-                    <div class="du-jump-node">
-                      <span class="du-jump-badge">Heute · Lab</span>
-                      <strong>1 Pilot-Lüfter</strong>
-                    </div>
-                    <span class="du-jump-arrow" aria-hidden="true">→ +12 Monate · Rollout →</span>
-                    <div class="du-jump-node">
-                      <span class="du-jump-badge">Feld · Telemetrie</span>
-                      <strong>100 Ventilatoren · ~100'000 h</strong>
-                    </div>
-                    <p class="du-jump-note">Identische <code>ABX00069</code>-Sensoren (<code>vib</code>, <code>press</code>, <code>mag</code>, <code>temp</code>, <code>snd</code>) — verknüpft über <code>machine_id</code> &amp; <code>timestamp</code>.</p>
-                  </div>
-
-                  <div class="du-fleet-grid">
-                    <!-- Left: 5 Relational Tables -->
-                    <div class="du-schema-col" aria-label="5 Flotten-Tabellen">
-                      <span class="du-col-kicker">5 verknüpfte Tabellen (Multi-Table Schema)</span>
-                      <button type="button" class="info-box du-table-card" data-dive="du-t-telemetry" style="--du-c: var(--c-vib);">
-                        <div class="du-table-head">
-                          <strong><code>telemetry.csv</code></strong>
-                          <span class="du-table-meta">~100'000 Zeilen · 1h</span>
-                        </div>
-                        <small><code>machine_id, timestamp, vib, press, mag, temp, snd</code></small>
-                      </button>
-
-                      <button type="button" class="info-box du-table-card" data-dive="du-t-errors" style="--du-c: var(--c-press);">
-                        <div class="du-table-head">
-                          <strong><code>errors.csv</code></strong>
-                          <span class="du-table-meta">~4'200 Warn-Events</span>
-                        </div>
-                        <small><code>machine_id, timestamp, error_code</code> (Warnung ≠ Ausfall)</small>
-                      </button>
-
-                      <button type="button" class="info-box du-table-card" data-dive="du-t-machines" style="--du-c: var(--c-mag);">
-                        <div class="du-table-head">
-                          <strong><code>machines.csv</code></strong>
-                          <span class="du-table-meta">100 Stammdaten</span>
-                        </div>
-                        <small><code>machine_id, model, age_months, hall_zone</code></small>
-                      </button>
-
-                      <button type="button" class="info-box du-table-card" data-dive="du-t-maintenance" style="--du-c: var(--c-snd);">
-                        <div class="du-table-head">
-                          <strong><code>maintenance.csv</code></strong>
-                          <span class="du-table-meta">~3'500 Service-Log</span>
-                        </div>
-                        <small><code>machine_id, timestamp, comp, type (plan/reaktiv)</code></small>
-                      </button>
-
-                      <button type="button" class="info-box du-table-card" data-dive="du-t-failures" style="--du-c: var(--c-temp);">
-                        <div class="du-table-head">
-                          <strong><code>failures.csv</code></strong>
-                          <span class="du-table-meta">~240 echte Ausfälle</span>
-                        </div>
-                        <small><code>machine_id, timestamp, failure_type (F1–F4)</code></small>
-                      </button>
-                    </div>
-
-                    <!-- Right: 3 Field Data Understanding Traps -->
-                    <div class="du-traps-col" aria-label="3 Data-Understanding-Hürden">
-                      <span class="du-col-kicker">3 Hürden beim Data Understanding im Feld</span>
-
-                      <div class="info-box du-trap-card" style="--du-c: var(--c-press);">
-                        <span class="du-trap-kicker">01 · Skalenfaktor 10⁶×</span>
-                        <strong><code>950 hPa</code> vs. <code>0.0006 g</code></strong>
-                        <p>Ohne Z-Normierung oder Skalierung überdeckt der Luftdruck alle feinen Vibrations- und Magnetfeld-Signale.</p>
-                      </div>
-
-                      <div class="info-box du-trap-card" style="--du-c: var(--c-snd);">
-                        <span class="du-trap-kicker">02 · Logbuch &amp; Jitter</span>
-                        <strong>Menschliche Verzögerung &amp; Lücken</strong>
-                        <p><code>maintenance.csv</code> wird oft Tage nach dem Einsatz erfasst; Funk-Lücken erzeugen <code>NaN</code> und Zeitversatz.</p>
-                      </div>
-
-                      <div class="info-box du-trap-card" style="--du-c: var(--c-temp);">
-                        <span class="du-trap-kicker">03 · Klassen-Ungleichgewicht (&lt; 0.3 %)</span>
-                        <strong>99.7 % Normal · 0.3 % Ausfall</strong>
-                        <p>Auf ~100'000 Betriebsstunden fallen nur ~240 echte <code>F1–F4</code>-Ausfälle — ein stumpfer «Alles OK»-Klassifikator erreicht 99.7 % Accuracy.</p>
-                      </div>
-                    </div>
-                  </div>
+                  <h2 class="orig-slide-title">Vom Pilot zur Flotte (+12 Monate): 100 Maschinen im Feld</h2>
                 </div>
 
-                <p class="ex-dive-hint">Tabelle anklicken für Beispielzeilen und Vorbereitung für Section 04</p>
-
-                <!-- Deep Dive: 5 Fleet Tables -->
-                <div class="ex-dive" hidden>
-                  <div class="ex-dive-bar">
-                    <div class="ex-dive-tabs" role="tablist" aria-label="Deep Dive Flotten-Tabellen">
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-t-telemetry" aria-selected="false">
-                        <span class="ex-tab-short">telemetry</span>
-                        <span class="ex-tab-open"><strong class="ex-tab-title">telemetry.csv</strong><span class="ex-tab-sub">Sensordaten</span></span>
-                      </button>
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-t-errors" aria-selected="false">
-                        <span class="ex-tab-short">errors</span>
-                        <span class="ex-tab-open"><strong class="ex-tab-title">errors.csv</strong><span class="ex-tab-sub">Warn-Codes</span></span>
-                      </button>
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-t-machines" aria-selected="false">
-                        <span class="ex-tab-short">machines</span>
-                        <span class="ex-tab-open"><strong class="ex-tab-title">machines.csv</strong><span class="ex-tab-sub">Stammdaten</span></span>
-                      </button>
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-t-maintenance" aria-selected="false">
-                        <span class="ex-tab-short">maintenance</span>
-                        <span class="ex-tab-open"><strong class="ex-tab-title">maintenance.csv</strong><span class="ex-tab-sub">Wartungs-Log</span></span>
-                      </button>
-                      <button type="button" class="ex-dive-tab" role="tab" data-dive="du-t-failures" aria-selected="false">
-                        <span class="ex-tab-short">failures</span>
-                        <span class="ex-tab-open"><strong class="ex-tab-title">failures.csv</strong><span class="ex-tab-sub">ML-Labels</span></span>
-                      </button>
+                <div class="du-fleet-grid">
+                  <!-- Left: Table-Driven 10x10 Fleet Wall -->
+                  <div class="info-box du-fleet-wall-card" id="duFleetWallCard" style="--du-c: var(--c-temp);">
+                    <div class="du-fleet-wall-head">
+                      <strong id="duFleetWallTitle">failures.csv: 99.7 % Normal · nur 0.3 % Ausfälle</strong>
+                      <span class="du-col-kicker" id="duFleetWallKicker">MENSCH · LABELS</span>
                     </div>
-                    <button type="button" class="ex-dive-close" aria-label="Deep Dive schliessen und zur Übersicht zurück">✕ Übersicht</button>
+
+                    <svg id="duFleetWallSvg" class="du-fleet-wall-svg" viewBox="0 0 440 278" role="img" aria-label="10 mal 10 Flottenwand gesteuert durch Tabellen"></svg>
+
+                    <div class="du-fleet-sample-strip" id="duFleetSampleStrip">
+                      <span class="du-fleet-origin-pill" style="color:#c06038;">MENSCH</span>
+                      <span class="du-fleet-sample-text">failures.csv → FAN-017 | 09:00 | failure_type = F1 (Unwucht)</span>
+                    </div>
                   </div>
 
-                  <div class="ex-dive-body">
-                    <article class="ex-case" data-dive="du-t-telemetry" role="tabpanel" aria-label="telemetry.csv" hidden>
-                      <div class="ex-shift-box">
-                        <span class="ex-label">telemetry.csv · Stündlich aggregierte Messwerte + Edge-Peak</span>
-                        <p><strong>Exakt dieselben 5 Kanal-Familien wie am Pilot-Lüfter:</strong> Pro Stunde und Maschine werden <code>vib</code>, <code>press</code>, <code>mag</code>, <code>temp</code> und <code>snd</code> gespeichert — inklusive realer Ausreisser, Sensor-Drift und einzelner <code>NaN</code>-Lücken.</p>
+                  <!-- Right: Grouped Origin Schema Bars -->
+                  <div class="du-fleet-right" aria-label="5 Tabellen nach Herkunft gruppiert">
+                    <!-- Group 1: SENSORIK · AUTO -->
+                    <div class="du-fleet-group">
+                      <div class="du-fleet-group-hdr">
+                        <span class="du-fleet-hdr-left" style="color: var(--c-vib);">
+                          <svg class="du-fleet-hdr-icon" viewBox="0 0 24 18" aria-hidden="true">
+                            <rect x="2" y="2" width="14" height="14" rx="1.5" fill="#fffbee" stroke="#2b6f6b" stroke-width="1.4" />
+                            <circle cx="9" cy="9" r="3.2" fill="none" stroke="#2b6f6b" stroke-width="1.3" />
+                            <path d="M19,5 Q23,9 19,13" fill="none" stroke="#2b6f6b" stroke-width="1.4" stroke-linecap="round" />
+                          </svg>
+                          SENSORIK · AUTOMATISCH (ABX00069)
+                        </span>
+                        <span class="du-col-kicker">100× Geräte</span>
                       </div>
-                      <section class="ex-block">
-                        <table class="ex-risk">
-                          <thead><tr><th>machine_id</th><th>timestamp</th><th>vib [g]</th><th>press [hPa]</th><th>mag [µT]</th><th>temp [°C]</th><th>snd [dBFS]</th></tr></thead>
-                          <tbody>
-                            <tr><td>FAN-017</td><td>2025-11-12 08:00</td><td>0.0007</td><td>956.4</td><td>44.2</td><td>26.1</td><td>-38.4</td></tr>
-                            <tr><td>FAN-017</td><td>2025-11-12 09:00</td><td>0.0048</td><td>956.2</td><td>44.5</td><td>26.9</td><td>-31.0</td></tr>
-                          </tbody>
-                        </table>
-                      </section>
-                    </article>
 
-                    <article class="ex-case" data-dive="du-t-errors" role="tabpanel" aria-label="errors.csv" hidden>
-                      <div class="ex-shift-box">
-                        <span class="ex-label">errors.csv · Automatische Schwellwert-Warnungen</span>
-                        <p><strong>Warnung ist ein Feature, kein Ausfall-Label:</strong> Ein kurzes Übertemperatursignal (<code>E_TEMP_HI</code>) kann sich erholen, wenn die Halle abkühlt — oder 24 h vor einem Lagerschaden auftreten.</p>
-                      </div>
-                      <section class="ex-block">
-                        <table class="ex-risk">
-                          <thead><tr><th>machine_id</th><th>timestamp</th><th>error_code</th><th>Bedeutung</th></tr></thead>
-                          <tbody>
-                            <tr><td>FAN-017</td><td>2025-11-12 07:42</td><td>E_VIB_WARN</td><td>Vibrationsspitze über Warnlevel</td></tr>
-                            <tr><td>FAN-042</td><td>2025-11-12 14:15</td><td>E_FLOW_DROP</td><td>Druckabfall im Luftkanal</td></tr>
-                          </tbody>
-                        </table>
-                      </section>
-                    </article>
+                      <button type="button" class="info-box du-fleet-tbl-btn" data-du-fleet-tbl="telemetry" aria-pressed="false" style="--du-c: var(--c-vib);">
+                        <div class="du-fleet-tbl-name">
+                          <strong>telemetry.csv</strong>
+                          <small>100'000 Zeilen · 1h</small>
+                        </div>
+                        <span class="du-fleet-cols">vib · press · mag · temp · snd</span>
+                        <span class="du-fleet-role-pill" style="color:#3d6b99;">10⁶× Skala</span>
+                      </button>
 
-                    <article class="ex-case" data-dive="du-t-machines" role="tabpanel" aria-label="machines.csv" hidden>
-                      <div class="ex-shift-box">
-                        <span class="ex-label">machines.csv · Statische Stammdaten (100 Zeilen)</span>
-                        <p><strong>Kontext entscheidet über den Normalbereich:</strong> Ein Ventilator in einer warmen Backstube oder mit 36 Laufmonaten hat eine höhere Temperatur-Baseline als ein Neugerät im kühlen Lager.</p>
-                      </div>
-                      <section class="ex-block">
-                        <table class="ex-risk">
-                          <thead><tr><th>machine_id</th><th>model</th><th>age_months</th><th>hall_zone</th></tr></thead>
-                          <tbody>
-                            <tr><td>FAN-017</td><td>FT-532-PRO</td><td>28</td><td>Produktion Süd (staubig)</td></tr>
-                            <tr><td>FAN-042</td><td>FT-532-STD</td><td>9</td><td>Kühlzone Nord</td></tr>
-                          </tbody>
-                        </table>
-                      </section>
-                    </article>
+                      <button type="button" class="info-box du-fleet-tbl-btn" data-du-fleet-tbl="errors" aria-pressed="false" style="--du-c: var(--c-press);">
+                        <div class="du-fleet-tbl-name">
+                          <strong>errors.csv</strong>
+                          <small>~4'200 Warn-Events</small>
+                        </div>
+                        <span class="du-fleet-cols">error_code (Warnlevel)</span>
+                        <span class="du-fleet-role-pill" style="color:#3d6b99;">≠ Ausfall</span>
+                      </button>
+                    </div>
 
-                    <article class="ex-case" data-dive="du-t-maintenance" role="tabpanel" aria-label="maintenance.csv" hidden>
-                      <div class="ex-shift-box">
-                        <span class="ex-label">maintenance.csv · Manuelle Service-Einträge</span>
-                        <p><strong>Achtung Data Leakage in Section 04:</strong> Nach einer Wartung («Filter gereinigt») sinken Temperatur und Druck abrupt. Wer nachträgliche Einträge falsch verknüpft, schaut beim Training in die Zukunft!</p>
+                    <!-- Group 2: MENSCH · MANUELL -->
+                    <div class="du-fleet-group">
+                      <div class="du-fleet-group-hdr">
+                        <span class="du-fleet-hdr-left" style="color: var(--c-temp);">
+                          <svg class="du-fleet-hdr-icon" viewBox="0 0 24 18" aria-hidden="true">
+                            <circle cx="9" cy="5.5" r="3.2" fill="#fffbee" stroke="#c06038" stroke-width="1.3" />
+                            <path d="M3,15 C3,10.5 15,10.5 15,15" fill="#fffbee" stroke="#c06038" stroke-width="1.3" />
+                            <rect x="13" y="9" width="9" height="6.5" rx="1" fill="#fffbee" stroke="#3d3d3d" stroke-width="1.2" />
+                          </svg>
+                          MENSCH · MANUELL (SERVICE &amp; IT)
+                        </span>
+                        <span class="du-col-kicker">Log &amp; Labels</span>
                       </div>
-                      <section class="ex-block">
-                        <table class="ex-risk">
-                          <thead><tr><th>machine_id</th><th>timestamp</th><th>component</th><th>action_type</th></tr></thead>
-                          <tbody>
-                            <tr><td>FAN-017</td><td>2025-10-03 16:30</td><td>rotor</td><td>planmässig (Auswuchten)</td></tr>
-                            <tr><td>FAN-042</td><td>2025-11-12 16:00</td><td>grille</td><td>reaktiv (Reinigung nach Stau)</td></tr>
-                          </tbody>
-                        </table>
-                      </section>
-                    </article>
 
-                    <article class="ex-case" data-dive="du-t-failures" role="tabpanel" aria-label="failures.csv" hidden>
-                      <div class="ex-shift-box is-after">
-                        <span class="ex-label">failures.csv · Echte Stillstände (Ground Truth für ML)</span>
-                        <p><strong>Selten, teuer und die Brücke zu Section 04 (Data Preparation):</strong> Jede Zeile markiert einen echten Ausfall (<code>F1–F4</code>). In der nächsten Phase bauen wir daraus Vorlaufzeit-Fenster für die Prädiktion.</p>
-                      </div>
-                      <section class="ex-block">
-                        <table class="ex-risk">
-                          <thead><tr><th>machine_id</th><th>timestamp</th><th>failure_type</th><th>Folge</th></tr></thead>
-                          <tbody>
-                            <tr><td>FAN-017</td><td>2025-11-12 11:00</td><td>F1 (Unwucht)</td><td>Ungeplanter Stillstand (4 h)</td></tr>
-                            <tr><td>FAN-088</td><td>2025-11-14 03:00</td><td>F4 (Überlast)</td><td>Motortausch vor Ort</td></tr>
-                          </tbody>
-                        </table>
-                      </section>
-                    </article>
+                      <button type="button" class="info-box du-fleet-tbl-btn is-active" data-du-fleet-tbl="failures" aria-pressed="true" style="--du-c: var(--c-temp);">
+                        <div class="du-fleet-tbl-name">
+                          <strong>failures.csv</strong>
+                          <small>~240 Ausfälle (F1–F4)</small>
+                        </div>
+                        <span class="du-fleet-cols">failure_type (Stillstand)</span>
+                        <span class="du-fleet-role-pill" style="color:#c06038;">0.3 % Labels</span>
+                      </button>
+
+                      <button type="button" class="info-box du-fleet-tbl-btn" data-du-fleet-tbl="maintenance" aria-pressed="false" style="--du-c: var(--c-snd);">
+                        <div class="du-fleet-tbl-name">
+                          <strong>maintenance.csv</strong>
+                          <small>~3'500 Service-Logs</small>
+                        </div>
+                        <span class="du-fleet-cols">component · plan / reaktiv</span>
+                        <span class="du-fleet-role-pill" style="color:#88743e;">Zeitverzug</span>
+                      </button>
+
+                      <button type="button" class="info-box du-fleet-tbl-btn" data-du-fleet-tbl="machines" aria-pressed="false" style="--du-c: var(--c-mag);">
+                        <div class="du-fleet-tbl-name">
+                          <strong>machines.csv</strong>
+                          <small>100 Stammdaten</small>
+                        </div>
+                        <span class="du-fleet-cols">model · age · hall_zone</span>
+                        <span class="du-fleet-role-pill" style="color:#6b5b95;">Kontext</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -4573,7 +4471,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=59"></script>
+  <script src="app.js?v=61"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>
