@@ -124,8 +124,8 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 - **Kernbotschaft:** Einzelne Messpunkte zeigen keine Dynamik. Im Stoss-Fenster `t₅–t₈` bleibt der Mittelwert (`0.24 g`) unter der `0.35 g`-Schwelle, während **Range (`0.53 g`)**, **Std Dev (`0.26 g`)** und **Kurtosis (`2.33 κ`)** den mechanischen Impuls klar sichtbar machen.
 
 ### 18 · Labeling — Labeling Strategy der Zielvariable (`labeling`)
-- **Klick:** Rechts über die vier Strategiekarten fahren oder klicken: `Binary (X)`, `Multiclass (F1–F4)`, `RUL Regression (Y)` und `Time-Buckets (Z)`.
-- **Kernbotschaft:** Ein Label erst im Ausfallmoment (`0h`) nützt der Einsatzplanung nichts — die Vorlaufzeit muss zur Anfahrts- und Dispositionszeit des Serviceteams passen; *Multiclass* legt zudem gleich das passende Ersatzteil (`F1–F4`) ins Servicefahrzeug.
+- **Klick:** Die vier Folder-Tabs (`01 · Binary`, `02 · Multiclass`, `03 · RUL`, `04 · Time-Buckets`) schalten direkt zwischen den Zielvariablen um (`Klick` in die Grafik oder `→`/`←` im Presentation Mode schaltet `01 → 04`). Das **Aufwands-Meter** (`■□□□` → `■■■■`) zeigt die steigende Komplexität; **`⚠ Praxis-Realität: Mensch-Fehler`** blendet direkt auf der Zeitachse typische Fehleinträge aus dem Service-Log ein.
+- **Kernbotschaft:** Ein Label erst im Ausfallmoment (`0 h`, `✕ Zu spät!`) nützt dem Service nichts — und der Punkt **`F` stammt vom Menschen (`Mensch / Log`)**: *Binary* prüft das Vorlauf-Fenster (`4 h`), leidet aber bei `+2 h` ERP-Verzug; *Multiclass* liefert zwar das Ersatzteil, scheitert in der Praxis oft an «Sonstiges» oder falschen Fehlercodes (→ `2. Anfahrt!`); *RUL* benötigt echte Run-to-Failure-Läufe (präventive Wartung zensiert die Daten); *Time-Buckets* fangen `±1 h` Unschärfe deutlich robuster auf.
 
 ### 19 · Train/Test Split — Zeitreihen-Split & Data Leakage (`train-test-split`)
 - **Klick:** Eine der beiden Matrix-Spalten anklicken (`Random Split` vs. `Chronologisch + Gap`), um den Vergleich freizustellen.

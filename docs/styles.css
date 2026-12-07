@@ -7250,6 +7250,114 @@ body.is-beamer-mode .wartung-pf-svg {
   white-space: normal;
 }
 
+/* Slide 18: Option L2 Folder-Tab Stage */
+.ml-lbl-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+
+.ml-lbl-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ml-lbl-service-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.56rem;
+  background: var(--bg-subtle);
+  border: 1px solid rgba(89, 89, 89, 0.28);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.ml-lbl-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.ml-lbl-diff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.52rem;
+  background: var(--bg);
+  border: 1px solid rgba(89, 89, 89, 0.28);
+  border-left: 3px solid var(--ml-c, var(--c-temp));
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.ml-lbl-diff-bars {
+  letter-spacing: 0.08em;
+  color: var(--ml-c, var(--c-temp));
+}
+
+.ml-lbl-reality-btn {
+  padding: 0.22rem 0.58rem;
+  font-size: 0.72rem;
+  border-radius: 2px;
+}
+
+.ml-lbl-reality-btn.active {
+  border-color: #b91c1c;
+  border-left: 3px solid #b91c1c;
+  background: var(--bg-subtle);
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.ml-lbl-svg {
+  width: 100%;
+  height: auto;
+  max-height: 264px;
+  display: block;
+}
+
+.ml-lbl-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr;
+  gap: 0.5rem;
+}
+
+.ml-lbl-strip {
+  font-family: var(--font-sans);
+  font-size: clamp(0.86rem, 1.02vw, 0.96rem);
+  font-weight: 500;
+  line-height: 1.32;
+  padding: 0.42rem 0.68rem;
+  border-left: 4px solid var(--ml-c, var(--c-temp));
+  align-items: flex-start;
+}
+
+.ml-lbl-strip .du-fleet-sample-text {
+  white-space: normal;
+}
+
+.ml-lbl-strip--risk {
+  border-left-color: #b91c1c;
+}
+
+.ml-lbl-folder-body.is-reality-on .ml-lbl-strip--risk {
+  background: var(--bg-subtle);
+  border-color: #b91c1c;
+}
+
 /* Beamer Mode Refinements for Section 03 */
 body.is-beamer-mode .du-iso-svg {
   width: auto;
@@ -7333,12 +7441,22 @@ body.is-beamer-mode #mlEnsTakeawayStrip {
   padding: 0.44rem 0.78rem;
 }
 
+body.is-beamer-mode .ml-lbl-svg {
+  max-height: clamp(245px, 46vh, 470px);
+}
+
+body.is-beamer-mode .ml-lbl-strip {
+  font-size: clamp(0.94rem, 1.18vw, 1.1rem);
+  padding: 0.44rem 0.76rem;
+}
+
 @media (max-width: 860px) {
   .du-d1b-grid,
   .du-pilot-grid,
   .du-fleet-grid,
   .ml-split2-grid,
-  .ml-b1-3col {
+  .ml-b1-3col,
+  .ml-lbl-bottom-grid {
     grid-template-columns: 1fr;
   }
 

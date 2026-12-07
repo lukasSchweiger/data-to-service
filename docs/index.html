@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=118" />
+  <link rel="stylesheet" href="styles.css?v=120" />
 </head>
 <body>
   <div class="page-container">
@@ -4046,61 +4046,40 @@
                 </div>
               </div>
 
-              <!-- Slide 18: Labeling Strategy -->
+              <!-- Slide 18: Labeling Strategy (Option L2 Folder-Tab Fokus) -->
               <div class="stage-step-panel orig-slide-panel" data-step="1" data-slide-tab="Labeling">
                 <div>
-                  <h2 class="orig-slide-title">Labeling Strategy: Vom Ausfall zur Zielvariable y(t)</h2>
+                  <h2 class="orig-slide-title" id="mlLblTitle">Labeling Strategy — 01 · Binary (Ja/Nein)</h2>
                 </div>
 
-                <div class="ml-split2-grid ml-split2-grid--lbl">
-                  <!-- Left: Degradation Curve + y(t) Blocks -->
-                  <div class="info-box ml-visual-card" id="mlLblCard" style="--ml-c: var(--c-temp);">
-                    <div class="ml-visual-head">
-                      <strong id="mlLblTitle">Binary: Vorwarnfenster X = 4 h vor Ausfall</strong>
-                      <span class="du-col-kicker" id="mlLblKicker">KLASSIFIKATION · y ∈ {0, 1}</span>
-                    </div>
-
-                    <svg id="mlLblSvg" class="ml-stage-svg" viewBox="0 0 460 268" role="img" aria-label="Labeling-Zeitreihe vor dem Ausfallpunkt"></svg>
-
-                    <div class="du-fleet-sample-strip" id="mlLblStrip">
-                      <span class="du-fleet-origin-pill" style="color: var(--c-temp);">SERVICE</span>
-                      <span class="du-fleet-sample-text">Ticket 4 h vor Stillstand auslösen (Anfahrt + Disposition)</span>
-                    </div>
+                <div class="ml-b1-wrap">
+                  <div class="folder-tab-bar ml-b1-tab-bar" role="tablist" aria-label="Labeling-Strategie wählen">
+                    <button type="button" class="folder-tab is-active" data-ml-lbl-step="0" role="tab" aria-selected="true" style="--tab-accent: var(--c-temp);">01 · Binary</button>
+                    <button type="button" class="folder-tab" data-ml-lbl-step="1" role="tab" aria-selected="false" style="--tab-accent: var(--c-mag);">02 · Multiclass</button>
+                    <button type="button" class="folder-tab" data-ml-lbl-step="2" role="tab" aria-selected="false" style="--tab-accent: var(--c-vib);">03 · RUL</button>
+                    <button type="button" class="folder-tab" data-ml-lbl-step="3" role="tab" aria-selected="false" style="--tab-accent: var(--c-snd);">04 · Time-Buckets</button>
                   </div>
 
-                  <!-- Right: 4 Labeling Mode Cards -->
-                  <div class="ml-card-col" aria-label="4 Labeling-Strategien">
-                    <button type="button" class="info-box ml-opt-card ml-opt-card--2col is-active" data-ml-lbl-mode="binary" aria-pressed="true" style="--ml-c: var(--c-temp);">
-                      <div class="ml-opt-main">
-                        <strong>Binary (Vorwarnfenster X)</strong>
-                        <small>y ∈ {0, 1} · 4 h vor Ausfall</small>
+                  <div class="ml-b1-folder-body ml-lbl-folder-body" id="mlLblFolderBody">
+                    <div class="ml-lbl-stage" id="mlLblStageArea" title="Klicken für nächste Strategie (1 → 4)">
+                      <div class="ml-lbl-meta-row">
+                        <span class="ml-lbl-service-pill" id="mlLblServicePill">Service-Frage: «Fällt die Anlage bald aus?» · Target: y ∈ {0, 1}</span>
+                        <div class="ml-lbl-meta-right">
+                          <span class="ml-lbl-diff-pill" id="mlLblDiffPill" title="Daten- &amp; Labeling-Aufwand">Aufwand: <span class="ml-lbl-diff-bars" aria-hidden="true">■□□□</span> Einfach</span>
+                          <button type="button" class="btn-pill ml-lbl-reality-btn" id="mlLblRealityBtn" aria-pressed="false" title="Menschliche Labeling-Fehler direkt auf der Zeitachse einblenden">⚠ Praxis-Realität: Mensch-Fehler</button>
+                        </div>
                       </div>
-                      <span class="du-fleet-role-pill" style="color: var(--c-temp);">Alarm Ja/Nein</span>
-                    </button>
+                      <svg id="mlLblSvg" class="ml-lbl-svg" viewBox="0 0 860 230" role="img" aria-label="Labeling-Strategie entlang der Degradationskurve"></svg>
+                    </div>
 
-                    <button type="button" class="info-box ml-opt-card ml-opt-card--2col" data-ml-lbl-mode="multiclass" aria-pressed="false" style="--ml-c: var(--c-mag);">
-                      <div class="ml-opt-main">
-                        <strong>Multiclass (F1–F4)</strong>
-                        <small>y ∈ {OK, F1..F4} · Fehlerklasse</small>
+                    <div class="ml-lbl-bottom-grid">
+                      <div class="du-fleet-sample-strip ml-lbl-strip" id="mlLblTakeawayStrip">
+                        <span class="du-fleet-sample-text"><strong>Service-Nutzen:</strong> Einfachster Einstieg für den ersten Alarm — Vorlauf (4 h) deckt die 3 h-Anfahrt ab.</span>
                       </div>
-                      <span class="du-fleet-role-pill" style="color: var(--c-mag);">Ersatzteil</span>
-                    </button>
-
-                    <button type="button" class="info-box ml-opt-card ml-opt-card--2col" data-ml-lbl-mode="rul" aria-pressed="false" style="--ml-c: var(--c-vib);">
-                      <div class="ml-opt-main">
-                        <strong>RUL Regression (Y)</strong>
-                        <small>y = Reststunden bis Ausfall</small>
+                      <div class="du-fleet-sample-strip ml-lbl-strip ml-lbl-strip--risk" id="mlLblChallengeStrip">
+                        <span class="du-fleet-sample-text"><strong>Hürde (Mensch):</strong> Einfachstes Label, braucht «nur» den Ausfall-Zeitpunkt — ein im ERP verspätet eingetragenes <code>F</code> verschiebt aber das ganze Lernfenster.</span>
                       </div>
-                      <span class="du-fleet-role-pill" style="color: var(--c-vib);">Countdown</span>
-                    </button>
-
-                    <button type="button" class="info-box ml-opt-card ml-opt-card--2col" data-ml-lbl-mode="buckets" aria-pressed="false" style="--ml-c: var(--c-press);">
-                      <div class="ml-opt-main">
-                        <strong>Time-Buckets (Z)</strong>
-                        <small>OK / Planen (3–6 h) / Sofort (0–3 h)</small>
-                      </div>
-                      <span class="du-fleet-role-pill" style="color: var(--c-press);">Dringlichkeit</span>
-                    </button>
+                    </div>
                   </div>
                 </div>
 
@@ -4553,7 +4532,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=66"></script>
+  <script src="app.js?v=68"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>

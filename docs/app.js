@@ -5174,172 +5174,299 @@ def _execute_crisp_cell(code_str, rows_json):
       renderWinSlide();
     }
 
-    // Slide 18: Labeling Strategy (4 Modes Interactive Hover/Click)
-    const lblSvg = document.getElementById('mlLblSvg');
-    const lblCard = document.getElementById('mlLblCard');
+    // Slide 18: Labeling Strategy (Option L2 Folder-Tab Fokus + Difficulty & Human-Error Toggle)
     const lblTitle = document.getElementById('mlLblTitle');
-    const lblKicker = document.getElementById('mlLblKicker');
-    const lblStrip = document.getElementById('mlLblStrip');
-    const lblCards = document.querySelectorAll('[data-ml-lbl-mode]');
+    const lblServicePill = document.getElementById('mlLblServicePill');
+    const lblDiffPill = document.getElementById('mlLblDiffPill');
+    const lblRealityBtn = document.getElementById('mlLblRealityBtn');
+    const lblFolderBody = document.getElementById('mlLblFolderBody');
+    const lblSvg = document.getElementById('mlLblSvg');
+    const lblTakeawayStrip = document.getElementById('mlLblTakeawayStrip');
+    const lblChallengeStrip = document.getElementById('mlLblChallengeStrip');
+    const lblStageArea = document.getElementById('mlLblStageArea');
+    const lblTabs = Array.from(document.querySelectorAll('[data-ml-lbl-step]'));
 
-    if (lblSvg && lblCards.length) {
-      const lblMeta = {
-        binary: {
-          title: 'Binary: Vorwarnfenster X = 4 h vor Ausfall',
-          kicker: 'KLASSIFIKATION · y ∈ {0, 1}',
-          col: '#c06038',
-          cssVar: 'var(--c-temp)',
-          service: 'Ticket 4 h vor Stillstand auslösen (Anfahrt + Disposition abdecken)'
+    if (lblSvg && lblTabs.length) {
+      const lblSteps = [
+        {
+          title: 'Labeling Strategy — 01 · Binary (Ja/Nein)',
+          pill: 'Service-Frage: «Fällt die Anlage bald aus?» · Target: y ∈ {0, 1}',
+          diffBars: '■□□□',
+          diffLabel: 'Einfach',
+          takeaway: '<strong>Service-Nutzen:</strong> Einfachster Einstieg für den ersten Alarm — Vorlauf (4 h) deckt die 3 h-Anfahrt ab.',
+          challenge: '<strong>Hürde (Mensch):</strong> Einfachstes Label, braucht «nur» den Ausfall-Zeitpunkt — ein im ERP verspätet eingetragenes <code>F</code> verschiebt aber das ganze Lernfenster.',
+          accent: '#c06038',
+          boxStatusIdeal: '✕ Zu spät!',
+          boxStatusReality: '⚠ +2h im ERP',
+          tier1Reality:
+            '<line x1="630" y1="32" x2="630" y2="112" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="3,2" />' +
+            '<circle cx="630" cy="52" r="4" fill="#fffbee" stroke="#b91c1c" stroke-width="2" />' +
+            '<text x="622" y="43" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">Echter Defekt (−2 h)</text>',
+          tier2Ideal:
+            '<rect x="80" y="114" width="440" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="300" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">y = 0 · Normalbetrieb</text>' +
+            '<rect x="520" y="114" width="220" height="36" rx="2" fill="#c06038" fill-opacity="0.22" stroke="#c06038" stroke-width="1.5" />' +
+            '<text x="630" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#c06038">y = 1 · Alarm (4 h Vorlauf)</text>',
+          tier2Reality:
+            '<rect x="80" y="114" width="440" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="300" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">y = 0 · Normalbetrieb</text>' +
+            '<rect x="520" y="114" width="110" height="36" rx="2" fill="#c06038" fill-opacity="0.20" stroke="#c06038" stroke-width="1.4" />' +
+            '<text x="575" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#c06038">y = 1 (2 h)</text>' +
+            '<rect x="630" y="114" width="110" height="36" rx="2" fill="#b91c1c" fill-opacity="0.14" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="4,2" />' +
+            '<text x="685" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">⚠ Nach Defekt</text>',
+          tier3Ideal:
+            '<line x1="520" y1="150" x2="520" y2="176" stroke="#c06038" stroke-width="1.4" stroke-dasharray="3,2" />' +
+            '<rect x="520" y="176" width="194" height="34" rx="2" fill="#2b6f6b" fill-opacity="0.18" stroke="#2b6f6b" stroke-width="1.4" />' +
+            '<text x="617" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#2b6f6b">✓ Ticket + Anfahrt (3 h) vor F</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#595959">Kein Alarm — normaler Betrieb ohne Eingriff</text>',
+          tier3Reality:
+            '<line x1="520" y1="150" x2="520" y2="176" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="3,2" />' +
+            '<rect x="520" y="176" width="214" height="34" rx="2" fill="#b91c1c" fill-opacity="0.13" stroke="#b91c1c" stroke-width="1.4" />' +
+            '<text x="627" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">✕ Einsatz endet nach Defekt!</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#b91c1c">Verschobenes F täuscht 4 h Vorlauf vor — real bleiben nur 2 h</text>'
         },
-        multiclass: {
-          title: 'Multiclass: Fehlerklasse F1–F4 direkt mitlernen',
-          kicker: 'KLASSIFIKATION · y ∈ {OK, F1..F4}',
-          col: '#6b5b95',
-          cssVar: 'var(--c-mag)',
-          service: 'Techniker nimmt passendes Ersatzteil (Rotor / Filter / Motor) direkt mit'
+        {
+          title: 'Labeling Strategy — 02 · Multiclass (Ursache)',
+          pill: 'Service-Frage: «Welches Ersatzteil mitnehmen?» · Target: y ∈ {OK, Lager, Unwucht}',
+          diffBars: '■■■□',
+          diffLabel: 'Hoch',
+          takeaway: '<strong>Service-Nutzen:</strong> Kombiniert Zeitstempel und Schadensbild — Techniker nimmt direkt das passende Ersatzteil mit.',
+          challenge: '<strong>Hürde (Mensch):</strong> Deutlich schwerer als Binary — Techniker müssen Ursache sauber codieren (oft «Sonstiges», Tippfehler, seltene Klassen).',
+          accent: '#6b5b95',
+          boxStatusIdeal: '✕ Zu spät!',
+          boxStatusReality: '⚠ Falsch-Code!',
+          tier1Reality:
+            '<text x="635" y="80" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">Physik: Lagerschaden</text>',
+          tier2Ideal:
+            '<rect x="80" y="114" width="440" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="300" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">Klasse: OK</text>' +
+            '<rect x="520" y="114" width="220" height="36" rx="2" fill="#6b5b95" fill-opacity="0.22" stroke="#6b5b95" stroke-width="1.5" />' +
+            '<text x="630" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#6b5b95">Klasse: Lagerschaden</text>',
+          tier2Reality:
+            '<rect x="80" y="114" width="440" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="300" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">Klasse: OK</text>' +
+            '<rect x="520" y="114" width="220" height="36" rx="2" fill="#b91c1c" fill-opacity="0.12" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,2" />' +
+            '<text x="630" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="700" fill="#b91c1c">⚠ Log: «Unwucht» statt Lager</text>',
+          tier3Ideal:
+            '<line x1="520" y1="150" x2="520" y2="176" stroke="#6b5b95" stroke-width="1.4" stroke-dasharray="3,2" />' +
+            '<rect x="520" y="176" width="212" height="34" rx="2" fill="#6b5b95" fill-opacity="0.14" stroke="#6b5b95" stroke-width="1.4" />' +
+            '<text x="626" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#6b5b95">✓ Lager-Kit direkt mitnehmen</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#595959">Bedingung: Saubere Fehlercodes im Wartungs-Log</text>',
+          tier3Reality:
+            '<line x1="520" y1="150" x2="520" y2="176" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="3,2" />' +
+            '<rect x="520" y="176" width="214" height="34" rx="2" fill="#b91c1c" fill-opacity="0.13" stroke="#b91c1c" stroke-width="1.4" />' +
+            '<text x="627" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">✕ Falsches Teil → 2. Anfahrt!</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#b91c1c">Modell lernt falsche Diagnose-Korrelation aus dem Log</text>'
         },
-        rul: {
-          title: 'RUL Regression: Restlebensdauer in Stunden',
-          kicker: 'REGRESSION · y = RESTSTUNDEN',
-          col: '#2b6f6b',
-          cssVar: 'var(--c-vib)',
-          service: 'Kontinuierlicher Countdown erlaubt Bündelung mehrerer Einsätze pro Tour'
+        {
+          title: 'Labeling Strategy — 03 · RUL-Regression (Restlaufzeit)',
+          pill: 'Service-Frage: «Wie viele Stunden bleiben noch?» · Target: y ∈ ℝ⁺ (Std.)',
+          diffBars: '■■■■',
+          diffLabel: 'Sehr hoch',
+          takeaway: '<strong>Service-Nutzen:</strong> Liefert einen exakten Stunden-Countdown bis <code>F</code> — optimal zum Bündeln von Wartungstouren.',
+          challenge: '<strong>Hürde (Mensch):</strong> Am schwersten — braucht viele komplette Run-to-Failure-Läufe; tauscht ein Techniker präventiv, fehlt der echte Ausfallpunkt <code>F</code>.',
+          accent: '#2b6f6b',
+          boxStatusIdeal: '✕ Zu spät!',
+          boxStatusReality: '⚠ F fehlt!',
+          tier1Reality:
+            '<line x1="575" y1="22" x2="575" y2="92" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3,2" />' +
+            '<text x="568" y="42" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">Präventiv getauscht (−3 h)</text>',
+          tier2Ideal:
+            '<rect x="80" y="114" width="660" height="38" rx="2" fill="#fffbee" stroke="#595959" stroke-opacity="0.25" />' +
+            '<polygon points="80,118 740,148 80,148" fill="#2b6f6b" fill-opacity="0.20" />' +
+            '<line x1="80" y1="118" x2="740" y2="148" stroke="#2b6f6b" stroke-width="2.6" />' +
+            '<circle cx="80" cy="118" r="3.5" fill="#2b6f6b" />' +
+            '<circle cx="410" cy="133" r="3.5" fill="#2b6f6b" />' +
+            '<circle cx="740" cy="148" r="4" fill="#b91c1c" />' +
+            '<text x="94" y="139" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#2b6f6b">y = 12 h</text>' +
+            '<text x="410" y="126" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#2b6f6b">y = 6 h</text>' +
+            '<text x="728" y="136" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">y = 0 h</text>',
+          tier2Reality:
+            '<rect x="80" y="114" width="495" height="38" rx="2" fill="#fffbee" stroke="#595959" stroke-opacity="0.25" />' +
+            '<polygon points="80,118 575,141 575,148 80,148" fill="#2b6f6b" fill-opacity="0.16" />' +
+            '<line x1="80" y1="118" x2="575" y2="141" stroke="#2b6f6b" stroke-width="2.4" />' +
+            '<text x="94" y="139" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#2b6f6b">y = ? h</text>' +
+            '<text x="340" y="142" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#2b6f6b">Restzeit unbekannt</text>' +
+            '<rect x="575" y="114" width="165" height="38" rx="2" fill="#b91c1c" fill-opacity="0.12" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="4,2" />' +
+            '<text x="657" y="137" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#b91c1c">⚠ Ausfall F fehlt!</text>',
+          tier3Ideal:
+            '<rect x="330" y="176" width="380" height="34" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-width="1.4" />' +
+            '<text x="520" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#2b6f6b">Wartungsfenster exakt nach verbleibenden Stunden buchen</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#595959">Stetiger Countdown statt harter Schwelle</text>',
+          tier3Reality:
+            '<rect x="410" y="176" width="322" height="34" rx="2" fill="#b91c1c" fill-opacity="0.13" stroke="#b91c1c" stroke-width="1.4" />' +
+            '<text x="571" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">✕ Zensierte Daten: echte RUL unbekannt</text>' +
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#b91c1c">Guter Service verhindert echte RUL-Labels</text>'
         },
-        buckets: {
-          title: 'Time-Buckets: Dringlichkeits-Stufen planen',
-          kicker: 'DISPOSITION · {OK, PLAN, AKUT}',
-          col: '#3d6b99',
-          cssVar: 'var(--c-press)',
-          service: 'Unterscheidet planbare Wartung (3–6 h) von sofortigem Eingriff (0–3 h)'
+        {
+          title: 'Labeling Strategy — 04 · Time-Buckets (Dringlichkeit)',
+          pill: 'Service-Frage: «Sofort fahren oder regulär einplanen?» · Target: y ∈ {OK, Planen, Sofort}',
+          diffBars: '■■□□',
+          diffLabel: 'Mittel',
+          takeaway: '<strong>Service-Nutzen:</strong> Vermeidet Scheingenauigkeit von RUL und liefert dem Disponenten drei klare Einsatzstufen.',
+          challenge: '<strong>Hürde (Mensch):</strong> Robuster gegen ±1 h Log-Ungenauigkeit als RUL, aber harte Klassengrenzen (<code>3 h</code> / <code>6 h</code>) bleiben künstlich.',
+          accent: '#88743e',
+          boxStatusIdeal: '✕ Zu spät!',
+          boxStatusReality: '⚠ ±1 h Log!',
+          tier1Reality: '',
+          tier2Ideal:
+            '<rect x="80" y="114" width="330" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="245" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">OK (&gt;6 h)</text>' +
+            '<rect x="410" y="114" width="165" height="36" rx="2" fill="#88743e" fill-opacity="0.22" stroke="#88743e" stroke-width="1.4" />' +
+            '<text x="492" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#88743e">Planen (3–6 h)</text>' +
+            '<rect x="575" y="114" width="165" height="36" rx="2" fill="#c06038" fill-opacity="0.24" stroke="#c06038" stroke-width="1.5" />' +
+            '<text x="657" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#c06038">Sofort (0–3 h)</text>',
+          tier2Reality:
+            '<rect x="80" y="114" width="330" height="36" rx="2" fill="#2b6f6b" fill-opacity="0.14" stroke="#2b6f6b" stroke-opacity="0.45" />' +
+            '<text x="245" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#2b6f6b">OK (&gt;6 h)</text>' +
+            '<rect x="410" y="114" width="165" height="36" rx="2" fill="#88743e" fill-opacity="0.22" stroke="#88743e" stroke-width="1.4" />' +
+            '<text x="480" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#88743e">Planen (3–6 h)</text>' +
+            '<rect x="575" y="114" width="165" height="36" rx="2" fill="#c06038" fill-opacity="0.24" stroke="#c06038" stroke-width="1.5" />' +
+            '<text x="670" y="136" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#c06038">Sofort (0–3 h)</text>' +
+            '<rect x="548" y="110" width="54" height="44" rx="2" fill="#b91c1c" fill-opacity="0.16" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="3,2" />' +
+            '<text x="575" y="167" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700" fill="#b91c1c">±1 h Grenze</text>',
+          tier3Ideal:
+            '<text x="245" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#2b6f6b">Weiter beobachten</text>' +
+            '<rect x="410" y="176" width="161" height="34" rx="2" fill="#88743e" fill-opacity="0.16" stroke="#88743e" stroke-width="1.3" />' +
+            '<text x="490" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#88743e">Nächste Schicht</text>' +
+            '<rect x="579" y="176" width="161" height="34" rx="2" fill="#c06038" fill-opacity="0.18" stroke="#c06038" stroke-width="1.3" />' +
+            '<text x="659" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#c06038">Notfall-Dispatch!</text>',
+          tier3Reality:
+            '<text x="80" y="197" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#2b6f6b">✓ Robuster als RUL: nur Grenze (±1 h) unscharf</text>' +
+            '<rect x="410" y="176" width="161" height="34" rx="2" fill="#88743e" fill-opacity="0.16" stroke="#88743e" stroke-width="1.3" />' +
+            '<text x="490" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#88743e">Nächste Schicht</text>' +
+            '<rect x="579" y="176" width="161" height="34" rx="2" fill="#c06038" fill-opacity="0.18" stroke="#c06038" stroke-width="1.3" />' +
+            '<text x="659" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#c06038">Notfall-Dispatch!</text>'
         }
+      ];
+
+      let lblStep = 0;
+      let lblReality = false;
+
+      const renderLblSvg = () => {
+        const d = lblSteps[lblStep];
+        if (lblTitle) lblTitle.textContent = d.title;
+        if (lblServicePill) lblServicePill.textContent = d.pill;
+        if (lblDiffPill) {
+          lblDiffPill.style.setProperty('--ml-c', d.accent);
+          lblDiffPill.innerHTML =
+            'Aufwand: <span class="ml-lbl-diff-bars" aria-hidden="true">' + d.diffBars + '</span> ' + d.diffLabel;
+        }
+        if (lblRealityBtn) {
+          lblRealityBtn.classList.toggle('active', lblReality);
+          lblRealityBtn.setAttribute('aria-pressed', lblReality ? 'true' : 'false');
+        }
+        if (lblFolderBody) {
+          lblFolderBody.classList.toggle('is-reality-on', lblReality);
+        }
+        if (lblTakeawayStrip) {
+          lblTakeawayStrip.innerHTML = '<span class="du-fleet-sample-text">' + d.takeaway + '</span>';
+          lblTakeawayStrip.style.setProperty('--ml-c', d.accent);
+        }
+        if (lblChallengeStrip) {
+          lblChallengeStrip.innerHTML = '<span class="du-fleet-sample-text">' + d.challenge + '</span>';
+        }
+        lblTabs.forEach((tab) => {
+          const act = Number(tab.dataset.mlLblStep) === lblStep;
+          tab.classList.toggle('is-active', act);
+          tab.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+
+        const boxBorder = lblReality ? '#b91c1c' : '#b91c1c';
+        const boxStatus = lblReality ? d.boxStatusReality : d.boxStatusIdeal;
+        const curveAfter575 = (lblReality && lblStep === 2)
+          ? '<path d="M 80,82 L 190,80 L 310,81 L 410,76 L 495,70 L 575,60" fill="none" stroke="#3d3d3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
+            '<path d="M 575,60 L 645,50 L 700,41 L 740,36" fill="none" stroke="#999999" stroke-width="2" stroke-dasharray="4,3" stroke-linecap="round" />' +
+            '<circle cx="575" cy="60" r="4.5" fill="#b91c1c" stroke="#fffbee" stroke-width="1.5" />'
+          : '<path d="M 80,82 L 190,80 L 310,81 L 410,76 L 495,70 L 570,61 L 645,50 L 700,41 L 740,36" fill="none" stroke="#3d3d3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
+            '<circle cx="740" cy="36" r="4.5" fill="#b91c1c" stroke="#fffbee" stroke-width="1.5" />';
+
+        lblSvg.innerHTML =
+          '<defs>' +
+          '  <marker id="ml-lbl-back-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">' +
+          '    <path d="M8,1 L1,4 L8,7 Z" fill="' + d.accent + '" />' +
+          '  </marker>' +
+          '</defs>' +
+          '<text x="12" y="54" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#595959">SIGNAL</text>' +
+          '<text x="12" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#777">FAN-017</text>' +
+          '<text x="12" y="136" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="' + d.accent + '">LABEL y(t)</text>' +
+          '<text x="12" y="197" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#3d3d3d">SERVICE</text>' +
+          '<rect x="520" y="18" width="220" height="74" fill="' + d.accent + '" fill-opacity="0.09" />' +
+          '<path d="M 734,28 Q 630,18 526,28" fill="none" stroke="' + d.accent + '" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#ml-lbl-back-arr)" />' +
+          '<text x="630" y="15" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="700" fill="' + d.accent + '">← Rückwärts ab F labeln = Vorlauf</text>' +
+          '<line x1="80" y1="22" x2="80" y2="92" stroke="#595959" stroke-opacity="0.25" />' +
+          '<line x1="245" y1="22" x2="245" y2="92" stroke="#595959" stroke-opacity="0.16" stroke-dasharray="3,3" />' +
+          '<line x1="410" y1="22" x2="410" y2="92" stroke="#595959" stroke-opacity="0.16" stroke-dasharray="3,3" />' +
+          '<line x1="575" y1="22" x2="575" y2="92" stroke="#595959" stroke-opacity="0.16" stroke-dasharray="3,3" />' +
+          '<line x1="740" y1="16" x2="740" y2="212" stroke="#b91c1c" stroke-width="2" />' +
+          curveAfter575 +
+          (lblReality ? d.tier1Reality : '') +
+          /* Always-visible Human Origin Callout Box right of Ausfall F (x=748..854) */
+          '<rect x="748" y="8" width="106" height="58" rx="2" fill="#fffbee" stroke="' + boxBorder + '" stroke-width="1.25" />' +
+          '<circle cx="762" cy="18" r="2.7" fill="none" stroke="#3d3d3d" stroke-width="1.2" />' +
+          '<path d="M 757,26 C 757,22.5 767,22.5 767,26" fill="none" stroke="#3d3d3d" stroke-width="1.2" stroke-linecap="round" />' +
+          '<text x="772" y="22.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700" fill="#3d3d3d">Mensch / Log</text>' +
+          '<line x1="754" y1="30" x2="848" y2="30" stroke="#595959" stroke-opacity="0.24" stroke-width="1" />' +
+          '<text x="801" y="43" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">Ausfall F (0h)</text>' +
+          '<text x="801" y="57" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#b91c1c">' + boxStatus + '</text>' +
+          '<line x1="80" y1="92" x2="740" y2="92" stroke="#595959" stroke-width="1.3" />' +
+          '<text x="80" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#595959">−12 h</text>' +
+          '<text x="245" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#595959">−9 h</text>' +
+          '<text x="410" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#595959">−6 h</text>' +
+          '<text x="520" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700" fill="' + d.accent + '">−4 h</text>' +
+          '<text x="575" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#595959">−3 h</text>' +
+          '<text x="740" y="105" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700" fill="#b91c1c">0 h (F)</text>' +
+          (lblReality ? d.tier2Reality : d.tier2Ideal) +
+          (lblReality ? d.tier3Reality : d.tier3Ideal);
       };
 
-      const vibTrend = [0.07, 0.08, 0.08, 0.09, 0.10, 0.12, 0.15, 0.20, 0.27, 0.37, 0.50, 0.62];
-      const lblState = { pinned: 'binary', hover: null };
-
-      const drawLblSvg = (mode) => {
-        const meta = lblMeta[mode] || lblMeta.binary;
-        const x0 = 36;
-        const stepX = 35;
-        const px = (i) => x0 + i * stepX;
-        const py = (v) => 126 - (v / 0.70) * 96;
-
-        let h = '';
-        // Upper degradation curve
-        h += '<line x1="22" y1="126" x2="438" y2="126" stroke="rgba(89,89,89,0.28)" stroke-width="1" />';
-        h += '<line x1="22" y1="' + py(0.35).toFixed(1) + '" x2="438" y2="' + py(0.35).toFixed(1) + '" stroke="rgba(192,96,56,0.35)" stroke-width="1" stroke-dasharray="4 3" />';
-        const poly = vibTrend.map((v, i) => px(i) + ',' + py(v).toFixed(1)).join(' ');
-        h += '<polyline points="' + poly + '" fill="none" stroke="' + meta.col + '" stroke-width="2.2" stroke-linejoin="round" />';
-        vibTrend.forEach((v, i) => {
-          const isFail = i === 11;
-          h += '<circle cx="' + px(i) + '" cy="' + py(v).toFixed(1) + '" r="' + (isFail ? 5.5 : 3.2) + '" fill="' + (isFail ? '#3d3d3d' : meta.col) + '" stroke="#fffbee" stroke-width="1.2" />';
-        });
-        h += '<text x="' + px(11) + '" y="18" text-anchor="middle" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Ausfall F (0h)</text>';
-        h += '<line x1="' + px(11) + '" y1="22" x2="' + px(11) + '" y2="188" stroke="#3d3d3d" stroke-width="1.2" stroke-dasharray="3 2" />';
-
-        // Service lead-time bracket
-        let brStart = 7;
-        let brTxt = 'Vorwarnfenster X = 4 h';
-        if (mode === 'multiclass') { brStart = 7; brTxt = 'Diagnose-Fenster F1 (Unwucht)'; }
-        if (mode === 'rul') { brStart = 3; brTxt = 'RUL-Countdown Y = 8 h → 0 h'; }
-        if (mode === 'buckets') { brStart = 5; brTxt = 'Stufen: Plan (3–6 h) · Akut (0–3 h)'; }
-
-        const bx1 = px(brStart) - 14;
-        const bx2 = px(10) + 14;
-        h += '<path d="M' + bx1 + ',146 L' + bx1 + ',138 L' + bx2 + ',138 L' + bx2 + ',146" fill="none" stroke="' + meta.col + '" stroke-width="1.5" />';
-        h += '<text x="' + ((bx1 + bx2) / 2) + '" y="133" text-anchor="middle" fill="' + meta.col + '" font-family="ui-monospace, monospace" font-size="9" font-weight="700">' + brTxt + '</text>';
-
-        // 12 hourly y(t) blocks
-        for (let i = 0; i < 12; i++) {
-          const rx = px(i) - 14;
-          const ry = 152;
-          let fill = '#f7f2e2';
-          let stroke = 'rgba(89,89,89,0.28)';
-          let txt = '0';
-          let txtCol = '#8a867a';
-
-          if (i === 11) {
-            fill = '#3d3d3d';
-            stroke = '#3d3d3d';
-            txt = 'F';
-            txtCol = '#fffbee';
-          } else if (mode === 'binary') {
-            if (i >= 7) { fill = '#c06038'; stroke = '#c06038'; txt = '1'; txtCol = '#fffbee'; }
-          } else if (mode === 'multiclass') {
-            if (i >= 7) { fill = '#6b5b95'; stroke = '#6b5b95'; txt = 'F1'; txtCol = '#fffbee'; }
-            else { txt = 'OK'; }
-          } else if (mode === 'rul') {
-            const rem = 11 - i;
-            if (rem <= 8) {
-              const barH = Math.max(4, Math.round((rem / 8) * 26));
-              h += '<rect x="' + rx + '" y="' + ry + '" width="28" height="28" rx="2" fill="#fffbee" stroke="#2b6f6b" stroke-width="1.1" />';
-              h += '<rect x="' + (rx + 2) + '" y="' + (ry + 26 - barH + 1) + '" width="24" height="' + barH + '" rx="1" fill="#2b6f6b" fill-opacity="' + (0.28 + (1 - rem / 8) * 0.62).toFixed(2) + '" />';
-              h += '<text x="' + (rx + 14) + '" y="' + (ry + 17) + '" text-anchor="middle" fill="#3d3d3d" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">' + rem + 'h</text>';
-              continue;
-            }
-            txt = '8h+';
-          } else if (mode === 'buckets') {
-            if (i >= 8) { fill = '#c06038'; stroke = '#c06038'; txt = 'AK'; txtCol = '#fffbee'; }
-            else if (i >= 5) { fill = '#3d6b99'; stroke = '#3d6b99'; txt = 'PL'; txtCol = '#fffbee'; }
-            else { txt = 'OK'; }
-          }
-
-          h += '<rect x="' + rx + '" y="' + ry + '" width="28" height="28" rx="2" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2" />';
-          h += '<text x="' + (rx + 14) + '" y="' + (ry + 17.5) + '" text-anchor="middle" fill="' + txtCol + '" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700">' + txt + '</text>';
-        }
-
-        // Hour ticks & legend
-        [0, 3, 7, 11].forEach((idx) => {
-          const hr = idx === 11 ? '0h' : '-' + (11 - idx) + 'h';
-          h += '<text x="' + px(idx) + '" y="198" text-anchor="middle" fill="#8a867a" font-family="ui-monospace, monospace" font-size="8.5">' + hr + '</text>';
-        });
-        const legends = {
-          binary: 'Ziel: 0 = Normalbetrieb · 1 = Positives Vorwarnfenster (4 h)',
-          multiclass: 'Ziel: OK vs. F1 (Unwucht) / F2 (Luftstau) / F3 / F4',
-          rul: 'Ziel: Stündlicher Restlebensdauer-Countdown bis zum Ausfall F',
-          buckets: 'Ziel: OK = Ruhig · PL = Planen (3–6 h) · AK = Sofort (0–3 h)'
-        };
-        h += '<text x="230" y="236" text-anchor="middle" fill="#595959" font-family="ui-monospace, monospace" font-size="10" font-weight="700">' + legends[mode] + '</text>';
-        lblSvg.innerHTML = h;
+      const setLblStep = (next) => {
+        lblStep = Math.max(0, Math.min(lblSteps.length - 1, Number(next) || 0));
+        renderLblSvg();
       };
 
-      const renderLblSlide = () => {
-        const active = lblState.hover || lblState.pinned;
-        const meta = lblMeta[active] || lblMeta.binary;
-        if (lblCard) lblCard.style.setProperty('--ml-c', meta.cssVar);
-        if (lblTitle) lblTitle.textContent = meta.title;
-        if (lblKicker) lblKicker.textContent = meta.kicker;
-        if (lblStrip) {
-          lblStrip.innerHTML =
-            '<span class="du-fleet-origin-pill" style="color:' + meta.col + ';">SERVICE</span>' +
-            '<span class="du-fleet-sample-text">' + meta.service + '</span>';
-        }
-        lblCards.forEach((c) => {
-          const m = c.dataset.mlLblMode;
-          c.classList.toggle('is-active', m === active);
-          c.setAttribute('aria-pressed', m === lblState.pinned ? 'true' : 'false');
-        });
-        drawLblSvg(active);
-      };
-
-      lblCards.forEach((card) => {
-        const m = card.dataset.mlLblMode;
-        card.addEventListener('mouseenter', () => {
-          lblState.hover = m;
-          renderLblSlide();
-        });
-        card.addEventListener('mouseleave', () => {
-          lblState.hover = null;
-          renderLblSlide();
-        });
-        card.addEventListener('click', () => {
-          lblState.pinned = m;
-          lblState.hover = null;
-          renderLblSlide();
+      lblTabs.forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setLblStep(tab.dataset.mlLblStep);
         });
       });
 
-      renderLblSlide();
+      if (lblRealityBtn) {
+        lblRealityBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          lblReality = !lblReality;
+          renderLblSvg();
+        });
+      }
+
+      if (lblStageArea) {
+        lblStageArea.addEventListener('click', (e) => {
+          if (e.target.closest('#mlLblRealityBtn')) return;
+          setLblStep((lblStep + 1) % lblSteps.length);
+        });
+      }
+
+      const lblPanel = lblSvg.closest('.stage-step-panel');
+      if (lblPanel) {
+        lblPanel._revealCtrl = {
+          getStep: () => lblStep,
+          setStep: setLblStep,
+          max: lblSteps.length - 1,
+          advance: () => {
+            if (lblStep >= lblSteps.length - 1) return false;
+            setLblStep(lblStep + 1);
+            return true;
+          },
+          retreat: () => {
+            if (lblStep <= 0) return false;
+            setLblStep(lblStep - 1);
+            return true;
+          }
+        };
+      }
+
+      setLblStep(0);
     }
 
     // Slide 19: Synchronized Train/Test Split Matrix (Matches Slide 14 Spotlight)
