@@ -4022,10 +4022,473 @@ def _execute_crisp_cell(code_str, rows_json):
     });
   }
 
+  function initSection03Visuals() {
+    const duRoot = document.getElementById('data-understanding');
+    if (!duRoot) return;
+
+    // 1. Slide 13: D1-B Isometric tower <-> 3 Leitfragen single-open focus accordion
+    const isoPlates = Array.from(duRoot.querySelectorAll('.du-iso-plate[data-du-layer]'));
+    const qCards = Array.from(duRoot.querySelectorAll('.du-q-card[data-du-layers]'));
+    const qContainer = duRoot.querySelector('.du-d1b-questions');
+    if (isoPlates.length && qCards.length) {
+      const linkFromQ = (qEl) => {
+        const layers = (qEl.getAttribute('data-du-layers') || '').split(',');
+        qCards.forEach((q) => {
+          const match = q === qEl;
+          q.classList.toggle('is-linked', match);
+          q.classList.toggle('is-dimmed', !match);
+        });
+        isoPlates.forEach((p) => {
+          const match = layers.includes(p.getAttribute('data-du-layer'));
+          p.classList.toggle('is-linked', match);
+          p.classList.toggle('is-dimmed', !match);
+        });
+      };
+
+      const clearIsoLinks = () => {
+        const activeQ = qCards.find((c) => c.classList.contains('is-revealed'));
+        if (activeQ) {
+          linkFromQ(activeQ);
+          return;
+        }
+        isoPlates.forEach((p) => p.classList.remove('is-linked', 'is-dimmed'));
+        qCards.forEach((q) => q.classList.remove('is-linked', 'is-dimmed'));
+      };
+
+      const linkFromPlate = (layerId) => {
+        isoPlates.forEach((p) => {
+          const match = p.getAttribute('data-du-layer') === layerId;
+          p.classList.toggle('is-linked', match);
+          p.classList.toggle('is-dimmed', !match);
+        });
+        qCards.forEach((q) => {
+          const layers = (q.getAttribute('data-du-layers') || '').split(',');
+          const match = layers.includes(layerId);
+          q.classList.toggle('is-linked', match);
+          q.classList.toggle('is-dimmed', !match);
+        });
+      };
+
+      qCards.forEach((q) => {
+        q.addEventListener('mouseenter', () => linkFromQ(q));
+        q.addEventListener('focus', () => linkFromQ(q));
+        q.addEventListener('mouseleave', clearIsoLinks);
+        q.addEventListener('blur', clearIsoLinks);
+        q.addEventListener('click', () => {
+          const ans = q.querySelector('.du-q-answer');
+          if (!ans) return;
+          const willOpen = ans.hidden;
+
+          qCards.forEach((card) => {
+            const cAns = card.querySelector('.du-q-answer');
+            if (cAns) cAns.hidden = true;
+            card.classList.remove('is-revealed');
+          });
+
+          if (willOpen) {
+            ans.hidden = false;
+            q.classList.add('is-revealed');
+            if (qContainer) qContainer.classList.add('has-open-q');
+            linkFromQ(q);
+          } else {
+            if (qContainer) qContainer.classList.remove('has-open-q');
+            clearIsoLinks();
+          }
+        });
+      });
+
+      isoPlates.forEach((plate) => {
+        const lid = plate.getAttribute('data-du-layer');
+        plate.addEventListener('mouseenter', () => linkFromPlate(lid));
+        plate.addEventListener('focus', () => linkFromPlate(lid));
+        plate.addEventListener('mouseleave', clearIsoLinks);
+        plate.addEventListener('blur', clearIsoLinks);
+        plate.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            plate.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          }
+        });
+      });
+    }
+
+    // 2. Slide 14: Swiss Visual Matrix (SIGNAL & NETZ) with 0.4-second dynamic Stoss trigger
+    const matrixRoot = duRoot.querySelector('#duSamplingMatrix');
+    const slide14Panel = matrixRoot ? matrixRoot.closest('.stage-step-panel') : null;
+    const slide14TabBtn = duRoot.querySelector('.stage-step-btn[data-step="1"]');
+    const matrixCols = Array.from(duRoot.querySelectorAll('#duSamplingMatrix [data-du-col]'));
+    const netRawSvg = duRoot.querySelector('#duNetRawSvg');
+    const hybridNetCell = duRoot.querySelector('.du-m-cell--net[data-du-col="hybrid"]');
+    const waveSvgs = {
+      '1h': duRoot.querySelector('#duWave1h'),
+      raw: duRoot.querySelector('#duWaveRaw'),
+      hybrid: duRoot.querySelector('#duWaveHybrid')
+    };
+
+    const yG = (g) => 144 - (g / 0.7) * 122; // bottom=144 (0.0g), top=22 (0.7g)
+
+    const initWaveScaffold = (svgEl) => {
+      if (!svgEl) return null;
+      const bottom = 144;
+      const top = 22;
+      const alarmY = yG(0.35);
+      svgEl.innerHTML =
+        `<line x1="34" y1="16" x2="34" y2="${bottom}" stroke="#595959" stroke-width="1.2" />` +
+        `<line x1="34" y1="${bottom}" x2="288" y2="${bottom}" stroke="#595959" stroke-width="1.2" />` +
+        `<line x1="34" y1="${alarmY.toFixed(1)}" x2="288" y2="${alarmY.toFixed(1)}" stroke="#c06038" stroke-width="1.4" stroke-dasharray="5 3" />` +
+        `<text x="29" y="${(alarmY + 3).toFixed(1)}" text-anchor="end" fill="#c06038" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">0.35</text>` +
+        `<text x="29" y="${(bottom + 3).toFixed(1)}" text-anchor="end" fill="#8a867a" font-family="ui-monospace, monospace" font-size="9.5">0.0</text>` +
+        `<text x="29" y="${(top + 4).toFixed(1)}" text-anchor="end" fill="#8a867a" font-family="ui-monospace, monospace" font-size="9.5">0.7</text>` +
+        `<g class="du-wave-live"></g>`;
+      return svgEl.querySelector('.du-wave-live');
+    };
+
+    const waveLiveGroups = {
+      '1h': initWaveScaffold(waveSvgs['1h']),
+      raw: initWaveScaffold(waveSvgs.raw),
+      hybrid: initWaveScaffold(waveSvgs.hybrid)
+    };
+
+    // Continuous waveform sampler: calm 0.05g ripple + optional damped shock burst centered at impCenterX
+    const sampleSignalAt = (x, scrollPhase, hasImpulse, impCenterX) => {
+      const ripple =
+        0.05 +
+        0.008 * Math.sin(x * 0.075 + scrollPhase) +
+        0.005 * Math.cos(x * 0.14 - scrollPhase * 0.7);
+      if (!hasImpulse) return Math.max(0.02, ripple);
+      const dx = x - impCenterX;
+      if (Math.abs(dx) > 36) return Math.max(0.02, ripple);
+      // Primary peak at dx=0 (0.62g) + secondary ring-down at dx=+16 (~0.45g)
+      const mainLobe = 0.57 * Math.exp(-(dx * dx) / 72);
+      const ringDip = -0.18 * Math.exp(-((dx - 8) * (dx - 8)) / 28);
+      const ringLobe = 0.39 * Math.exp(-((dx - 16) * (dx - 16)) / 42);
+      return Math.min(0.66, Math.max(0.02, ripple + mainLobe + ringDip + ringLobe));
+    };
+
+    const buildPolyline = (scrollPhase, hasImpulse, impCenterX) => {
+      const pts = [];
+      for (let x = 38; x <= 284; x += 4) {
+        const g = sampleSignalAt(x, scrollPhase, hasImpulse, impCenterX);
+        pts.push(x.toFixed(1) + ',' + yG(g).toFixed(1));
+      }
+      return pts.join(' ');
+    };
+
+    const renderWaveLive = (liveEl, mode, opts) => {
+      if (!liveEl) return;
+      const { scrollPhase, phase, arriveProgress } = opts;
+      const col = mode === '1h' ? '#c06038' : (mode === 'raw' ? '#3d6b99' : '#2b6f6b');
+      // Ease-out cubic glide from right edge (x=302) -> showcase anchor (x=106)
+      const eased = 1 - Math.pow(1 - arriveProgress, 3);
+      const impCenterX = 302 - eased * (302 - 106);
+      const showImpulseCurve = phase === 'arriving' || phase === 'captured';
+      const hasPeakHit = (phase === 'arriving' && impCenterX <= 268) || phase === 'captured';
+
+      let html = '';
+      if (mode === '1h') {
+        if (showImpulseCurve) {
+          const ghostPts = buildPolyline(scrollPhase, true, impCenterX);
+          html += `<polyline points="${ghostPts}" fill="none" stroke="rgba(43,111,107,0.34)" stroke-width="1.8" stroke-dasharray="3 2" />`;
+          if (impCenterX <= 284 && impCenterX >= 38) {
+            const pg = sampleSignalAt(impCenterX, scrollPhase, true, impCenterX);
+            html += `<circle cx="${impCenterX.toFixed(1)}" cy="${yG(pg).toFixed(1)}" r="3" fill="rgba(43,111,107,0.45)" />`;
+          }
+        }
+        const meanG = hasPeakHit ? (0.05 + 0.02 * Math.min(1, arriveProgress * 1.4)) : 0.05;
+        const mY = yG(meanG);
+        html += `<line x1="38" y1="${mY.toFixed(1)}" x2="284" y2="${mY.toFixed(1)}" stroke="#c06038" stroke-width="3" stroke-dasharray="7 3" />`;
+        html += '<rect x="156" y="18" width="128" height="24" rx="2" fill="#fffbee" stroke="#c06038" stroke-width="1.2" />';
+        html += `<text x="220" y="34" text-anchor="middle" fill="#c06038" font-family="ui-monospace, monospace" font-size="11" font-weight="700">${hasPeakHit ? '✕ 0.07 g' : '0.05 g'}</text>`;
+      } else {
+        const pts = buildPolyline(scrollPhase, showImpulseCurve, impCenterX);
+        html += `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" />`;
+        if (showImpulseCurve && impCenterX <= 284 && impCenterX >= 38) {
+          const pg = sampleSignalAt(impCenterX, scrollPhase, true, impCenterX);
+          html += `<circle cx="${impCenterX.toFixed(1)}" cy="${yG(pg).toFixed(1)}" r="4.5" fill="${col}" />`;
+        }
+        html += `<rect x="156" y="18" width="128" height="24" rx="2" fill="#fffbee" stroke="${col}" stroke-width="1.2" />`;
+        html += `<text x="220" y="34" text-anchor="middle" fill="${col}" font-family="ui-monospace, monospace" font-size="11" font-weight="700">${hasPeakHit ? '✓ 0.62 g' : '0.05 g'}</text>`;
+      }
+      liveEl.innerHTML = html;
+    };
+
+    if (netRawSvg) {
+      let nh = '';
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 8; c++) {
+          const x = 14 + c * 14;
+          const y = 16 + r * 14;
+          nh += `<rect x="${x}" y="${y}" width="10" height="10" rx="1" fill="#3d6b99" opacity="${c > 5 ? '0.92' : '0.68'}" />`;
+        }
+      }
+      nh += '<line x1="142" y1="12" x2="142" y2="72" stroke="#c06038" stroke-width="3.5" />';
+      nh += '<circle cx="142" cy="42" r="11" fill="#fffbee" stroke="#c06038" stroke-width="1.6" />';
+      nh += '<text x="142" y="46" text-anchor="middle" fill="#c06038" font-family="ui-monospace, monospace" font-size="11" font-weight="700">✕</text>';
+      nh += '<line x1="154" y1="42" x2="206" y2="42" stroke="#3d6b99" stroke-width="2" stroke-dasharray="3 4" opacity="0.55" />';
+      nh += '<text x="252" y="46" text-anchor="middle" fill="#c06038" font-family="ui-monospace, monospace" font-size="13" font-weight="700">1.7 TB</text>';
+      nh += '<text x="150" y="90" text-anchor="middle" fill="#c06038" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">Netz &amp; Kosten blockiert</text>';
+      netRawSvg.innerHTML = nh;
+    }
+
+    if (matrixRoot && slide14Panel && waveLiveGroups['1h'] && waveLiveGroups.raw && waveLiveGroups.hybrid) {
+      const COUNTDOWN_MS = 400;
+      const ARRIVE_MS = 850;
+      const mState = {
+        phase: 'normal', // 'normal' | 'armed' | 'arriving' | 'captured'
+        focus: null,
+        scrollPhase: 0,
+        armedAt: 0,
+        arriveProgress: 0,
+        rafId: null,
+        lastTs: 0,
+        lastActivatedAt: performance.now(),
+        pulseTriggered: false
+      };
+
+      const renderColumns = () => {
+        const activeCol = mState.focus || 'hybrid';
+        matrixCols.forEach((el) => {
+          const colId = el.getAttribute('data-du-col');
+          const match = colId === activeCol;
+          if (el.classList.contains('du-m-head')) {
+            el.classList.toggle('is-active', match);
+            el.classList.toggle('is-dimmed', Boolean(mState.focus) && !match);
+            el.setAttribute('aria-pressed', mState.focus === colId ? 'true' : 'false');
+          } else {
+            el.classList.toggle('is-col-active', match);
+            el.classList.toggle('is-dimmed', Boolean(mState.focus) && !match);
+          }
+        });
+      };
+
+      const drawAllWaves = () => {
+        const opts = {
+          scrollPhase: mState.scrollPhase,
+          phase: mState.phase,
+          arriveProgress: mState.arriveProgress
+        };
+        renderWaveLive(waveLiveGroups['1h'], '1h', opts);
+        renderWaveLive(waveLiveGroups.raw, 'raw', opts);
+        renderWaveLive(waveLiveGroups.hybrid, 'hybrid', opts);
+      };
+
+      const stopRaf = () => {
+        if (mState.rafId !== null) {
+          cancelAnimationFrame(mState.rafId);
+          mState.rafId = null;
+        }
+      };
+
+      const tick = (ts) => {
+        mState.rafId = null;
+        if (!slide14Panel.classList.contains('is-active') || mState.phase === 'captured') {
+          return;
+        }
+        const dt = mState.lastTs ? Math.min(80, ts - mState.lastTs) : 16;
+        mState.lastTs = ts;
+
+        if (mState.phase === 'normal') {
+          mState.scrollPhase += dt * 0.0045;
+        } else if (mState.phase === 'armed') {
+          mState.scrollPhase += dt * 0.0045;
+          const elapsed = ts - mState.armedAt;
+          if (elapsed >= COUNTDOWN_MS) {
+            mState.phase = 'arriving';
+            mState.arriveProgress = Math.min(1, (elapsed - COUNTDOWN_MS) / ARRIVE_MS);
+          }
+        } else if (mState.phase === 'arriving') {
+          const elapsedAfterArm = ts - mState.armedAt - COUNTDOWN_MS;
+          mState.arriveProgress = Math.min(1, elapsedAfterArm / ARRIVE_MS);
+          if (!mState.pulseTriggered && mState.arriveProgress >= 0.25) {
+            mState.pulseTriggered = true;
+            if (hybridNetCell) {
+              hybridNetCell.classList.remove('is-stoss-hit');
+              void hybridNetCell.offsetWidth;
+              hybridNetCell.classList.add('is-stoss-hit');
+            }
+          }
+          if (mState.arriveProgress >= 1) {
+            mState.phase = 'captured';
+            mState.arriveProgress = 1;
+          }
+        }
+
+        drawAllWaves();
+
+        if (mState.phase !== 'captured' && slide14Panel.classList.contains('is-active')) {
+          mState.rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      const ensureRaf = () => {
+        if (
+          mState.rafId === null &&
+          slide14Panel.classList.contains('is-active') &&
+          mState.phase !== 'captured'
+        ) {
+          mState.lastTs = 0;
+          mState.rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      const resetToNormal = () => {
+        mState.phase = 'normal';
+        mState.arriveProgress = 0;
+        mState.pulseTriggered = false;
+        if (hybridNetCell) hybridNetCell.classList.remove('is-stoss-hit');
+        drawAllWaves();
+        ensureRaf();
+      };
+
+      const armStoss = () => {
+        mState.phase = 'armed';
+        mState.armedAt = performance.now();
+        mState.arriveProgress = 0;
+        mState.pulseTriggered = false;
+        if (hybridNetCell) hybridNetCell.classList.remove('is-stoss-hit');
+        drawAllWaves();
+        ensureRaf();
+      };
+
+      const setSlide14Step = (targetStep) => {
+        if (targetStep <= 0) {
+          resetToNormal();
+        } else {
+          stopRaf();
+          mState.phase = 'captured';
+          mState.arriveProgress = 1;
+          mState.pulseTriggered = true;
+          drawAllWaves();
+        }
+      };
+
+      // Integrate seamlessly with Presentation Mode Next/Prev / clicker stepping
+      slide14Panel._revealCtrl = {
+        getStep: () => (mState.phase === 'normal' ? 0 : 1),
+        setStep: setSlide14Step,
+        max: 1,
+        advance: () => {
+          if (mState.phase !== 'normal') return false;
+          armStoss();
+          return true;
+        },
+        retreat: () => {
+          if (mState.phase === 'normal') return false;
+          resetToNormal();
+          return true;
+        }
+      };
+
+      // 2nd click anywhere on Slide 14 empty canvas or re-clicking active Slide 14 tab triggers 0.4s Stoss
+      slide14Panel.addEventListener('click', (e) => {
+        if (e.target.closest('button, a, .cite-popover')) return;
+        if (mState.phase === 'normal') armStoss();
+      });
+
+      if (slide14TabBtn) {
+        slide14TabBtn.addEventListener('click', () => {
+          if (
+            !slide14Panel.classList.contains('is-active') ||
+            performance.now() - mState.lastActivatedAt <= 180
+          ) {
+            return;
+          }
+          if (mState.phase === 'normal') {
+            armStoss();
+          } else if (mState.phase === 'captured') {
+            resetToNormal();
+          }
+        });
+      }
+
+      matrixCols.forEach((el) => {
+        el.addEventListener('click', () => {
+          const colId = el.getAttribute('data-du-col');
+          mState.focus = mState.focus === colId ? null : colId;
+          renderColumns();
+        });
+      });
+
+      let wasActive = slide14Panel.classList.contains('is-active');
+      const panelObserver = new MutationObserver(() => {
+        const isActive = slide14Panel.classList.contains('is-active');
+        if (isActive && !wasActive) {
+          mState.lastActivatedAt = performance.now();
+          ensureRaf();
+        } else if (!isActive && wasActive) {
+          stopRaf();
+        }
+        wasActive = isActive;
+      });
+      panelObserver.observe(slide14Panel, { attributes: true, attributeFilter: ['class'] });
+
+      renderColumns();
+      resetToNormal();
+    }
+
+    // 2. Slide 14: Bidirectional hover/focus highlight between faults (F1-F4) & sensors
+    const faultNodes = Array.from(duRoot.querySelectorAll('.du-fault-node'));
+    const sensorCards = Array.from(duRoot.querySelectorAll('.du-sensor-card'));
+    if (faultNodes.length && sensorCards.length) {
+      const clearLinks = () => {
+        faultNodes.forEach((f) => f.classList.remove('is-linked', 'is-dimmed'));
+        sensorCards.forEach((s) => s.classList.remove('is-linked', 'is-dimmed'));
+      };
+
+      const linkFault = (faultId) => {
+        faultNodes.forEach((f) => {
+          const match = f.getAttribute('data-du-fault') === faultId;
+          f.classList.toggle('is-linked', match);
+          f.classList.toggle('is-dimmed', !match);
+        });
+        sensorCards.forEach((s) => {
+          const detects = (s.getAttribute('data-du-detects') || '').split(',');
+          const match = detects.includes(faultId);
+          s.classList.toggle('is-linked', match);
+          s.classList.toggle('is-dimmed', !match);
+        });
+      };
+
+      const linkSensor = (sensorEl) => {
+        const detects = (sensorEl.getAttribute('data-du-detects') || '').split(',');
+        sensorCards.forEach((s) => {
+          const match = s === sensorEl;
+          s.classList.toggle('is-linked', match);
+          s.classList.toggle('is-dimmed', !match);
+        });
+        faultNodes.forEach((f) => {
+          const match = detects.includes(f.getAttribute('data-du-fault'));
+          f.classList.toggle('is-linked', match);
+          f.classList.toggle('is-dimmed', !match);
+        });
+      };
+
+      faultNodes.forEach((node) => {
+        const fid = node.getAttribute('data-du-fault');
+        node.addEventListener('mouseenter', () => linkFault(fid));
+        node.addEventListener('focus', () => linkFault(fid));
+        node.addEventListener('mouseleave', clearLinks);
+        node.addEventListener('blur', clearLinks);
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            node.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          }
+        });
+      });
+
+      sensorCards.forEach((card) => {
+        card.addEventListener('mouseenter', () => linkSensor(card));
+        card.addEventListener('mouseleave', clearLinks);
+      });
+    }
+  }
+
   // Initial modular section setup, layout & render
   initSlideStepReveals();
   initBusinessCaseDilemma();
   initStakeholderSpider();
+  initSection03Visuals();
   initSwissMapSpotlight();
   initServiceTiers();
   initModularSections();

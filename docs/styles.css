@@ -6316,3 +6316,632 @@ body.is-beamer-mode .wartung-pf-svg {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Section 03 (Data Understanding): Slides 13-16
+   ========================================================================== */
+
+.stage-step-panel.is-diving .du-d1b-grid,
+.stage-step-panel.is-diving .du-stack-grid,
+.stage-step-panel.is-diving .du-sampling-grid,
+.stage-step-panel.is-diving .du-pilot-grid,
+.stage-step-panel.is-diving .du-fleet-layout {
+  display: none;
+}
+
+.du-col-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.1rem;
+}
+
+/* --- Slide 13: Exploded Two-Zone Isometric Tower (D1-B) + Visual Question Cards --- */
+.du-d1b-grid {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: clamp(1rem, 2.2vw, 2rem);
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.du-iso-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 0;
+  height: 100%;
+}
+
+.du-iso-svg {
+  width: auto;
+  height: clamp(340px, 56vh, 620px);
+  max-width: clamp(320px, 46vw, 720px);
+  aspect-ratio: 520 / 458;
+  display: block;
+  overflow: visible;
+}
+
+.du-iso-plate {
+  cursor: pointer;
+  transition: opacity 0.16s ease, transform 0.18s ease;
+}
+
+.du-iso-plate:focus-visible {
+  outline: none;
+}
+
+.du-iso-plate:hover,
+.du-iso-plate.is-linked {
+  transform: translateY(-4px);
+}
+
+.du-iso-plate:hover .du-iso-face,
+.du-iso-plate.is-linked .du-iso-face {
+  fill: var(--bg-subtle);
+  stroke: var(--text-strong);
+  stroke-width: 1.7;
+}
+
+.du-iso-plate.is-dimmed {
+  opacity: 0.34;
+}
+
+.du-d1b-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  height: 100%;
+  min-height: 0;
+  justify-content: center;
+}
+
+.du-q-card,
+.du-arch-card,
+.du-table-card {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  background: var(--bg);
+  border: 1px solid rgba(89, 89, 89, 0.28);
+  border-left: 4px solid var(--du-c, var(--c-vib));
+  border-radius: 2px;
+  font-family: inherit;
+  transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.du-q-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.84rem 1.02rem;
+  flex: 1 1 auto;
+}
+
+.du-q-card:hover,
+.du-q-card:focus-visible,
+.du-q-card.is-linked,
+.du-q-card.is-revealed,
+.du-arch-card:hover,
+.du-arch-card:focus-visible,
+.du-table-card:hover,
+.du-table-card:focus-visible {
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+  border-left-color: var(--du-c, var(--c-vib));
+  outline: none;
+}
+
+.du-q-card.is-dimmed {
+  opacity: 0.38;
+}
+
+.du-q-ask {
+  margin: 0;
+  font-size: clamp(1.24rem, 1.9vw, 1.85rem);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.24;
+}
+
+.du-q-answer {
+  margin-top: 0.38rem;
+  padding-top: 0.44rem;
+  border-top: 1px dashed rgba(89, 89, 89, 0.28);
+  width: 100%;
+}
+
+.du-q-answer[hidden] {
+  display: none;
+}
+
+.du-mini-svg {
+  width: 100%;
+  height: auto;
+  max-height: 96px;
+  display: block;
+}
+
+.du-d1b-questions.has-open-q .du-q-card.is-revealed {
+  flex: 1 1 auto;
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 0.92rem 1.08rem 0.95rem;
+  gap: 0.45rem;
+  opacity: 1;
+}
+
+.du-d1b-questions.has-open-q .du-q-card.is-revealed .du-q-ask {
+  font-size: clamp(1.12rem, 1.55vw, 1.58rem);
+}
+
+.du-d1b-questions.has-open-q .du-q-card.is-revealed .du-q-answer {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 0.15rem;
+  padding-top: 0.58rem;
+}
+
+.du-d1b-questions.has-open-q .du-q-card.is-revealed .du-mini-svg {
+  width: 100%;
+  height: auto;
+  max-height: clamp(200px, 44vh, 520px);
+}
+
+.du-d1b-questions.has-open-q .du-q-card:not(.is-revealed) {
+  flex: 0 0 auto;
+  padding: 0.56rem 1.02rem;
+  gap: 0.12rem;
+  opacity: 0.74;
+}
+
+.du-d1b-questions.has-open-q .du-q-card:not(.is-revealed):hover,
+.du-d1b-questions.has-open-q .du-q-card:not(.is-revealed):focus-visible {
+  opacity: 1;
+}
+
+.du-d1b-questions.has-open-q .du-q-card:not(.is-revealed) .du-q-ask {
+  font-size: clamp(0.95rem, 1.15vw, 1.2rem);
+}
+
+/* --- Slide 14: Swiss Visual Matrix (SIGNAL & NETZ) --- */
+@keyframes duEdgePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.du-m-cell--net.is-stoss-hit #duEdgeEventGroup rect {
+  animation: duEdgePulse 0.42s ease-in-out 2;
+}
+
+.du-sampling-matrix {
+  display: grid;
+  grid-template-columns: clamp(54px, 4.8vw, 76px) repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto minmax(0, 1.3fr) minmax(0, 0.92fr);
+  gap: clamp(0.55rem, 1vw, 0.85rem);
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.du-m-rowlabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-subtle);
+  border: 1px solid rgba(89, 89, 89, 0.2);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 0.9vw, 0.84rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-strong);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 0.4rem 0;
+}
+
+.du-m-head {
+  border-left: 4px solid var(--du-c, var(--c-vib));
+  padding: clamp(0.48rem, 0.9vw, 0.72rem) clamp(0.65rem, 1.1vw, 0.95rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.du-m-head:hover,
+.du-m-head.is-active {
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+  border-left-color: var(--du-c, var(--c-vib));
+}
+
+.du-m-name {
+  font-size: clamp(0.95rem, 1.25vw, 1.16rem);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+
+.du-m-tag {
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 0.86vw, 0.82rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.du-m-cell {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--bg);
+  border: 1px solid rgba(89, 89, 89, 0.24);
+  border-radius: 2px;
+  padding: clamp(0.32rem, 0.7vw, 0.58rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.du-m-cell:hover,
+.du-m-cell.is-col-active {
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+}
+
+.du-m-head.is-dimmed,
+.du-m-cell.is-dimmed {
+  opacity: 0.34;
+}
+
+.du-m-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.du-m-cell--signal .du-m-svg {
+  max-height: clamp(135px, 28vh, 270px);
+}
+
+.du-m-cell--net .du-m-svg {
+  max-height: clamp(92px, 18vh, 175px);
+}
+
+/* --- Slide 14: Pilot Sensorik & 4 Faults --- */
+.du-pilot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.8rem);
+  align-items: center;
+  flex: 1 1 auto;
+}
+
+.du-pilot-stage {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.du-pilot-svg {
+  width: auto;
+  height: clamp(280px, 48vh, 520px);
+  max-width: clamp(320px, 48vw, 740px);
+  aspect-ratio: 460 / 330;
+  display: block;
+}
+
+.du-fault-node {
+  cursor: pointer;
+  transition: opacity 0.16s ease;
+}
+
+.du-fault-node:hover rect:first-child,
+.du-fault-node:focus-visible rect:first-child,
+.du-fault-node.is-linked rect:first-child {
+  fill: var(--bg-subtle);
+  stroke: var(--text-strong);
+  stroke-width: 1.6;
+}
+
+.du-fault-node:focus-visible {
+  outline: none;
+}
+
+.du-fault-node.is-dimmed {
+  opacity: 0.38;
+}
+
+.du-sensors-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.du-sensor-card {
+  border-left: 4px solid var(--du-c, var(--c-vib));
+  padding: 0.52rem 0.82rem;
+  gap: 0.14rem;
+  cursor: default;
+  transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.du-sensor-card:hover,
+.du-sensor-card.is-linked {
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+  border-left-color: var(--du-c, var(--c-vib));
+}
+
+.du-sensor-card.is-dimmed {
+  opacity: 0.38;
+}
+
+.du-sensor-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.du-sensor-top strong {
+  font-size: clamp(0.88rem, 1.08vw, 0.98rem);
+  color: var(--text-strong);
+}
+
+.du-sensor-unit {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.du-sensor-card small {
+  font-size: clamp(0.79rem, 0.92vw, 0.86rem);
+  color: var(--text-muted);
+  line-height: 1.32;
+}
+
+/* --- Slide 15: Fleet Time Jump (+12 Months) --- */
+.du-fleet-layout {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.65rem, 1.25vw, 0.9rem);
+  flex: 1 1 auto;
+}
+
+.du-jump-strip {
+  border-left: 4px solid var(--c-vib);
+  padding: 0.58rem 0.95rem;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.05rem;
+}
+
+.du-jump-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.du-jump-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c-vib);
+}
+
+.du-jump-node strong {
+  font-size: clamp(0.92rem, 1.12vw, 1.04rem);
+  color: var(--text-strong);
+}
+
+.du-jump-arrow {
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 0.95vw, 0.88rem);
+  font-weight: 700;
+  color: var(--text-strong);
+  background: var(--bg-subtle);
+  border: 1px solid rgba(89, 89, 89, 0.28);
+  border-radius: 2px;
+  padding: 0.2rem 0.55rem;
+}
+
+.du-jump-note {
+  margin: 0;
+  flex: 1 1 220px;
+  font-size: clamp(0.82rem, 0.98vw, 0.92rem);
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.du-fleet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+  align-items: stretch;
+  flex: 1 1 auto;
+}
+
+.du-schema-col,
+.du-traps-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.44rem;
+}
+
+.du-table-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.14rem;
+  padding: 0.52rem 0.85rem;
+  flex: 1 1 auto;
+}
+
+.du-table-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.du-table-head strong {
+  font-size: clamp(0.9rem, 1.08vw, 1rem);
+  color: var(--text-strong);
+}
+
+.du-table-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--du-c, var(--c-vib));
+}
+
+.du-table-card small {
+  font-size: clamp(0.79rem, 0.92vw, 0.86rem);
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.du-trap-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-left: 4px solid var(--du-c, var(--c-vib));
+  padding: 0.66rem 0.92rem;
+  gap: 0.2rem;
+  flex: 1 1 auto;
+}
+
+.du-trap-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--du-c, var(--c-vib));
+}
+
+.du-trap-card strong {
+  font-size: clamp(0.92rem, 1.12vw, 1.02rem);
+  color: var(--text-strong);
+  line-height: 1.25;
+}
+
+.du-trap-card p {
+  margin: 0;
+  font-size: clamp(0.82rem, 0.96vw, 0.91rem);
+  color: var(--text-muted);
+  line-height: 1.38;
+}
+
+/* Beamer Mode Refinements for Section 03 */
+body.is-beamer-mode .du-iso-svg {
+  width: auto;
+  height: 100%;
+  max-height: clamp(370px, 66vh, 740px);
+  max-width: clamp(340px, 46vw, 820px);
+}
+
+body.is-beamer-mode .du-m-head {
+  padding: 0.78rem 1rem;
+}
+
+body.is-beamer-mode .du-m-name {
+  font-size: clamp(1.06rem, 1.55vw, 1.4rem);
+}
+
+body.is-beamer-mode .du-m-tag {
+  font-size: clamp(0.8rem, 1.05vw, 1rem);
+}
+
+body.is-beamer-mode .du-m-cell--signal .du-m-svg {
+  max-height: clamp(160px, 34vh, 340px);
+}
+
+body.is-beamer-mode .du-m-cell--net .du-m-svg {
+  max-height: clamp(104px, 21vh, 215px);
+}
+
+body.is-beamer-mode .du-pilot-svg {
+  width: auto;
+  height: 100%;
+  max-height: clamp(320px, 62vh, 640px);
+  max-width: clamp(360px, 48vw, 840px);
+}
+
+body.is-beamer-mode .du-q-card {
+  padding: 0.92rem 1.1rem;
+}
+
+body.is-beamer-mode .du-q-ask {
+  font-size: clamp(1.36rem, 2.2vw, 2.1rem);
+}
+
+body.is-beamer-mode .du-d1b-questions.has-open-q .du-q-card.is-revealed .du-q-answer {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+body.is-beamer-mode .du-d1b-questions.has-open-q .du-q-card.is-revealed .du-mini-svg {
+  width: 100%;
+  height: 100%;
+  max-height: clamp(220px, 50vh, 580px);
+}
+
+body.is-beamer-mode .du-sensor-card,
+body.is-beamer-mode .du-table-card {
+  padding: 0.62rem 0.92rem;
+}
+
+@media (max-width: 860px) {
+  .du-d1b-grid,
+  .du-pilot-grid,
+  .du-fleet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .du-sampling-matrix {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .du-m-corner,
+  .du-m-rowlabel {
+    display: none;
+  }
+
+  .du-iso-svg,
+  .du-pilot-svg {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+}

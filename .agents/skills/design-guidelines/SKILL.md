@@ -102,6 +102,9 @@ Never invent rounded gradient pills or ad-hoc button styles when an existing dec
   - Overlay multiple stakeholder profiles simultaneously on a `5`-axis concentric pentagon web (`fill-opacity: 0.09`, `stroke-width: 1.75 px` at rest; `:hover` / `.is-emphasized` rises to `fill-opacity: 0.24`, `stroke-width: 2.75 px` while non-focused profiles fade to `opacity: 0.16`).
   - Keep a `#fffbee` circular center halo (`r = 28 px`, `1 px solid rgba(89, 89, 89, 0.28)`) so radial spokes start outside an inset isometric asset (`deltaco-ft-532.svg`) without overlapping strokes.
   - Pair each persona with a `46×46` circular editorial `.svg` portrait (`#f7f2e2` fill + `1.6 px` domain-accent ring) inside `.sh-node` Arduino plaques stored under `docs/assets/slides/<slide-slug>/`.
+- **Synchronized Visual Comparison Matrix (e.g. Slide 14 `.du-sampling-matrix`):**
+  - Align `3` architectures across synchronized visual rows (`SIGNAL` / `NETZ`) using CSS Grid (`clamp(54px, 4.8vw, 76px) repeat(3, minmax(0, 1fr))`), collapsing cleanly to `1fr` below `860 px` with `.du-m-corner, .du-m-rowlabel` hidden.
+  - Use vertical rotated monospace row labels (`.du-m-rowlabel`, `writing-mode: vertical-rl; transform: rotate(180deg);`, `--bg-subtle` fill, `1 px solid rgba(89, 89, 89, 0.2)` border, `2 px` radius), Arduino-styled `.du-m-head` column headers (`4 px` left `--du-c` strip), and clickable `.du-m-cell` SVG containers (`--bg` fill, `1 px solid rgba(89, 89, 89, 0.24)`, shifting to `--bg-subtle` + `--text-strong` border when focused and dimming non-focused columns via `.is-dimmed { opacity: 0.34; }`).
 - Verify every new or modified diagram visually in both Normal Mode and Presentation Mode (`P`) at `1280×800` and `1920×1080`.
 
 ---
