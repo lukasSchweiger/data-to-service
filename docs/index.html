@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=120" />
+  <link rel="stylesheet" href="styles.css?v=128" />
 </head>
 <body>
   <div class="page-container">
@@ -4359,50 +4359,95 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
           <div class="stage-visual-card orig-slide-deck" data-stage-for="evaluation">
             <div class="stage-card-topbar">
               <div class="stage-step-pills" role="tablist" aria-label="Evaluation und Deployment Slides">
-                <button class="stage-step-btn is-active" type="button" data-step="0" role="tab" aria-selected="true">18 · Confusion Matrix</button>
-                <button class="stage-step-btn" type="button" data-step="1" role="tab" aria-selected="false">19 · Service-Ökonomie</button>
-                <button class="stage-step-btn" type="button" data-step="2" role="tab" aria-selected="false">20 · Deployment &amp; Twin</button>
+                <button class="stage-step-btn is-active" type="button" data-step="0" role="tab" aria-selected="true">21 · Confusion Matrix</button>
+                <button class="stage-step-btn" type="button" data-step="1" role="tab" aria-selected="false">22 · Service-Ökonomie</button>
+                <button class="stage-step-btn" type="button" data-step="2" role="tab" aria-selected="false">23 · Deployment &amp; Twin</button>
               </div>
-              <span class="stage-step-counter" data-prefix="Slide">Slide 18 / 20</span>
+              <span class="stage-step-counter" data-prefix="Slide">Slide 21 / 23</span>
             </div>
 
             <div class="stage-panels orig-slide-panels">
-              <!-- Slide 18: Confusion Matrix & Context Matters -->
+              <!-- Slide 21: Confusion Matrix & Threshold τ -->
               <div class="stage-step-panel orig-slide-panel is-active" data-step="0" data-slide-tab="Confusion Matrix">
                 <div>
-                  <h2 class="orig-slide-title">Phase 5: Evaluation — Confusion Matrix &amp; Context Matters</h2>
+                  <h2 class="orig-slide-title">Phase 5: Evaluation — Confusion Matrix &amp; Schwelle τ</h2>
                 </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM Phase 5</span>
-                    <span class="skel-time-badge">~15 min</span>
-                  </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Lernziel</span>
-                      <ul class="skel-list">
-                        <li><strong>Accuracy täuscht bei seltenen Ausfällen:</strong> Bei 99 % Normalbetrieb erreicht ein blindes «Alles OK»-Modell 99 % Accuracy — und verpasst jeden Schaden.</li>
-                        <li><strong>Recall vs. Precision je Szenario:</strong> Im Predictive Maintenance wiegt ein verpasster Ausfall (FN) meist schwerer als ein Fehlalarm (FP); beim Spam-Filter gilt das Gegenteil.</li>
-                      </ul>
-                    </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Interaktion (aus sse.lukasschweiger.ch)</span>
-                        <h3 class="skel-widget-title">Editierbare 2×2 Confusion Matrix + 4 Szenario-Presets</h3>
-                        <p class="skel-widget-desc">Live-Eingabefelder für TP, FN, FP, TN mit 4 Presets (Predictive Maintenance, Cancer Screening, Spam Filtering, Credit Card Fraud) und sofortiger Berechnung von Recall, Precision &amp; F1.</p>
-                      </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">PdM (Recall)</span>
-                        <span class="skel-pill">Screening (Recall)</span>
-                        <span class="skel-pill">Spam (Precision)</span>
-                        <span class="skel-pill">Fraud (F1)</span>
+
+                <div class="ml-split2-grid cm-split-grid" id="evCmStage">
+                  <!-- Left: 100-Fan Score Distribution + Direct Threshold Line τ (revealed on Step 1) -->
+                  <div class="info-box ml-visual-card cm-visual-card" id="evCmCard" style="--ml-c: var(--c-press);">
+                    <div class="ml-visual-head">
+                      <strong>100 Ventilatoren · Anomalie-Score</strong>
+                      <div class="ml-pill-group" role="group" aria-label="Schwellwert-Presets">
+                        <button type="button" class="btn-pill" data-ev-cm-preset="30" aria-pressed="false">PdM</button>
+                        <button type="button" class="btn-pill active" data-ev-cm-preset="50" aria-pressed="true">Balance</button>
+                        <button type="button" class="btn-pill ml-lbl-reality-btn" data-ev-cm-preset="95" aria-pressed="false">⚠ Blind OK</button>
                       </div>
                     </div>
+
+                    <svg id="evCmScoreSvg" class="cm-score-svg" viewBox="0 0 500 228" role="img" aria-label="Anomalie-Score Verteilung von 100 Ventilatoren mit verschiebbarer Trennlinie Tau"></svg>
+
+                    <div class="cm-slider-clean">
+                      <span class="cm-slider-end">Sensibel</span>
+                      <input type="range" id="evCmSlider" min="15" max="95" value="50" step="5" aria-label="Alarm-Schwellwert Tau" />
+                      <span class="cm-slider-end">Streng</span>
+                    </div>
+                  </div>
+
+                  <!-- Right: 2x2 Confusion Matrix (Step 0 hero) + 4 Formula-Spotlight Metrics (Step 1) -->
+                  <div class="cm-right-col">
+                    <div class="cm-2x2" id="evCmMatrix" role="group" aria-label="2 mal 2 Confusion Matrix">
+                      <div class="cm-axis-top">Vorhersage</div>
+                      <div class="cm-axis-left">Realität</div>
+                      <div style="grid-column: 2; grid-row: 2;" aria-hidden="true"></div>
+                      <div class="cm-col-hdr" style="grid-column: 3; grid-row: 2;">Alarm <small>≥ τ</small></div>
+                      <div class="cm-col-hdr" style="grid-column: 4; grid-row: 2;">Ruhe <small>&lt; τ</small></div>
+
+                      <div class="cm-row-hdr" style="grid-column: 2; grid-row: 3;">Defekt <small>10</small></div>
+                      <div class="cm-cell" style="--cell-accent: var(--c-vib); grid-column: 3; grid-row: 3;" data-ev-cm-cell="tp" role="button" tabindex="0" aria-pressed="false">
+                        <div class="cm-cell-head"><span class="cm-cell-code">TP <span class="cm-cell-full">· True Positive</span></span><span class="cm-cell-role" data-ev-cm-role="tp">Erkannt</span></div>
+                        <div class="cm-cell-mid"><span class="cm-cell-big" id="evCmTP">8</span><span class="cm-cell-intro-sub">Ausfall rechtzeitig erkannt</span></div>
+                      </div>
+                      <div class="cm-cell" style="--cell-accent: var(--c-temp); grid-column: 4; grid-row: 3;" data-ev-cm-cell="fn" role="button" tabindex="0" aria-pressed="false">
+                        <div class="cm-cell-head"><span class="cm-cell-code">FN <span class="cm-cell-full">· False Negative</span></span><span class="cm-cell-role" data-ev-cm-role="fn">Stillstand</span></div>
+                        <div class="cm-cell-mid"><span class="cm-cell-big" id="evCmFN">2</span><span class="cm-cell-intro-sub">Ungeplanter Stillstand</span></div>
+                      </div>
+
+                      <div class="cm-row-hdr" style="grid-column: 2; grid-row: 4;">Normal <small>90</small></div>
+                      <div class="cm-cell" style="--cell-accent: var(--c-snd); grid-column: 3; grid-row: 4;" data-ev-cm-cell="fp" role="button" tabindex="0" aria-pressed="false">
+                        <div class="cm-cell-head"><span class="cm-cell-code">FP <span class="cm-cell-full">· False Positive</span></span><span class="cm-cell-role" data-ev-cm-role="fp">Fehlalarm</span></div>
+                        <div class="cm-cell-mid"><span class="cm-cell-big" id="evCmFP">6</span><span class="cm-cell-intro-sub">Unnötige Anfahrt</span></div>
+                      </div>
+                      <div class="cm-cell" style="--cell-accent: var(--c-press); grid-column: 4; grid-row: 4;" data-ev-cm-cell="tn" role="button" tabindex="0" aria-pressed="false">
+                        <div class="cm-cell-head"><span class="cm-cell-code">TN <span class="cm-cell-full">· True Negative</span></span><span class="cm-cell-role" data-ev-cm-role="tn">Korrekt OK</span></div>
+                        <div class="cm-cell-mid"><span class="cm-cell-big" id="evCmTN">84</span><span class="cm-cell-intro-sub">Normalbetrieb ruhig</span></div>
+                      </div>
+                    </div>
+
+                    <div class="cm-metrics-2x2" id="evCmMetrics" role="group" aria-label="Evaluations-Metriken mit Formel-Spotlight">
+                      <button type="button" class="info-box info-box--interactive cm-kpi" style="--info-accent: var(--c-press);" data-ev-cm-metric="acc" aria-pressed="false">
+                        <div class="cm-kpi-head"><span class="cm-kpi-lbl">Accuracy</span><span class="cm-kpi-val" data-ev-v="acc">92.0 %</span></div>
+                        <div class="cm-kpi-frac" data-ev-f="acc">(TP+TN) / Alle = 92/100</div>
+                      </button>
+                      <button type="button" class="info-box info-box--interactive cm-kpi" style="--info-accent: var(--c-vib);" data-ev-cm-metric="rec" aria-pressed="false">
+                        <div class="cm-kpi-head"><span class="cm-kpi-lbl">Recall</span><span class="cm-kpi-val" data-ev-v="rec">80.0 %</span></div>
+                        <div class="cm-kpi-frac" data-ev-f="rec">TP / (TP+FN) = 8/10</div>
+                      </button>
+                      <button type="button" class="info-box info-box--interactive cm-kpi" style="--info-accent: var(--c-snd);" data-ev-cm-metric="prec" aria-pressed="false">
+                        <div class="cm-kpi-head"><span class="cm-kpi-lbl">Precision</span><span class="cm-kpi-val" data-ev-v="prec">57.1 %</span></div>
+                        <div class="cm-kpi-frac" data-ev-f="prec">TP / (TP+FP) = 8/14</div>
+                      </button>
+                      <button type="button" class="info-box info-box--interactive cm-kpi" style="--info-accent: var(--c-mag);" data-ev-cm-metric="f1" aria-pressed="false">
+                        <div class="cm-kpi-head"><span class="cm-kpi-lbl">F1-Score</span><span class="cm-kpi-val" data-ev-v="f1">66.7 %</span></div>
+                        <div class="cm-kpi-frac" data-ev-f="f1">2·P·R / (P+R)</div>
+                      </button>
+                    </div>
                   </div>
                 </div>
+
                 <div class="orig-slide-footer">
                   <span class="orig-slide-citation"></span>
-                  <span class="orig-slide-num" aria-label="Slide 18">18</span>
+                  <span class="orig-slide-num" aria-label="Slide 21">21</span>
                 </div>
               </div>
 
@@ -4532,7 +4577,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=68"></script>
+  <script src="app.js?v=77"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>

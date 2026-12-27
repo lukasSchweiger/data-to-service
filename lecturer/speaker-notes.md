@@ -142,9 +142,10 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 
 ## 13.30 – 14.15 | Block 5 – Evaluation, Service-Ökonomie & Deployment (05 / Evaluation & Deployment)
 
-### 21 · Confusion Matrix — Context Matters (`confusion-matrix`)
-- **Klick:** Zwischen *Predictive Maintenance* (Fokus *Recall*), *Cancer Screening*, *Spam Filtering* (Fokus *Precision*) und *Fraud* wechseln und live Werte in TP/FN/FP/TN anpassen.
-- **Kernbotschaft:** Bei seltenen Maschinenausfällen ist reine Accuracy wertlos; der Geschäftskontext bestimmt, ob *Recall* oder *Precision* Priorität hat.
+### 21 · Confusion Matrix — Schwelle τ, Fehlerarten & Metriken (`confusion-matrix`)
+- **Klick:** Im **Presentation Mode** startet die Slide bewusst reduziert mit **nur der 2×2-Confusion-Matrix** (`Step 0`; auf der normalen Webseite ist direkt alles sichtbar). **1 Klick** auf die Matrix (oder `→`) blendet die **Score-Verteilung der 100 Ventilatoren (`τ`)** und die **4 Metrik-Kacheln** ein (`←` klappt zurück). Danach `τ` im Diagramm ziehen (oder `PdM` → `Balance` → `⚠ Blind OK`) und über **Accuracy / Recall / Precision / F1** fahren/klicken, um die beteiligten Felder live in Matrix und Score-Plot hervorzuheben.
+- **Kernbotschaft:** Weil sich normale Spitzenlasten und frühe Defekte im Score-Bereich `0.35–0.70` überlappen, trennt kein Schwellwert fehlerfrei: Tieferes `τ` rettet verpasste Ausfälle (`FN → TP`), erzeugt aber mehr Fehlalarme (`TN → FP`). Bei `⚠ Blind OK` (`τ = 0.95`) zeigt sich sofort die **Accuracy-Falle** (`90 %` Accuracy bei `0 %` Recall).
+- **Brücke:** Welche Schwelle `τ` betriebswirtschaftlich optimal ist, klärt Slide 22 (*Service-Ökonomie*) über echte Franken-Preise pro Zelle.
 
 ### 22 · Service-Ökonomie — Von Metriken zu CHF (`service-oekonomie`)
 - **Klick:** FP-Anfahrtskosten (z. B. CHF 450) gegen FN-Stillstand / SLA-Pönale (z. B. CHF 8'500) abwägen und optimalen Klassifikations-Schwellwert diskutieren.

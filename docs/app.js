@@ -2788,6 +2788,7 @@ def _execute_crisp_cell(code_str, rows_json):
 
       isBeamerMode = nextMode;
       document.body.classList.toggle('is-beamer-mode', isBeamerMode);
+      document.dispatchEvent(new CustomEvent('cas:beamer-mode', { detail: { enabled: isBeamerMode } }));
 
       if (btnBeamerMode) {
         btnBeamerMode.classList.toggle('active', isBeamerMode);
@@ -5810,12 +5811,302 @@ def _execute_crisp_cell(code_str, rows_json):
     }
   }
 
+  /* ==========================================================================
+     SECTION 05 · EVALUATION & DEPLOYMENT (Slide 21 Confusion Matrix & τ)
+     ========================================================================== */
+  function initSection05Visuals() {
+    const svgEl = document.getElementById('evCmScoreSvg');
+    const slider = document.getElementById('evCmSlider');
+    const matrixEl = document.getElementById('evCmMatrix');
+    const metricsEl = document.getElementById('evCmMetrics');
+    if (!svgEl || !slider || !matrixEl || !metricsEl) return;
+
+    const panel = svgEl.closest('.stage-step-panel');
+    const stageEl = document.getElementById('evCmStage');
+    const presetBtns = Array.from(document.querySelectorAll('[data-ev-cm-preset]'));
+    const cellEls = Array.from(matrixEl.querySelectorAll('[data-ev-cm-cell]'));
+    const metricBtns = Array.from(metricsEl.querySelectorAll('[data-ev-cm-metric]'));
+
+    const FORMULA_RULES = {
+      acc: { num: ['tp', 'tn'], den: ['fn', 'fp'] },
+      rec: { num: ['tp'], den: ['fn'] },
+      prec: { num: ['tp'], den: ['fp'] },
+      f1: { num: ['tp'], den: ['fn', 'fp'] }
+    };
+
+    // Deterministic 100-fan anomaly scores: 10 real defects + 90 normal with overlap in 0.32..0.74
+    const fans = [];
+    const defScores = [92, 87, 81, 75, 69, 63, 57, 52, 42, 31];
+    for (let i = 0; i < 10; i++) {
+      fans.push({ id: i + 1, realDef: true, score: defScores[i], laneY: (i % 3) - 1 });
+    }
+    for (let i = 0; i < 90; i++) {
+      let s;
+      if (i < 6) s = 54 + i * 4;
+      else if (i < 16) s = 34 + (i - 6) * 2;
+      else s = 7 + ((i * 29) % 29);
+      fans.push({ id: i + 11, realDef: false, score: s, laneY: ((i * 7) % 5) - 2 });
+    }
+
+    const state = { step: 0, thresh: 50, hoverCell: null, pinnedCell: null, hoverMetric: null, pinnedMetric: null };
+    const x0 = 68, x1 = 488, w = x1 - x0;
+
+    const pct = (v) => (v * 100).toFixed(1) + ' %';
+
+    const isPresentation = () => document.body.classList.contains('is-beamer-mode');
+
+    const setCmStep = (next) => {
+      state.step = next ? 1 : 0;
+      if (state.step === 0) {
+        state.hoverCell = null;
+        state.pinnedCell = null;
+        state.hoverMetric = null;
+        state.pinnedMetric = null;
+      }
+      render();
+    };
+
+    const render = () => {
+      const inBeamer = isPresentation();
+      const expanded = !inBeamer || state.step === 1;
+      if (stageEl) stageEl.classList.toggle('is-cm-expanded', expanded);
+
+      const tau = state.thresh;
+      const activeMetric = expanded ? (state.hoverMetric || state.pinnedMetric) : null;
+      const activeCell = (!expanded || activeMetric) ? null : (state.hoverCell || state.pinnedCell);
+      if (panel) panel.classList.toggle('has-selection', expanded && Boolean(state.pinnedMetric || state.pinnedCell));
+
+      if (Number(slider.value) !== tau) slider.value = String(tau);
+      presetBtns.forEach((btn) => {
+        const match = Number(btn.dataset.evCmPreset) === tau;
+        btn.classList.toggle('active', match);
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+
+      const sx = (score) => x0 + (score / 100) * w;
+      const tx = sx(tau);
+
+      let tp = 0, fn = 0, fp = 0, tn = 0;
+      fans.forEach((f) => {
+        const pred = f.score >= tau;
+        if (f.realDef && pred) tp++;
+        else if (f.realDef && !pred) fn++;
+        else if (!f.realDef && pred) fp++;
+        else tn++;
+      });
+
+      const isActiveKind = (k) => {
+        if (activeCell) return k === activeCell;
+        if (activeMetric) {
+          const sp = FORMULA_RULES[activeMetric];
+          return sp.num.includes(k) || sp.den.includes(k);
+        }
+        return true;
+      };
+
+      let svg = '';
+      // Calm frameless Tufte/Editorial backdrop: #f7f2e2 (Kein Alarm) vs #fffbee (Alarm)
+      svg += '<rect x="' + x0 + '" y="26" width="' + Math.max(0, tx - x0) + '" height="162" fill="#f7f2e2" />';
+      svg += '<rect x="' + tx + '" y="26" width="' + Math.max(0, x1 - tx) + '" height="162" fill="#fffbee" />';
+
+      if (tx - x0 > 78) {
+        svg += '<text x="' + ((x0 + tx) / 2) + '" y="17" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#8a867a">← RUHE</text>';
+      }
+      if (x1 - tx > 78) {
+        svg += '<text x="' + ((tx + x1) / 2) + '" y="17" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#2b6f6b">ALARM →</text>';
+      }
+
+      // Minimal horizontal hairlines only (lane divider + baseline)
+      svg += '<line x1="' + x0 + '" y1="94" x2="' + x1 + '" y2="94" stroke="rgba(89,89,89,0.2)" stroke-width="1" />';
+      svg += '<line x1="' + x0 + '" y1="188" x2="' + x1 + '" y2="188" stroke="rgba(89,89,89,0.3)" stroke-width="1" />';
+
+      // Classroom-readable left lane labels
+      svg += '<text x="58" y="57" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#3d3d3d">Defekt</text>';
+      svg += '<text x="58" y="73" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#8a867a">10</text>';
+      svg += '<text x="58" y="139" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#3d3d3d">Normal</text>';
+      svg += '<text x="58" y="155" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#8a867a">90</text>';
+
+      // Draw 100 fan dots (calm low-contrast TN so defect & FP dots stand out cleanly)
+      fans.forEach((f) => {
+        const pred = f.score >= tau;
+        let kind = 'tn', fill = '#fffbee', stroke = '#b8b19f', r = 3.4;
+        if (f.realDef && pred) { kind = 'tp'; fill = '#2b6f6b'; stroke = '#1f524f'; r = 5.6; }
+        else if (f.realDef && !pred) { kind = 'fn'; fill = '#c06038'; stroke = '#8f4425'; r = 5.6; }
+        else if (!f.realDef && pred) { kind = 'fp'; fill = '#88743e'; stroke = '#5f5029'; r = 4.5; }
+
+        const cx = sx(f.score).toFixed(1);
+        const cy = f.realDef ? (60 + f.laneY * 11).toFixed(1) : (143 + f.laneY * 13).toFixed(1);
+        const op = isActiveKind(kind) ? '1' : '0.14';
+        svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2" opacity="' + op + '"><title>FAN-' + String(f.id).padStart(2, '0') + ' · Score ' + (f.score / 100).toFixed(2) + ' (' + kind.toUpperCase() + ')</title></circle>';
+      });
+
+      // Vertical threshold line τ with classroom-readable grab plaque
+      svg += '<line x1="' + tx + '" y1="22" x2="' + tx + '" y2="194" stroke="#c06038" stroke-width="2.2" stroke-dasharray="4 3" />';
+      svg += '<rect x="' + (tx - 35) + '" y="194" width="70" height="23" rx="2" fill="#fffbee" stroke="#c06038" stroke-width="1.4" />';
+      svg += '<text x="' + tx + '" y="210" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#c06038">τ=' + (tau / 100).toFixed(2) + '</text>';
+
+      [0, 50, 100].forEach((t) => {
+        const x = sx(t);
+        if (Math.abs(x - tx) > 44) {
+          svg += '<text x="' + x + '" y="210" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#8a867a">' + (t / 100).toFixed(1) + '</text>';
+        }
+      });
+      svgEl.innerHTML = svg;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+      setTxt('evCmTP', tp);
+      setTxt('evCmFN', fn);
+      setTxt('evCmFP', fp);
+      setTxt('evCmTN', tn);
+
+      const n = tp + fn + fp + tn;
+      const acc = n ? (tp + tn) / n : 0;
+      const rec = (tp + fn) ? tp / (tp + fn) : 0;
+      const prec = (tp + fp) ? tp / (tp + fp) : 0;
+      const f1 = (prec + rec) ? (2 * prec * rec) / (prec + rec) : 0;
+
+      const setMetric = (k, val, frac) => {
+        const vEl = metricsEl.querySelector('[data-ev-v="' + k + '"]');
+        const fEl = metricsEl.querySelector('[data-ev-f="' + k + '"]');
+        if (vEl) vEl.textContent = pct(val);
+        if (fEl && frac !== null) fEl.textContent = frac;
+      };
+      setMetric('acc', acc, '(TP+TN) / Alle = ' + (tp + tn) + '/' + n);
+      setMetric('rec', rec, 'TP / (TP+FN) = ' + tp + '/' + (tp + fn));
+      setMetric('prec', prec, 'TP / (TP+FP) = ' + tp + '/' + (tp + fp));
+      setMetric('f1', f1, '2·P·R / (P+R)');
+
+      metricBtns.forEach((btn) => {
+        const isPin = btn.dataset.evCmMetric === state.pinnedMetric;
+        btn.classList.toggle('is-active', isPin);
+        btn.setAttribute('aria-pressed', isPin ? 'true' : 'false');
+      });
+
+      const sp = activeMetric ? FORMULA_RULES[activeMetric] : null;
+      cellEls.forEach((cell) => {
+        const k = cell.dataset.evCmCell;
+        cell.classList.remove('is-dimmed', 'is-num', 'is-den', 'is-hovered');
+        cell.setAttribute('aria-pressed', state.pinnedCell === k ? 'true' : 'false');
+        if (sp) {
+          if (sp.num.includes(k)) cell.classList.add('is-num');
+          else if (sp.den.includes(k)) cell.classList.add('is-den');
+          else cell.classList.add('is-dimmed');
+        } else if (activeCell) {
+          if (k === activeCell) cell.classList.add('is-hovered');
+          else cell.classList.add('is-dimmed');
+        }
+      });
+    };
+
+    let dragging = false;
+    const setTauFromPointer = (e) => {
+      const rect = svgEl.getBoundingClientRect();
+      if (!rect.width) return;
+      const relX = ((e.clientX - rect.left) / rect.width) * 500;
+      const pctScore = ((relX - x0) / w) * 100;
+      const snapped = Math.max(15, Math.min(95, Math.round(pctScore / 5) * 5));
+      if (snapped !== state.thresh) {
+        state.thresh = snapped;
+        render();
+      }
+    };
+    svgEl.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      if (svgEl.setPointerCapture) svgEl.setPointerCapture(e.pointerId);
+      setTauFromPointer(e);
+    });
+    svgEl.addEventListener('pointermove', (e) => { if (dragging) setTauFromPointer(e); });
+    svgEl.addEventListener('pointerup', () => { dragging = false; });
+    svgEl.addEventListener('pointercancel', () => { dragging = false; });
+
+    slider.addEventListener('input', (e) => {
+      state.thresh = parseInt(e.target.value, 10);
+      render();
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.thresh = parseInt(btn.dataset.evCmPreset, 10);
+        render();
+      });
+    });
+
+    cellEls.forEach((cell) => {
+      const k = cell.dataset.evCmCell;
+      const togglePin = () => {
+        if (isPresentation() && state.step === 0) {
+          setCmStep(1);
+          return;
+        }
+        state.pinnedMetric = null;
+        state.pinnedCell = (state.pinnedCell === k) ? null : k;
+        render();
+      };
+      cell.addEventListener('mouseenter', () => {
+        if (!isPresentation() || state.step === 1) { state.hoverCell = k; render(); }
+      });
+      cell.addEventListener('mouseleave', () => {
+        if (!isPresentation() || state.step === 1) { state.hoverCell = null; render(); }
+      });
+      cell.addEventListener('click', togglePin);
+      cell.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePin(); }
+      });
+    });
+
+    matrixEl.addEventListener('click', (e) => {
+      if (isPresentation() && state.step === 0 && !e.target.closest('[data-ev-cm-cell]')) {
+        setCmStep(1);
+      }
+    });
+
+    document.addEventListener('cas:beamer-mode', (e) => {
+      if (e.detail && e.detail.enabled) {
+        setCmStep(0);
+      } else {
+        render();
+      }
+    });
+
+    metricBtns.forEach((btn) => {
+      const k = btn.dataset.evCmMetric;
+      btn.addEventListener('mouseenter', () => { state.hoverMetric = k; render(); });
+      btn.addEventListener('mouseleave', () => { state.hoverMetric = null; render(); });
+      btn.addEventListener('click', () => {
+        state.pinnedCell = null;
+        state.pinnedMetric = (state.pinnedMetric === k) ? null : k;
+        render();
+      });
+    });
+
+    if (panel) {
+      panel._revealCtrl = {
+        getStep: () => state.step,
+        setStep: setCmStep,
+        max: 1,
+        advance: () => {
+          if (state.step >= 1) return false;
+          setCmStep(1);
+          return true;
+        },
+        retreat: () => {
+          if (state.step <= 0) return false;
+          setCmStep(0);
+          return true;
+        }
+      };
+    }
+
+    render();
+  }
+
   // Initial modular section setup, layout & render
   initSlideStepReveals();
   initBusinessCaseDilemma();
   initStakeholderSpider();
   initSection03Visuals();
   initSection04Visuals();
+  initSection05Visuals();
   initSwissMapSpotlight();
   initServiceTiers();
   initModularSections();

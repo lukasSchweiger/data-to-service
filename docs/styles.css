@@ -7450,11 +7450,399 @@ body.is-beamer-mode .ml-lbl-strip {
   padding: 0.44rem 0.76rem;
 }
 
+/* --------------------------------------------------------------------------
+   Section 05 · Slide 21: Confusion Matrix & Threshold τ
+   (Normal Mode: Full 2-col Split · Presentation Mode: Progressive Reveal 0→1)
+   -------------------------------------------------------------------------- */
+@keyframes cmRevealIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Default (Normal Mode & Presentation Mode Step 1): Full 2-column split */
+.cm-split-grid {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  align-items: stretch;
+}
+
+.cm-cell-full,
+.cm-cell-intro-sub {
+  display: none;
+}
+
+/* Presentation Mode Step 0: Centered calm 2x2 Confusion Matrix only */
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-visual-card,
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-metrics-2x2 {
+  display: none;
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-right-col {
+  width: min(100%, 880px);
+  margin: 0 auto;
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-2x2 {
+  grid-template-columns: 28px 92px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.78rem;
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-axis-top,
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-axis-left {
+  font-size: 0.96rem;
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-col-hdr,
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-row-hdr {
+  font-size: 1.12rem;
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-col-hdr small,
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-row-hdr small {
+  font-size: 0.92rem;
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-cell {
+  min-height: 168px;
+  padding: 1.2rem 1.45rem;
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-cell-code {
+  font-size: 1.22rem;
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-cell-big {
+  font-size: clamp(2.55rem, 3.5vw, 3.2rem);
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-cell-role {
+  display: none;
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-cell-full {
+  display: inline;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-cell-intro-sub {
+  display: inline;
+  font-size: 1.14rem;
+  color: var(--text);
+  text-align: right;
+}
+
+body.is-beamer-mode .cm-split-grid:not(.is-cm-expanded) .cm-cell-mid {
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Presentation Mode Step 1: Expanded split with reveal animation */
+body.is-beamer-mode .cm-split-grid.is-cm-expanded .cm-visual-card,
+body.is-beamer-mode .cm-split-grid.is-cm-expanded .cm-metrics-2x2 {
+  animation: cmRevealIn 0.24s ease-out both;
+}
+
+.cm-visual-card {
+  gap: 0.6rem;
+}
+
+.cm-visual-card .ml-visual-head strong {
+  font-size: 1.05rem;
+}
+
+.cm-visual-card .btn-pill {
+  font-size: 0.82rem;
+  padding: 0.26rem 0.62rem;
+}
+
+.cm-score-svg {
+  width: 100%;
+  height: auto;
+  max-height: 284px;
+  display: block;
+  user-select: none;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.cm-slider-clean {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 0.25rem;
+}
+
+.cm-slider-clean input[type="range"] {
+  flex: 1 1 auto;
+  accent-color: var(--c-temp);
+  cursor: pointer;
+  margin: 0;
+}
+
+.cm-slider-end {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.cm-right-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.cm-2x2 {
+  display: grid;
+  grid-template-columns: 22px 68px minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.48rem;
+  align-items: stretch;
+  flex: 1 1 auto;
+}
+
+.cm-axis-top {
+  grid-column: 3 / 5;
+  grid-row: 1;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-bottom: 0.05rem;
+}
+
+.cm-axis-left {
+  grid-column: 1;
+  grid-row: 3 / 5;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cm-col-hdr {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  padding-bottom: 0.16rem;
+}
+
+.cm-col-hdr small {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.cm-row-hdr {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  padding-right: 0.28rem;
+  line-height: 1.22;
+}
+
+.cm-row-hdr small {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.cm-cell {
+  background: var(--bg);
+  border: 1px solid rgba(89, 89, 89, 0.28);
+  border-left: 4px solid var(--cell-accent, var(--c-vib));
+  border-radius: 2px;
+  padding: 0.62rem 0.78rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.3rem;
+  transition: opacity 0.16s ease, background-color 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.cm-cell:hover,
+.cm-cell:focus-visible,
+.cm-cell.is-hovered {
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+  border-left-color: var(--cell-accent, var(--c-vib));
+  outline: none;
+}
+
+.cm-cell.is-dimmed {
+  opacity: 0.22;
+}
+
+.cm-cell.is-num {
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+  border-left-color: var(--cell-accent, var(--c-vib));
+}
+
+.cm-cell.is-den {
+  background: var(--bg);
+  border-color: var(--text-strong);
+  border-style: dashed;
+  border-left-style: solid;
+  border-left-color: var(--cell-accent, var(--c-vib));
+}
+
+.cm-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.cm-cell-code {
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--cell-accent, var(--text-strong));
+}
+
+.cm-cell-role {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.cm-cell-mid {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+}
+
+.cm-cell-big {
+  font-family: var(--font-mono);
+  font-size: 1.95rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.05;
+}
+
+.cm-metrics-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.52rem;
+}
+
+.cm-kpi {
+  cursor: pointer;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  text-align: left;
+  width: 100%;
+  font: inherit;
+}
+
+.cm-kpi-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.cm-kpi-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cm-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+
+.cm-kpi-frac {
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.is-beamer-mode .cm-visual-card .ml-visual-head strong {
+  font-size: 1.18rem;
+}
+
+body.is-beamer-mode .cm-visual-card .btn-pill {
+  font-size: 0.9rem;
+  padding: 0.32rem 0.72rem;
+}
+
+body.is-beamer-mode .cm-score-svg {
+  max-height: clamp(280px, 48vh, 450px);
+}
+
+body.is-beamer-mode .cm-cell-code {
+  font-size: 1.08rem;
+}
+
+body.is-beamer-mode .cm-cell-role {
+  font-size: 0.96rem;
+}
+
+body.is-beamer-mode .cm-cell-big {
+  font-size: clamp(2.1rem, 2.7vw, 2.6rem);
+}
+
+body.is-beamer-mode .cm-kpi-lbl {
+  font-size: 0.95rem;
+}
+
+body.is-beamer-mode .cm-kpi-val {
+  font-size: clamp(1.45rem, 1.9vw, 1.8rem);
+}
+
+body.is-beamer-mode .cm-kpi-frac {
+  font-size: 0.89rem;
+}
+
 @media (max-width: 860px) {
   .du-d1b-grid,
   .du-pilot-grid,
   .du-fleet-grid,
   .ml-split2-grid,
+  .cm-split-grid,
   .ml-b1-3col,
   .ml-lbl-bottom-grid {
     grid-template-columns: 1fr;
