@@ -1635,6 +1635,28 @@ def _execute_crisp_cell(code_str, rows_json):
   number         = {5},
   pages          = {436},
   doi            = {10.1007/s42979-023-01937-4}
+}
+
+@article{meierhofer2023value,
+  author         = {Meierhofer, Jürg and Heitz, Christoph},
+  author_display = {Meierhofer, Jürg, and Christoph Heitz},
+  title          = {On the Value of Data in Industrial Services: How to Optimize Value Creation by Reconfiguration of Operant Resources},
+  journal        = {Journal of Creating Value},
+  year           = {2023},
+  volume         = {9},
+  number         = {2},
+  pages          = {245--258},
+  doi            = {10.1177/23949643231199002}
+}
+
+@misc{meierhofer2024pains,
+  author         = {Meierhofer, Jürg and Pascher, Nikola and Wulf, Jochen},
+  author_display = {Meierhofer, Jürg, Nikola Pascher, and Jochen Wulf},
+  title          = {The Value of Solving Pains},
+  publisher      = {arXiv:2412.03130 / Smart Services Summit (Springer)},
+  year           = {2024},
+  doi            = {10.48550/arXiv.2412.03130},
+  url            = {https://arxiv.org/abs/2412.03130}
 }`;
 
   function cleanBibValue(val) {
@@ -5834,7 +5856,7 @@ def _execute_crisp_cell(code_str, rows_json):
       f1: { num: ['tp'], den: ['fn', 'fp'] }
     };
 
-    // Deterministic 100-fan anomaly scores: 10 real defects + 90 normal with overlap in 0.32..0.74
+    // Shared deterministic 100-fan anomaly scores: 10 real defects + 90 normal (synced across Slides 21 & 22)
     const fans = [];
     const defScores = [92, 87, 81, 75, 69, 63, 57, 52, 42, 31];
     for (let i = 0; i < 10; i++) {
@@ -5844,7 +5866,7 @@ def _execute_crisp_cell(code_str, rows_json):
       let s;
       if (i < 6) s = 54 + i * 4;
       else if (i < 16) s = 34 + (i - 6) * 2;
-      else s = 7 + ((i * 29) % 29);
+      else s = 6 + ((i * 17) % 29);
       fans.push({ id: i + 11, realDef: false, score: s, laneY: ((i * 7) % 5) - 2 });
     }
 
@@ -6098,6 +6120,239 @@ def _execute_crisp_cell(code_str, rows_json):
     }
 
     render();
+
+    /* ----------------------------------------------------------------------
+       Slide 22: Service-Ökonomie (Pareto-Front + Iso-Cost + 2x2 CHF Matrix)
+       ---------------------------------------------------------------------- */
+    const ecSvg = document.getElementById('evEcParetoSvg');
+    const ecSlider = document.getElementById('evEcSlider');
+    if (ecSvg && ecSlider) {
+      const TIERS = {
+        base:  { fp: 450, fn: 1200 },  // CHF-Opt = τ 0.55 (matches F1-Opt)
+        inter: { fp: 450, fn: 4500 },  // CHF-Opt = τ 0.40 (middle of front)
+        adv:   { fp: 450, fn: 8500 }   // CHF-Opt = τ 0.30 (zero downtime)
+      };
+      const TAUS = [];
+      for (let t = 25; t <= 95; t += 5) TAUS.push(t);
+
+      const chf = (n) => {
+        const sign = n < 0 ? '−' : '';
+        const abs = Math.round(Math.abs(n));
+        return sign + 'CHF ' + String(abs).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+      };
+
+      const evalAt = (tau, fpCost, fnCost) => {
+        let tp = 0, fn = 0, fp = 0, tn = 0;
+        fans.forEach((f) => {
+          const pred = f.score >= tau;
+          if (f.realDef && pred) tp++;
+          else if (f.realDef && !pred) fn++;
+          else if (!f.realDef && pred) fp++;
+          else tn++;
+        });
+        const rec = (tp + fn) ? tp / (tp + fn) : 0;
+        const prec = (tp + fp) ? tp / (tp + fp) : 0;
+        const f1 = (prec + rec) ? (2 * prec * rec) / (prec + rec) : 0;
+        const cTP = tp * fpCost;
+        const cFP = fp * fpCost;
+        const cFN = fn * fnCost;
+        return { tau, tp, fn, fp, tn, rec, prec, f1, cTP, cFP, cFN, total: cTP + cFP + cFN };
+      };
+
+      const computePareto = (pts) => pts.filter((a) => !pts.some((b) =>
+        (b.fp <= a.fp && b.fn <= a.fn) && (b.fp < a.fp || b.fn < a.fn)
+      )).sort((a, b) => a.fp - b.fp);
+
+      const isoSegment = (total, fpCost, fnCost, maxFP, maxFN) => {
+        const a = fpCost;
+        const b = Math.max(1, fnCost - fpCost);
+        const rhs = total - 10 * fpCost;
+        const seg = [];
+        const fnAt0 = rhs / b;
+        if (fnAt0 >= 0 && fnAt0 <= maxFN) seg.push({ fp: 0, fn: fnAt0 });
+        const fnAtMax = (rhs - a * maxFP) / b;
+        if (fnAtMax >= 0 && fnAtMax <= maxFN) seg.push({ fp: maxFP, fn: fnAtMax });
+        const fpAt0 = rhs / a;
+        if (fpAt0 > 0 && fpAt0 < maxFP) seg.push({ fp: fpAt0, fn: 0 });
+        const fpAtMax = (rhs - b * maxFN) / a;
+        if (fpAtMax > 0 && fpAtMax < maxFP) seg.push({ fp: fpAtMax, fn: maxFN });
+        if (seg.length < 2) return null;
+        seg.sort((p, q) => p.fp - q.fp);
+        return [seg[0], seg[seg.length - 1]];
+      };
+
+      const ecState = { tau: 30, fp: 450, fn: 8500 };
+      const tierBtns = Array.from(document.querySelectorAll('[data-ev-ec-tier]'));
+
+      const renderEc = () => {
+        const pts = TAUS.map((t) => evalAt(t, ecState.fp, ecState.fn));
+        const front = computePareto(pts);
+        const frontTaus = new Set(front.map((p) => p.tau));
+
+        let bestF1 = pts[0], bestChf = pts[0];
+        pts.forEach((p) => {
+          if (p.f1 > bestF1.f1) bestF1 = p;
+          if (p.total < bestChf.total) bestChf = p;
+        });
+        const cur = evalAt(ecState.tau, ecState.fp, ecState.fn);
+
+        const ex0 = 56, ex1 = 482, ey0 = 22, ey1 = 214;
+        const maxFP = 44, maxFN = 10.5;
+        const sx = (fp) => ex0 + (Math.min(fp, maxFP) / maxFP) * (ex1 - ex0);
+        const sy = (fn) => ey1 - (fn / maxFN) * (ey1 - ey0);
+
+        let svg = '';
+        const domPoly = [
+          sx(0).toFixed(1) + ',' + sy(maxFN).toFixed(1),
+          sx(maxFP).toFixed(1) + ',' + sy(maxFN).toFixed(1),
+          sx(maxFP).toFixed(1) + ',' + sy(0).toFixed(1),
+          ...front.slice().reverse().map((p) => sx(p.fp).toFixed(1) + ',' + sy(p.fn).toFixed(1)),
+          sx(0).toFixed(1) + ',' + sy(front[0].fn).toFixed(1)
+        ].join(' ');
+        svg += '<polygon points="' + domPoly + '" fill="#f7f2e2" />';
+
+        [0, 5, 10].forEach((fn) => {
+          const y = sy(fn);
+          svg += '<line x1="' + ex0 + '" y1="' + y.toFixed(1) + '" x2="' + ex1 + '" y2="' + y.toFixed(1) + '" stroke="rgba(89,89,89,0.18)" stroke-width="1" />';
+          svg += '<text x="' + (ex0 - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#8a867a">' + fn + '</text>';
+        });
+        [0, 10, 20, 30, 40].forEach((fp) => {
+          const x = sx(fp);
+          svg += '<line x1="' + x.toFixed(1) + '" y1="' + ey0 + '" x2="' + x.toFixed(1) + '" y2="' + ey1 + '" stroke="rgba(89,89,89,0.12)" stroke-width="1" />';
+          svg += '<text x="' + x.toFixed(1) + '" y="' + (ey1 + 17) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#8a867a">' + fp + '</text>';
+        });
+
+        svg += '<line x1="' + ex0 + '" y1="' + ey0 + '" x2="' + ex0 + '" y2="' + ey1 + '" stroke="rgba(89,89,89,0.35)" stroke-width="1.2" />';
+        svg += '<line x1="' + ex0 + '" y1="' + ey1 + '" x2="' + ex1 + '" y2="' + ey1 + '" stroke="rgba(89,89,89,0.35)" stroke-width="1.2" />';
+
+        svg += '<circle cx="' + sx(0) + '" cy="' + sy(0) + '" r="4" fill="#fffbee" stroke="#2b6f6b" stroke-width="1.8" />';
+        svg += '<text x="' + (sx(0) + 9) + '" y="' + (sy(0) - 6) + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#2b6f6b">Ideal (0, 0)</text>';
+        svg += '<text x="' + (ex1 - 8) + '" y="' + (ey0 + 18) + '" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#8a867a">DOMINIERTER BEREICH</text>';
+
+        const optSeg = isoSegment(bestChf.total, ecState.fp, ecState.fn, maxFP, maxFN);
+        if (optSeg) {
+          svg += '<line x1="' + sx(optSeg[0].fp).toFixed(1) + '" y1="' + sy(optSeg[0].fn).toFixed(1) + '" x2="' + sx(optSeg[1].fp).toFixed(1) + '" y2="' + sy(optSeg[1].fn).toFixed(1) + '" stroke="#2b6f6b" stroke-width="1.8" stroke-dasharray="5 3" />';
+        }
+        if (cur.tau !== bestChf.tau) {
+          const curSeg = isoSegment(cur.total, ecState.fp, ecState.fn, maxFP, maxFN);
+          if (curSeg) {
+            svg += '<line x1="' + sx(curSeg[0].fp).toFixed(1) + '" y1="' + sy(curSeg[0].fn).toFixed(1) + '" x2="' + sx(curSeg[1].fp).toFixed(1) + '" y2="' + sy(curSeg[1].fn).toFixed(1) + '" stroke="#c06038" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.85" />';
+          }
+        }
+
+        const frontPath = front.map((p, i) => (i ? 'L' : 'M') + sx(p.fp).toFixed(1) + ',' + sy(p.fn).toFixed(1)).join(' ');
+        svg += '<path d="' + frontPath + '" fill="none" stroke="#3d3d3d" stroke-width="2.6" stroke-linejoin="round" />';
+
+        pts.forEach((p) => {
+          const cx = sx(p.fp).toFixed(1), cy = sy(p.fn).toFixed(1);
+          const onFront = frontTaus.has(p.tau);
+          const isF1 = p.tau === bestF1.tau;
+          const isOpt = p.tau === bestChf.tau;
+          const isCur = p.tau === cur.tau;
+
+          let r = onFront ? 5 : 3.5;
+          let fill = onFront ? '#fffbee' : '#f7f2e2';
+          let stroke = onFront ? '#3d3d3d' : '#a8a293';
+          let sw = onFront ? 1.8 : 1.1;
+          if (isF1) { stroke = '#6b5b95'; sw = 2.4; r = 6; }
+          if (isOpt) { fill = '#2b6f6b'; stroke = '#fffbee'; sw = 1.6; r = 6.5; }
+          if (isCur) { fill = '#c06038'; stroke = '#fffbee'; sw = 1.8; r = 7.2; }
+
+          svg += '<circle class="ec-pareto-dot" data-ev-ec-tau="' + p.tau + '" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"><title>τ = ' + (p.tau / 100).toFixed(2) + ' · FP ' + p.fp + ', FN ' + p.fn + ' · ' + chf(p.total) + '</title></circle>';
+        });
+
+        const f1x = sx(bestF1.fp), f1y = sy(bestF1.fn);
+        const ox = sx(bestChf.fp), oy = sy(bestChf.fn);
+        const ax = sx(cur.fp), ay = sy(cur.fn);
+
+        if (bestF1.tau === bestChf.tau) {
+          svg += '<text x="' + (ox + 10).toFixed(1) + '" y="' + (oy - 8).toFixed(1) + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#2b6f6b">★ CHF = F1-Opt (τ=' + (bestChf.tau / 100).toFixed(2) + ')</text>';
+        } else {
+          svg += '<text x="' + (f1x + 10).toFixed(1) + '" y="' + (f1y - 8).toFixed(1) + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#6b5b95">F1-Opt (τ=' + (bestF1.tau / 100).toFixed(2) + ')</text>';
+          const optAnchor = bestChf.fp > 24 ? 'middle' : 'start';
+          const optDx = bestChf.fp > 24 ? 0 : 10;
+          svg += '<text x="' + (ox + optDx).toFixed(1) + '" y="' + (oy - 12).toFixed(1) + '" text-anchor="' + optAnchor + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#2b6f6b">★ CHF-Opt (τ=' + (bestChf.tau / 100).toFixed(2) + ')</text>';
+        }
+        if (cur.tau !== bestChf.tau && cur.tau !== bestF1.tau) {
+          const curAnchor = cur.fp > 34 ? 'end' : 'start';
+          const curDx = cur.fp > 34 ? -11 : 11;
+          svg += '<text x="' + (ax + curDx).toFixed(1) + '" y="' + (ay + 4).toFixed(1) + '" text-anchor="' + curAnchor + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#c06038">τ=' + (cur.tau / 100).toFixed(2) + '</text>';
+        }
+
+        svg += '<text x="' + (ex1 - 8) + '" y="' + (ey0 + 35) + '" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#2b6f6b">- - Iso-Kosten-Tangente</text>';
+        svg += '<text x="' + ((ex0 + ex1) / 2) + '" y="252" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#595959">Fehlalarme FP (Service-Aufwand)</text>';
+        svg += '<text x="16" y="' + ((ey0 + ey1) / 2) + '" text-anchor="middle" transform="rotate(-90 16 ' + ((ey0 + ey1) / 2) + ')" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#595959">Verpasste Ausfälle FN (Pain)</text>';
+
+        ecSvg.innerHTML = svg;
+        ecSvg.querySelectorAll('[data-ev-ec-tau]').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            ecState.tau = parseInt(dot.getAttribute('data-ev-ec-tau'), 10);
+            renderEc();
+          });
+        });
+
+        ecSlider.value = String(ecState.tau);
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('evEcQtyTP', cur.tp + '×');
+        setT('evEcQtyFN', cur.fn + '×');
+        setT('evEcQtyFP', cur.fp + '×');
+        setT('evEcQtyTN', cur.tn + '×');
+        setT('evEcChfTP', chf(cur.cTP));
+        setT('evEcChfFN', chf(cur.cFN));
+        setT('evEcChfFP', chf(cur.cFP));
+        setT('evEcUnitTP', chf(ecState.fp) + ' / Fall');
+        setT('evEcUnitFP', chf(ecState.fp));
+        setT('evEcUnitFN', chf(ecState.fn));
+
+        setT('evEcTotLbl', 'Flotte bei τ = ' + (cur.tau / 100).toFixed(2));
+        setT('evEcTotVal', chf(cur.total));
+        setT('evEcTotSub', 'ω = ' + Math.round(cur.rec * 100) + ' % Pain gelöst · F1 = ' + (cur.f1 * 100).toFixed(1) + ' %');
+
+        const diff = cur.total - bestF1.total;
+        const pctDiff = bestF1.total ? Math.round((diff / bestF1.total) * 100) : 0;
+        const delEl = document.getElementById('evEcDelVal');
+        if (delEl) {
+          delEl.textContent = (diff > 0 ? '+' : '') + chf(diff);
+          delEl.style.color = diff <= 0 ? 'var(--c-vib)' : 'var(--c-temp)';
+        }
+        setT('evEcDelSub', diff === 0
+          ? 'Entspricht F1-Optimum'
+          : (diff < 0 ? Math.abs(pctDiff) + ' % günstiger als F1-Opt' : '+' + pctDiff + ' % teurer als F1-Opt'));
+      };
+
+      ecSlider.addEventListener('input', (e) => {
+        ecState.tau = parseInt(e.target.value, 10);
+        renderEc();
+      });
+      tierBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = TIERS[btn.dataset.evEcTier];
+          if (!t) return;
+          ecState.fp = t.fp;
+          ecState.fn = t.fn;
+          const pts = TAUS.map((x) => evalAt(x, ecState.fp, ecState.fn));
+          let best = pts[0];
+          pts.forEach((p) => { if (p.total < best.total) best = p; });
+          ecState.tau = best.tau;
+          tierBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-pressed', act ? 'true' : 'false');
+          });
+          renderEc();
+        });
+      });
+      document.querySelectorAll('[data-ev-ec-fn]').forEach((b) => b.addEventListener('click', () => {
+        ecState.fn = Math.max(500, ecState.fn + parseInt(b.dataset.evEcFn, 10));
+        renderEc();
+      }));
+      document.querySelectorAll('[data-ev-ec-fp]').forEach((b) => b.addEventListener('click', () => {
+        ecState.fp = Math.max(150, ecState.fp + parseInt(b.dataset.evEcFp, 10));
+        renderEc();
+      }));
+
+      renderEc();
+    }
   }
 
   // Initial modular section setup, layout & render

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=128" />
+  <link rel="stylesheet" href="styles.css?v=129" />
 </head>
 <body>
   <div class="page-container">
@@ -4381,7 +4381,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
                       <div class="ml-pill-group" role="group" aria-label="Schwellwert-Presets">
                         <button type="button" class="btn-pill" data-ev-cm-preset="30" aria-pressed="false">PdM</button>
                         <button type="button" class="btn-pill active" data-ev-cm-preset="50" aria-pressed="true">Balance</button>
-                        <button type="button" class="btn-pill ml-lbl-reality-btn" data-ev-cm-preset="95" aria-pressed="false">⚠ Blind OK</button>
+                        <button type="button" class="btn-pill" data-ev-cm-preset="95" aria-pressed="false">Kein Alarm</button>
                       </div>
                     </div>
 
@@ -4451,41 +4451,102 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
                 </div>
               </div>
 
-              <!-- Slide 19: Service-Ökonomie (CHF Cost Matrix) -->
+              <!-- Slide 22: Service-Ökonomie (Pareto-Front & CHF Cost Matrix) -->
               <div class="stage-step-panel orig-slide-panel" data-step="1" data-slide-tab="Service-Ökonomie">
                 <div>
-                  <h2 class="orig-slide-title">Phase 5: Von Metriken zu CHF — Service Cost Matrix</h2>
+                  <h2 class="orig-slide-title">Phase 5: Von Metriken zu CHF — Pareto-Front &amp; Service-P&amp;L</h2>
                 </div>
-                <div class="skel-body">
-                  <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · Business Evaluation</span>
-                    <span class="skel-time-badge">~15 min</span>
-                  </div>
-                  <div class="skel-grid">
-                    <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Brücke zu Advanced Services (Slide 8)</span>
-                      <ul class="skel-list">
-                        <li><strong>Jede Zelle hat einen Franken-Preis:</strong> False Positive = unnötige Techniker-Anfahrt (z. B. CHF 450); False Negative = ungeplanter Stillstand + SLA-Pönale (z. B. CHF 8'500).</li>
-                        <li><strong>Threshold als Business-Entscheidung:</strong> Der Klassifikations-Schwellwert gehört nicht ins stille Kämmerlein der Data Science, sondern in die Service-P&amp;L.</li>
-                      </ul>
-                    </div>
-                    <div class="skel-widget-box">
-                      <div>
-                        <span class="skel-card-label">Geplante Interaktion</span>
-                        <h3 class="skel-widget-title">Interaktiver CHF Service Cost &amp; Threshold Tuner</h3>
-                        <p class="skel-widget-desc">Regler für FP-Anfahrtskosten, FN-Ausfallkosten und Alarm-Schwellwert berechnet die erwarteten Flottenkosten pro Monat live auf dem 100-Maschinen-Modell.</p>
-                      </div>
-                      <div class="skel-pills-row">
-                        <span class="skel-pill">FP-Kosten (CHF)</span>
-                        <span class="skel-pill">FN-Stillstand (CHF)</span>
-                        <span class="skel-pill">Optimaler Threshold</span>
+
+                <div class="ec-split">
+                  <!-- Left: Pareto Front (FP vs FN) + Iso-Cost Tangent Line -->
+                  <div class="info-box ml-visual-card ec-visual-card" id="evEcCard" style="--ml-c: var(--c-temp);">
+                    <div class="ml-visual-head">
+                      <strong>Pareto-Front · 100 Ventilatoren</strong>
+                      <div class="ml-pill-group" role="group" aria-label="Service-Stufe wählen (Brücke Slide 8)">
+                        <button type="button" class="btn-pill" data-ev-ec-tier="base" aria-pressed="false">Base</button>
+                        <button type="button" class="btn-pill" data-ev-ec-tier="inter" aria-pressed="false">Intermediate</button>
+                        <button type="button" class="btn-pill active" data-ev-ec-tier="adv" aria-pressed="true">Advanced</button>
                       </div>
                     </div>
+
+                    <svg id="evEcParetoSvg" class="ec-pareto-svg" viewBox="0 0 500 260" role="img" aria-label="Pareto-Front aus Fehlalarmen (FP) und verpassten Ausfällen (FN) mit Iso-Kosten-Gerade"></svg>
+
+                    <div class="cm-slider-clean">
+                      <span class="cm-slider-end">Sensibel (0.30)</span>
+                      <input type="range" id="evEcSlider" min="25" max="95" value="30" step="5" aria-label="Alarm-Schwellwert Tau entlang der Pareto-Front" />
+                      <span class="cm-slider-end">Reaktiv (0.95)</span>
+                    </div>
+                  </div>
+
+                  <!-- Right: 2x2 CHF Cost Matrix + 2 Bold P&L KPIs -->
+                  <div class="ec-right">
+                    <div class="ec-2x2" role="group" aria-label="2 mal 2 CHF Service Cost Matrix">
+                      <div class="cm-axis-top">Vorhersage</div>
+                      <div class="cm-axis-left">Realität</div>
+                      <div style="grid-column: 2; grid-row: 2;" aria-hidden="true"></div>
+                      <div class="cm-col-hdr" style="grid-column: 3; grid-row: 2;">Alarm</div>
+                      <div class="cm-col-hdr" style="grid-column: 4; grid-row: 2;">Ruhe</div>
+
+                      <div class="cm-row-hdr" style="grid-column: 2; grid-row: 3;">Defekt <small>10</small></div>
+                      <div class="ec-cell" style="--cell-accent: var(--c-vib); grid-column: 3; grid-row: 3;">
+                        <div class="ec-cell-head"><span class="ec-cell-code">TP · Geplant</span><span class="ec-cell-qty" id="evEcQtyTP">10×</span></div>
+                        <div class="ec-cell-chf" id="evEcChfTP">CHF 4'500</div>
+                        <div class="ec-cell-unit"><span>Wartung</span><span id="evEcUnitTP">CHF 450 / Fall</span></div>
+                      </div>
+                      <div class="ec-cell" style="--cell-accent: var(--c-temp); grid-column: 4; grid-row: 3;">
+                        <div class="ec-cell-head"><span class="ec-cell-code">FN · Stillstand</span><span class="ec-cell-qty" id="evEcQtyFN">0×</span></div>
+                        <div class="ec-cell-chf" id="evEcChfFN">CHF 0</div>
+                        <div class="ec-cell-unit">
+                          <span id="evEcUnitFN">CHF 8'500</span>
+                          <span class="ec-stepper">
+                            <button type="button" class="ec-step-btn" data-ev-ec-fn="-1000" aria-label="FN-Kosten senken">−</button>
+                            <button type="button" class="ec-step-btn" data-ev-ec-fn="1000" aria-label="FN-Kosten erhöhen">+</button>
+                          </span>
+                        </div>
+                      </div>
+
+                      <div class="cm-row-hdr" style="grid-column: 2; grid-row: 4;">Normal <small>90</small></div>
+                      <div class="ec-cell" style="--cell-accent: var(--c-snd); grid-column: 3; grid-row: 4;">
+                        <div class="ec-cell-head"><span class="ec-cell-code">FP · Anfahrt</span><span class="ec-cell-qty" id="evEcQtyFP">29×</span></div>
+                        <div class="ec-cell-chf" id="evEcChfFP">CHF 13'050</div>
+                        <div class="ec-cell-unit">
+                          <span id="evEcUnitFP">CHF 450</span>
+                          <span class="ec-stepper">
+                            <button type="button" class="ec-step-btn" data-ev-ec-fp="-150" aria-label="FP-Kosten senken">−</button>
+                            <button type="button" class="ec-step-btn" data-ev-ec-fp="150" aria-label="FP-Kosten erhöhen">+</button>
+                          </span>
+                        </div>
+                      </div>
+                      <div class="ec-cell" style="--cell-accent: var(--c-press); grid-column: 4; grid-row: 4;">
+                        <div class="ec-cell-head"><span class="ec-cell-code">TN · Ruhe</span><span class="ec-cell-qty" id="evEcQtyTN">61×</span></div>
+                        <div class="ec-cell-chf">CHF 0</div>
+                        <div class="ec-cell-unit"><span>Kein Einsatz</span><span>CHF 0 / Fall</span></div>
+                      </div>
+                    </div>
+
+                    <div class="ec-kpi-row">
+                      <div class="info-box ec-kpi" style="--info-accent: var(--c-temp);">
+                        <span class="ec-kpi-lbl" id="evEcTotLbl">Flotte bei τ = 0.30</span>
+                        <span class="ec-kpi-val" id="evEcTotVal">CHF 17'550</span>
+                        <span class="ec-kpi-sub" id="evEcTotSub">ω = 100 % Pain gelöst · F1 = 40.8 %</span>
+                      </div>
+                      <div class="info-box ec-kpi" style="--info-accent: var(--c-vib);">
+                        <span class="ec-kpi-lbl">vs. F1-Optimum (τ = 0.55)</span>
+                        <span class="ec-kpi-val" id="evEcDelVal" style="color: var(--c-vib);">−CHF 13'350</span>
+                        <span class="ec-kpi-sub" id="evEcDelSub">43 % tiefere Servicekosten</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
+
                 <div class="orig-slide-footer">
-                  <span class="orig-slide-citation"></span>
-                  <span class="orig-slide-num" aria-label="Slide 19">19</span>
+                  <div class="ex-footer-citations">
+                    <div class="ex-footer-group">
+                      <span class="orig-slide-citation" data-cite="meierhofer2024pains"></span>
+                      <span class="orig-slide-citation" data-cite="meierhofer2023value"></span>
+                    </div>
+                  </div>
+                  <span class="orig-slide-num" aria-label="Slide 22">22</span>
                 </div>
               </div>
 
@@ -4577,7 +4638,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=77"></script>
+  <script src="app.js?v=78"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>

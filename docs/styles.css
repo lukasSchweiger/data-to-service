@@ -7837,12 +7837,221 @@ body.is-beamer-mode .cm-kpi-frac {
   font-size: 0.89rem;
 }
 
+/* --------------------------------------------------------------------------
+   Section 05 · Slide 22: Service-Ökonomie (Pareto-Front & CHF Cost Matrix)
+   -------------------------------------------------------------------------- */
+.ec-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  align-items: stretch;
+  flex: 1 1 auto;
+}
+
+.ec-visual-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.ec-visual-card .ml-visual-head strong {
+  font-size: 1.04rem;
+}
+
+.ec-visual-card .btn-pill {
+  font-size: 0.82rem;
+  padding: 0.26rem 0.62rem;
+}
+
+.ec-pareto-svg {
+  width: 100%;
+  height: auto;
+  max-height: 296px;
+  display: block;
+  user-select: none;
+}
+
+.ec-pareto-dot {
+  cursor: pointer;
+}
+
+.ec-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.ec-2x2 {
+  display: grid;
+  grid-template-columns: 22px 68px minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.48rem;
+  align-items: stretch;
+  flex: 1 1 auto;
+}
+
+.ec-cell {
+  background: var(--bg);
+  border: 1px solid rgba(89, 89, 89, 0.28);
+  border-left: 4px solid var(--cell-accent, var(--c-vib));
+  border-radius: 2px;
+  padding: 0.58rem 0.76rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.22rem;
+  min-width: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ec-cell:hover {
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+  border-left-color: var(--cell-accent, var(--c-vib));
+}
+
+.ec-cell-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+
+.ec-cell-code {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--cell-accent, var(--text-strong));
+}
+
+.ec-cell-qty {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.ec-cell-chf {
+  font-family: var(--font-mono);
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.1;
+}
+
+.ec-cell-unit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.ec-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.ec-step-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.ec-step-btn:hover {
+  background: var(--text-strong);
+  color: var(--bg);
+}
+
+.ec-kpi-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.52rem;
+}
+
+.ec-kpi {
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.ec-kpi-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.ec-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.42rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.1;
+}
+
+.ec-kpi-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+body.is-beamer-mode .ec-visual-card .ml-visual-head strong {
+  font-size: 1.18rem;
+}
+
+body.is-beamer-mode .ec-visual-card .btn-pill {
+  font-size: 0.9rem;
+  padding: 0.32rem 0.72rem;
+}
+
+body.is-beamer-mode .ec-pareto-svg {
+  max-height: clamp(290px, 50vh, 460px);
+}
+
+body.is-beamer-mode .ec-cell-code {
+  font-size: 1.04rem;
+}
+
+body.is-beamer-mode .ec-cell-chf {
+  font-size: clamp(1.48rem, 2vw, 1.85rem);
+}
+
+body.is-beamer-mode .ec-kpi-val {
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+}
+
+body.is-beamer-mode .ec-kpi-sub {
+  font-size: 0.86rem;
+}
+
 @media (max-width: 860px) {
   .du-d1b-grid,
   .du-pilot-grid,
   .du-fleet-grid,
   .ml-split2-grid,
   .cm-split-grid,
+  .ec-split,
   .ml-b1-3col,
   .ml-lbl-bottom-grid {
     grid-template-columns: 1fr;
