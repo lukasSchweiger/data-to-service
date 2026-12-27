@@ -152,6 +152,13 @@ Material: GitHub Pages Live-Plattform · Arduino Nano 33 BLE Sense Rev2 (ABX0006
 - **Kernbotschaft:** Auf der Pareto-Front stehen sich zwei Stakeholder-Pains gegenüber: **Fehlalarme (`FP`, Walter Oerkers Anfahrtsaufwand)** und **verpasste Ausfälle (`FN`, Anna Lages Stillstand-Pain)**. Gemäss *Meierhofer, Pascher & Wulf (2024)* (*The Value of Solving Pains*) quantifiziert der **Alleviation Factor `ω` (`= Recall`)**, welcher Anteil des potenziellen Ausfall-Schadens (`CHF 85'000/Mt.`) tatsächlich gelöst wird (`VC = ω · VC_pot`). Erst das Geschäftsmodell bestimmt die Steigung der Iso-Kosten-Tangente: Bei *Base* decken sich ML-F1-Optimum (`τ = 0.55`) und CHF-Optimum; bei *Advanced SLA* spart `τ = 0.30` rund **CHF 13'350/Mt. (−43 %)** gegenüber dem reinen F1-Optimum.
 - **Brücke:** **Kreis zurück zu Slide 8 (*Service-Stufen*) & Slide 9 (*Osterwalder VPC*):** Aus qualitativen Stakeholder-Pains wird eine messbare Service-P&L — und auf Slide 23 schliesst der *Digital Twin* mit CRISP-ML(Q)-Monitoring den Regelkreis nach dem Go-Live.
 
-### 23 · Deployment & Twin — Digital Twin & CRISP-ML(Q) Monitoring (`deployment-twin`)
-- **Kernbotschaft:** Der *Digital Twin* im After-Sales verbindet physische Maschine, Datenlink und Service-Entscheidung. Nach dem Go-Live schliessen CRISP-ML(Q)-Monitoring (Data/Concept Drift durch Saison oder geänderte Lasten) und Retraining den Kreis zurück zum Service-Geschäftsmodell.
-- **Abschluss & Wrap-up:** Rückblick auf die drei Tagesziele (*Kennen · Verstehen · Anwenden*) und Transferfrage auf die eigenen Industrie-Cases der Teilnehmenden.
+### 23 · Deployment & Drift — Nach dem Go-Live & CRISP-ML(Q) Monitoring (`deployment-drift`)
+- **Klick:** Die 4 Meilensteine **Jan · Go-Live → Mai · Data Drift → Aug · Concept Drift → Sep · Retrain ✓** schrittweise durchgehen (oben als Pills, per Klick auf die Punkte im Jahresverlauf oder via `→` im Presentation Mode).
+- **Kernbotschaft:** Deployment ist nicht das Ziel, sondern der Start des Betriebs: **Data Drift** (Sommerhitze `+12 °C` / Staub verschiebt gesunde Lüfter über `τ` → `FP ↑`, sofort über PSI messbar) und **Concept Drift** (neuer Lüftertyp fällt schon bei tieferer Vibration aus → `FN ↑`, erst über ERP-Service-Tickets erkennbar) sprengen die Service-P&L, bis das **CRISP-ML(Q) Quality Gate** Retraining & neue Schwelle `τ*` auslöst.
+- **Brücke:** Damit das Modell nicht isoliert bleibt, sondern direkt Service-Tickets, Ersatzteile und Kundenportale steuert, führt Slide 24 zum *Digital Twin*.
+
+### 24 · Digital Twin — Digital Twin im After-Sales (`digital-twin`)
+- **Kernbotschaft:** Der *Digital Twin* im After-Sales verbindet physischen Ventilator, Live-Datenlink und Service-Entscheidung — und grenzt klar ab, wann eine schlanke ML-Pipeline reicht und wann ein geschlossener Digital Twin für *Advanced Services* (Slide 8) lohnt (*Schweiger et al. 2022/2023*).
+
+### 25 · Abschluss — Tagesrückblick & Transfer (`abschluss`)
+- **Abschluss & Wrap-up:** Rückblick auf die drei Tagesziele (*Kennen · Verstehen · Anwenden* von Slide 3) und Transferfrage auf die eigenen Industrie-Cases der Teilnehmenden (inkl. Q&A).

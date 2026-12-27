@@ -120,6 +120,9 @@ Never invent rounded gradient pills or ad-hoc button styles when an existing dec
 - **Pareto-Front & Iso-Cost Service Cost Matrix (Slide 22 `.ec-split`):**
   - Sister `2`-column layout to Slide 21: left `.info-box.ml-visual-card.ec-visual-card` hosts Service-Tier `.ml-pill-group` (`Base` / `Intermediate` / `Advanced`), interactive SVG `#evEcParetoSvg` (`FP` vs. `FN` with `#f7f2e2` dominated-region shading, charcoal `#3d3d3d` Pareto front polyline, dashed `#2b6f6b` Iso-Cost tangent line, clickable `τ` points, and `F1-Opt` / `★ CHF-Opt` callouts), plus `.cm-slider-clean`.
   - Right `.ec-right` pairs a `2×2` Arduino CHF Cost Matrix (`.ec-2x2` / `.ec-cell` with inline rectangular `.ec-step-btn` `−/+` unit-cost steppers on `FN` and `FP`) above `2` `.info-box.ec-kpi` P&L summary cards (`Flotte bei τ` including `ω` pain alleviation + `vs. F1-Optimum`).
+- **Live-Drift-Monitor & Quality Gate Stage (Slide 23 `.dr-split`):**
+  - Sister `2`-column layout to Slides 21–22: left `.info-box.ml-visual-card.dr-card` hosts `4` milestone `.ml-pill-group` pills (`Jan Go-Live` → `Mai Data Drift` → `Aug Concept Drift` → `Sep Retrain ✓`, wired to Presentation-Mode `_revealCtrl`) above `#evDrSvg` (top: Normal vs. Defect curves shifting around fixed `τ = 0.30` against dashed Go-Live ghost baselines; bottom: `12`-month CHF timeline with terracotta `25k` Quality Gate line and clickable milestone dots).
+  - Right `.dr-right` stacks the dynamic `.info-box.dr-gate-card` (status badge + `3` `.dr-mini-kpi` tiles for `PSI`, `Recall (ERP)`, `CHF / Mt.`) above `3` `.info-box.dr-loop-step` closed-loop cards highlighting the active operational phase.
 - Verify every new or modified diagram visually in both Normal Mode and Presentation Mode (`P`) at `1280×800` and `1920×1080`.
 
 ---

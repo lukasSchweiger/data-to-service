@@ -6353,6 +6353,231 @@ def _execute_crisp_cell(code_str, rows_json):
 
       renderEc();
     }
+
+    /* ----------------------------------------------------------------------
+       Slide 23: Deployment & CRISP-ML(Q) Drift Monitor (Option A)
+       ---------------------------------------------------------------------- */
+    const drSvg = document.getElementById('evDrSvg');
+    if (drSvg) {
+      const drPanel = drSvg.closest('.stage-step-panel');
+      const drModeOrder = ['golive', 'data', 'concept', 'retrain'];
+      const DR_MODES = {
+        golive: {
+          month: 1, normMu: 18, defMu: 68, psi: '0.04', rec: '100 %', chf: "17'550", chfShort: '17.6k',
+          badge: '✓ STABIL', color: '#2b6f6b', step: 0,
+          desc: 'Go-Live mit optimalem Schwellwert τ = 0.30: alle 10 Ausfälle werden erkannt, Service-P&L liegt stabil bei CHF 17\'550 / Mt.'
+        },
+        data: {
+          month: 5, normMu: 38, defMu: 72, psi: '0.31', rec: '100 %', chf: "32'400", chfShort: '32.4k',
+          badge: '⚠ DATA DRIFT', color: '#88743e', step: 1,
+          desc: 'Sommerhitze (+12 °C) & Staub verschieben alle gesunden Ventilatoren nach rechts über τ: Fehlalarme verdoppeln sich (FP 29 → 62), Kosten steigen sofort.'
+        },
+        concept: {
+          month: 8, normMu: 20, defMu: 40, psi: '0.09', rec: '40 %', chf: "64'050", chfShort: '64.1k',
+          badge: '✕ CONCEPT DRIFT', color: '#c06038', step: 1,
+          desc: 'Neuer Lüftertyp fällt schon bei tieferer Vibration aus (unter τ = 0.30): Eingangsdaten wirken normal (PSI 0.09), aber 6 Ausfälle werden verpasst!'
+        },
+        retrain: {
+          month: 9, normMu: 18, defMu: 64, psi: '0.05', rec: '90 %', chf: "18'400", chfShort: '18.4k',
+          badge: '✓ RETRAINED', color: '#2b6f6b', step: 2,
+          desc: 'CRISP-ML(Q) Quality Gate löst Retraining mit neuen Felddaten & angepasstem τ* aus — Recall und Service-P&L kehren in den Zielkorridor zurück.'
+        }
+      };
+      const MONTHS_CHF = [17.6, 17.8, 18.2, 21.0, 32.4, 29.5, 42.0, 64.1, 18.4, 17.9, 17.6, 17.8];
+      const MONTH_NAMES = ['', 'Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+      const MILESTONES = { 1: 'golive', 5: 'data', 8: 'concept', 9: 'retrain' };
+
+      const gaussPath = (gx0, gw, baseY, amp, mu, sig) => {
+        let d = '';
+        for (let i = 0; i <= 60; i++) {
+          const s = (i / 60) * 100;
+          const x = gx0 + (s / 100) * gw;
+          const y = baseY - amp * Math.exp(-0.5 * Math.pow((s - mu) / sig, 2));
+          d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+        }
+        return d;
+      };
+
+      const modeBtns = Array.from(document.querySelectorAll('[data-ev-dr-mode]'));
+      const loopSteps = Array.from(document.querySelectorAll('[data-ev-dr-step]'));
+      let drIdx = 0;
+
+      const renderDr = (nextIdx) => {
+        drIdx = Math.max(0, Math.min(drModeOrder.length - 1, Number(nextIdx) || 0));
+        const key = drModeOrder[drIdx];
+        const m = DR_MODES[key];
+
+        modeBtns.forEach((btn) => {
+          const act = btn.dataset.evDrMode === key;
+          btn.classList.toggle('active', act);
+          btn.setAttribute('aria-pressed', act ? 'true' : 'false');
+        });
+
+        const dx0 = 46, dx1 = 524, dw = dx1 - dx0;
+        const baseY = 138;
+        const sx = (s) => dx0 + (s / 100) * dw;
+        const tx = sx(30);
+        let svg = '';
+
+        svg += '<defs>' +
+          '<marker id="evDrArrOchre" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1.5 2 L 10 6 L 1.5 10 L 3.8 6 Z" fill="#88743e" /></marker>' +
+          '<marker id="evDrArrTerra" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1.5 2 L 10 6 L 1.5 10 L 3.8 6 Z" fill="#c06038" /></marker>' +
+        '</defs>';
+
+        // Top plot header & ghost legend
+        const topTitle = key === 'retrain'
+          ? 'Score-Verteilung · Nach Retraining (neu kalibriert)'
+          : 'Score-Verteilung · Fixe Schwelle τ = 0.30';
+        svg += '<text x="' + dx0 + '" y="15" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#3d3d3d">' + topTitle + '</text>';
+        svg += '<text x="' + dx1 + '" y="15" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#8a867a">--- Go-Live</text>';
+
+        // Ruhe (#f7f2e2) vs Alarm (#fffbee) zones
+        svg += '<rect x="' + dx0 + '" y="24" width="' + (tx - dx0).toFixed(1) + '" height="114" fill="#f7f2e2" />';
+        svg += '<rect x="' + tx.toFixed(1) + '" y="24" width="' + (dx1 - tx).toFixed(1) + '" height="114" fill="#fffbee" />';
+        svg += '<line x1="' + dx0 + '" y1="' + baseY + '" x2="' + dx1 + '" y2="' + baseY + '" stroke="rgba(89,89,89,0.34)" stroke-width="1.1" />';
+
+        // Quiet corner zone tags
+        svg += '<text x="' + (dx0 + 7) + '" y="38" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#8a867a">RUHE</text>';
+        svg += '<text x="' + (dx1 - 7) + '" y="38" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700" fill="#2b6f6b">ALARM</text>';
+
+        // Ghost Go-Live baselines (Normal mu=18, Defekt mu=68)
+        svg += '<path d="' + gaussPath(dx0, dw, baseY, 68, 18, 9.5) + '" fill="none" stroke="rgba(89,89,89,0.34)" stroke-width="1.4" stroke-dasharray="4 3" />';
+        svg += '<path d="' + gaussPath(dx0, dw, baseY, 54, 68, 11.5) + '" fill="none" stroke="rgba(43,111,107,0.36)" stroke-width="1.4" stroke-dasharray="4 3" />';
+
+        // Active Normal & Defect distributions
+        const nCol = key === 'data' ? '#88743e' : '#3d6b99';
+        const dCol = key === 'concept' ? '#c06038' : '#2b6f6b';
+        svg += '<path d="' + gaussPath(dx0, dw, baseY, 68, m.normMu, 10) + '" fill="none" stroke="' + nCol + '" stroke-width="2.6" />';
+        svg += '<path d="' + gaussPath(dx0, dw, baseY, 54, m.defMu, 11.5) + '" fill="none" stroke="' + dCol + '" stroke-width="2.6" />';
+
+        // Peak labels positioned cleanly away from threshold τ and shift arrows
+        const nLblX = key === 'data' ? sx(m.normMu) + 8 : (key === 'concept' ? sx(m.normMu) - 12 : sx(m.normMu));
+        const dLblX = key === 'concept' ? sx(m.defMu) + 8 : sx(m.defMu);
+        svg += '<text x="' + nLblX.toFixed(1) + '" y="62" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + nCol + '">Normal</text>';
+        svg += '<text x="' + dLblX.toFixed(1) + '" y="76" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + dCol + '">Defekt</text>';
+
+        // Crisp shift arrows in guaranteed open sky (zero duplicate curve names)
+        if (key === 'data') {
+          const xStart = sx(18), xEnd = sx(38) - 4;
+          svg += '<line x1="' + xStart.toFixed(1) + '" y1="45" x2="' + xEnd.toFixed(1) + '" y2="45" stroke="#88743e" stroke-width="2" marker-end="url(#evDrArrOchre)" />';
+          svg += '<text x="' + (xEnd + 10).toFixed(1) + '" y="49" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#88743e">FP ↑ (Fehlalarme)</text>';
+        } else if (key === 'concept') {
+          const xStart = sx(68), xEnd = sx(40) + 6;
+          svg += '<line x1="' + xStart.toFixed(1) + '" y1="49" x2="' + xEnd.toFixed(1) + '" y2="49" stroke="#c06038" stroke-width="2" marker-end="url(#evDrArrTerra)" />';
+          svg += '<text x="' + ((xStart + xEnd) / 2).toFixed(1) + '" y="40" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#c06038">FN ↑ (Verpasste Ausfälle)</text>';
+        } else if (key === 'retrain') {
+          svg += '<text x="' + ((tx + sx(64)) / 2).toFixed(1) + '" y="46" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#2b6f6b">✓ Trennung wiederhergestellt</text>';
+        }
+
+        // Vertical threshold τ + plaque + x-axis endpoints
+        svg += '<line x1="' + tx.toFixed(1) + '" y1="24" x2="' + tx.toFixed(1) + '" y2="142" stroke="#c06038" stroke-width="2" stroke-dasharray="4 3" />';
+        svg += '<rect x="' + (tx - 32).toFixed(1) + '" y="142" width="64" height="19" rx="2" fill="#fffbee" stroke="#c06038" stroke-width="1.3" />';
+        svg += '<text x="' + tx.toFixed(1) + '" y="155" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#c06038">τ=0.30</text>';
+        svg += '<text x="' + dx0 + '" y="155" text-anchor="start" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#8a867a">0.0</text>';
+        svg += '<text x="' + dx1 + '" y="155" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#8a867a">1.0</text>';
+
+        // Bottom panel: 12-Month CHF Timeline with real Y-axis ticks & zero label collisions
+        const by0 = 198, by1 = 294;
+        const maxK = 75;
+        const mx = (mo) => dx0 + ((mo - 1) / 11) * dw;
+        const my = (k) => by1 - (k / maxK) * (by1 - by0);
+
+        svg += '<text x="' + dx0 + '" y="185" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#3d3d3d">Flottenkosten im Jahresverlauf (CHF / Monat)</text>';
+
+        // Y-axis gridlines & scale labels
+        [0, 25, 50, 75].forEach((k) => {
+          const y = my(k);
+          const isGate = k === 25;
+          svg += '<line x1="' + dx0 + '" y1="' + y.toFixed(1) + '" x2="' + dx1 + '" y2="' + y.toFixed(1) + '" stroke="' + (isGate ? '#c06038' : 'rgba(89,89,89,0.16)') + '" stroke-width="' + (isGate ? '1.35' : '1') + '"' + (isGate ? ' stroke-dasharray="4 3"' : '') + ' />';
+          svg += '<text x="' + (dx0 - 7) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="' + (isGate ? '700' : '400') + '" fill="' + (isGate ? '#c06038' : '#8a867a') + '">' + (k === 0 ? '0' : k + 'k') + '</text>';
+        });
+        svg += '<line x1="' + dx0 + '" y1="' + by1 + '" x2="' + dx1 + '" y2="' + by1 + '" stroke="rgba(89,89,89,0.34)" stroke-width="1.1" />';
+
+        // Quality Gate label safely in open right sky above M10-M12
+        svg += '<text x="' + (dx1 - 4) + '" y="' + (my(25) - 6).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#c06038">Quality Gate (25k)</text>';
+
+        // Retraining divider neatly between M8 and M9 (x at M8.55)
+        const rx = mx(8.55);
+        svg += '<line x1="' + rx.toFixed(1) + '" y1="' + by0 + '" x2="' + rx.toFixed(1) + '" y2="' + by1 + '" stroke="#2b6f6b" stroke-width="1.4" stroke-dasharray="3 3" />';
+        svg += '<text x="' + (rx + 6).toFixed(1) + '" y="' + (by0 + 12) + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#2b6f6b">↻ Retrain</text>';
+
+        // Cost polyline
+        const costPath = MONTHS_CHF.map((v, idx) => (idx ? 'L' : 'M') + mx(idx + 1).toFixed(1) + ',' + my(v).toFixed(1)).join(' ');
+        svg += '<path d="' + costPath + '" fill="none" stroke="#3d3d3d" stroke-width="2.3" stroke-linejoin="round" />';
+
+        // Clickable milestone dots + collision-free active value pill
+        [1, 5, 8, 9].forEach((mo) => {
+          const isCur = mo === m.month;
+          const mKey = MILESTONES[mo];
+          const mCol = DR_MODES[mKey].color;
+          const cx = mx(mo), cy = my(MONTHS_CHF[mo - 1]);
+          svg += '<circle class="dr-dot-hit" data-ev-dr-dot="' + mKey + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (isCur ? '6.8' : '4.8') + '" fill="' + (isCur ? mCol : '#fffbee') + '" stroke="' + (isCur ? '#fffbee' : '#3d3d3d') + '" stroke-width="2"><title>' + MONTH_NAMES[mo] + ' · CHF ' + MONTHS_CHF[mo - 1].toFixed(1) + 'k</title></circle>';
+          if (isCur) {
+            let pillX = cx, pillY = cy - 26;
+            if (mo === 1) { pillX = cx + 34; pillY = cy - 9; }
+            else if (mo === 8) { pillX = cx - 36; pillY = cy - 9; }
+            else if (mo === 9) { pillX = cx + 36; pillY = cy - 8; }
+            svg += '<rect x="' + (pillX - 24).toFixed(1) + '" y="' + pillY.toFixed(1) + '" width="48" height="17" rx="2" fill="#fffbee" stroke="' + mCol + '" stroke-width="1.25" />';
+            svg += '<text x="' + pillX.toFixed(1) + '" y="' + (pillY + 12.2).toFixed(1) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="' + mCol + '">' + m.chfShort + '</text>';
+          }
+        });
+
+        // X-axis calendar month ticks
+        [1, 3, 5, 8, 9, 12].forEach((mo) => {
+          const isCur = mo === m.month;
+          svg += '<text x="' + mx(mo).toFixed(1) + '" y="313" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="' + (isCur ? '#3d3d3d' : '#8a867a') + '" font-weight="' + (isCur ? '700' : '400') + '">' + MONTH_NAMES[mo] + '</text>';
+        });
+
+        drSvg.innerHTML = svg;
+        drSvg.querySelectorAll('[data-ev-dr-dot]').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const idx = drModeOrder.indexOf(dot.getAttribute('data-ev-dr-dot'));
+            if (idx >= 0) renderDr(idx);
+          });
+        });
+
+        const gateCard = document.getElementById('evDrGateCard');
+        if (gateCard) gateCard.style.setProperty('--info-accent', m.color);
+        const badgeEl = document.getElementById('evDrGateBadge');
+        if (badgeEl) { badgeEl.textContent = m.badge; badgeEl.style.color = m.color; }
+        const setD = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setD('evDrPsi', m.psi);
+        setD('evDrRec', m.rec);
+        setD('evDrChf', m.chf);
+        setD('evDrDesc', m.desc);
+
+        loopSteps.forEach((el) => {
+          el.classList.toggle('is-active', Number(el.dataset.evDrStep) === m.step);
+        });
+      };
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = drModeOrder.indexOf(btn.dataset.evDrMode);
+          if (idx >= 0) renderDr(idx);
+        });
+      });
+
+      if (drPanel) {
+        drPanel._revealCtrl = {
+          getStep: () => drIdx,
+          setStep: renderDr,
+          max: drModeOrder.length - 1,
+          advance: () => {
+            if (drIdx >= drModeOrder.length - 1) return false;
+            renderDr(drIdx + 1);
+            return true;
+          },
+          retreat: () => {
+            if (drIdx <= 0) return false;
+            renderDr(drIdx - 1);
+            return true;
+          }
+        };
+      }
+
+      renderDr(0);
+    }
   }
 
   // Initial modular section setup, layout & render

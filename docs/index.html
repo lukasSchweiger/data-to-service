@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=129" />
+  <link rel="stylesheet" href="styles.css?v=131" />
 </head>
 <body>
   <div class="page-container">
@@ -4361,9 +4361,11 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
               <div class="stage-step-pills" role="tablist" aria-label="Evaluation und Deployment Slides">
                 <button class="stage-step-btn is-active" type="button" data-step="0" role="tab" aria-selected="true">21 · Confusion Matrix</button>
                 <button class="stage-step-btn" type="button" data-step="1" role="tab" aria-selected="false">22 · Service-Ökonomie</button>
-                <button class="stage-step-btn" type="button" data-step="2" role="tab" aria-selected="false">23 · Deployment &amp; Twin</button>
+                <button class="stage-step-btn" type="button" data-step="2" role="tab" aria-selected="false">23 · Deployment &amp; Drift</button>
+                <button class="stage-step-btn" type="button" data-step="3" role="tab" aria-selected="false">24 · Digital Twin</button>
+                <button class="stage-step-btn" type="button" data-step="4" role="tab" aria-selected="false">25 · Abschluss</button>
               </div>
-              <span class="stage-step-counter" data-prefix="Slide">Slide 21 / 23</span>
+              <span class="stage-step-counter" data-prefix="Slide">Slide 21 / 25</span>
             </div>
 
             <div class="stage-panels orig-slide-panels">
@@ -4550,35 +4552,94 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
                 </div>
               </div>
 
-              <!-- Slide 20: Deployment, Digital Twin & CRISP-ML(Q) Monitoring -->
-              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Deployment &amp; Twin">
+              <!-- Slide 23: Deployment & CRISP-ML(Q) Monitoring / Drift (Option A) -->
+              <div class="stage-step-panel orig-slide-panel" data-step="2" data-slide-tab="Deployment &amp; Drift">
                 <div>
-                  <h2 class="orig-slide-title">Phase 6: Deployment, Digital Twin &amp; CRISP-ML(Q) Monitoring</h2>
+                  <h2 class="orig-slide-title">Phase 6: Nach dem Go-Live — Drift &amp; CRISP-ML(Q) Monitoring</h2>
+                </div>
+
+                <div class="dr-split">
+                  <!-- Left: Distribution Shift around τ=0.30 + 12-Month CHF Timeline -->
+                  <div class="info-box ml-visual-card dr-card" id="evDrCard" style="--ml-c: var(--c-temp);">
+                    <div class="ml-visual-head dr-visual-head">
+                      <strong>Flotten-Monitor · 100 Ventilatoren (τ = 0.30)</strong>
+                      <div class="ml-pill-group dr-pill-grid" role="group" aria-label="Betriebsmonat wählen">
+                        <button type="button" class="btn-pill active" data-ev-dr-mode="golive" aria-pressed="true">Jan · Go-Live</button>
+                        <button type="button" class="btn-pill" data-ev-dr-mode="data" aria-pressed="false">Mai · Data Drift</button>
+                        <button type="button" class="btn-pill" data-ev-dr-mode="concept" aria-pressed="false">Aug · Concept Drift</button>
+                        <button type="button" class="btn-pill" data-ev-dr-mode="retrain" aria-pressed="false">Sep · Retrain ✓</button>
+                      </div>
+                    </div>
+
+                    <svg id="evDrSvg" class="dr-svg" viewBox="0 0 540 322" role="img" aria-label="Verteilungsverschiebung bei Data Drift und Concept Drift sowie 12-Monats-Kostenverlauf"></svg>
+                  </div>
+
+                  <!-- Right: CRISP-ML(Q) Quality Gate + 3-Step Closed Loop -->
+                  <div class="dr-right">
+                    <div class="info-box dr-gate-card" id="evDrGateCard" style="--info-accent: var(--c-vib);">
+                      <div class="dr-gate-top">
+                        <span class="dr-gate-kicker">CRISP-ML(Q) Quality Gate</span>
+                        <span class="dr-gate-badge" id="evDrGateBadge" style="color: var(--c-vib);">✓ STABIL</span>
+                      </div>
+                      <div class="dr-gate-kpis">
+                        <div class="dr-mini-kpi"><span>Drift (PSI)</span><strong id="evDrPsi">0.04</strong></div>
+                        <div class="dr-mini-kpi"><span>Recall (ERP)</span><strong id="evDrRec">100 %</strong></div>
+                        <div class="dr-mini-kpi"><span>CHF / Mt.</span><strong id="evDrChf">17'550</strong></div>
+                      </div>
+                      <p class="dr-gate-desc" id="evDrDesc">Go-Live mit optimalem Schwellwert τ = 0.30: alle 10 Ausfälle werden erkannt, Service-P&amp;L liegt stabil bei CHF 17'550 / Mt.</p>
+                    </div>
+
+                    <div class="dr-loop-stack">
+                      <div class="info-box dr-loop-step is-active" data-ev-dr-step="0" style="--info-accent: var(--c-press);">
+                        <strong>1 · Kontinuierlich messen</strong>
+                        <span>Input-Verteilung (PSI) + ERP-Tickets</span>
+                      </div>
+                      <div class="info-box dr-loop-step" data-ev-dr-step="1" style="--info-accent: var(--c-temp);">
+                        <strong>2 · Drift am Gate erkennen</strong>
+                        <span>Data Drift sofort · Concept Drift via ERP</span>
+                      </div>
+                      <div class="info-box dr-loop-step" data-ev-dr-step="2" style="--info-accent: var(--c-vib);">
+                        <strong>3 · Retrain &amp; Re-Deploy</strong>
+                        <span>Zurück zu Phase 3–5, neue Schwelle τ*</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="orig-slide-footer">
+                  <span class="orig-slide-citation" data-cite="studer2021crispmlq"></span>
+                  <span class="orig-slide-num" aria-label="Slide 23">23</span>
+                </div>
+              </div>
+
+              <!-- Slide 24: Digital Twin im After-Sales (Skeleton — Next) -->
+              <div class="stage-step-panel orig-slide-panel" data-step="3" data-slide-tab="Digital Twin">
+                <div>
+                  <h2 class="orig-slide-title">Digital Twin im After-Sales: Wann ML — wann Digital Twin?</h2>
                 </div>
                 <div class="skel-body">
                   <div class="skel-meta-row">
-                    <span class="skel-badge">Skeleton · CRISP-DM 6 + CRISP-ML(Q)</span>
-                    <span class="skel-time-badge">~15 min (inkl. Abschluss)</span>
+                    <span class="skel-badge">Skeleton · Digital Twin &amp; Decision Support</span>
+                    <span class="skel-time-badge">~8 min</span>
                   </div>
                   <div class="skel-grid">
                     <div class="skel-card">
-                      <span class="skel-card-label">Story &amp; Abschlussbogen</span>
+                      <span class="skel-card-label">Story &amp; Tagesziel (Slide 3)</span>
                       <ul class="skel-list">
-                        <li><strong>Digital Twin im After-Sales:</strong> Verknüpft physischen Ventilator, Live-Datenlink und Service-Entscheidung (Ticket, Ersatzteil, Kundenportal).</li>
-                        <li><strong>CRISP-ML(Q) nach dem Go-Live:</strong> Saisonale Temperaturwechsel oder neuer Lüftertyp erzeugen Data/Concept Drift — kontinuierliches Monitoring schliesst den Kreis.</li>
-                        <li><strong>Rückkopplung zu Block 01:</strong> Erst dieser Regelkreis macht <em>Advanced Services</em> für das Schweizer KMU langfristig profitabel.</li>
+                        <li><strong>Digital Model → Shadow → Twin:</strong> Wann reicht ein einfaches ML-Modell — und wann braucht es einen geschlossenen Digital Twin?</li>
+                        <li><strong>End-to-End Decision Support:</strong> Verknüpft physischen Ventilator, Live-Datenlink und Service-Entscheidung (Ticket, Ersatzteil, Kundenportal).</li>
                       </ul>
                     </div>
                     <div class="skel-widget-box">
                       <div>
                         <span class="skel-card-label">Geplante Visualisierung</span>
-                        <h3 class="skel-widget-title">End-to-End Digital Twin Loop &amp; Drift-Monitor</h3>
-                        <p class="skel-widget-desc">Kompakte Übersicht von Edge-Sensor → ML-Entscheid → Service-Ticket → CRISP-ML(Q) Retraining-Trigger inkl. Rückblick auf die Tagesziele.</p>
+                        <h3 class="skel-widget-title">End-to-End Digital Twin Loop &amp; Reifegrad</h3>
+                        <p class="skel-widget-desc">Interaktive Gegenüberstellung von ML-Pipeline vs. Digital Shadow vs. Digital Twin inkl. Rückkopplung zu den Service-Stufen (Slide 8).</p>
                       </div>
                       <div class="skel-pills-row">
+                        <span class="skel-pill">Digital Shadow</span>
                         <span class="skel-pill">Digital Twin</span>
                         <span class="skel-pill">After-Sales Loop</span>
-                        <span class="skel-pill">Drift &amp; Quality Gates</span>
                       </div>
                     </div>
                   </div>
@@ -4588,10 +4649,48 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
                     <div class="ex-footer-group">
                       <span class="orig-slide-citation" data-cite="schweiger2022dt"></span>
                       <span class="orig-slide-citation" data-cite="schweiger2023dt"></span>
-                      <span class="orig-slide-citation" data-cite="studer2021crispmlq"></span>
                     </div>
                   </div>
-                  <span class="orig-slide-num" aria-label="Slide 20">20</span>
+                  <span class="orig-slide-num" aria-label="Slide 24">24</span>
+                </div>
+              </div>
+
+              <!-- Slide 25: Abschluss & Transfer (Skeleton — Next) -->
+              <div class="stage-step-panel orig-slide-panel" data-step="4" data-slide-tab="Abschluss">
+                <div>
+                  <h2 class="orig-slide-title">Abschluss &amp; Transfer: Vom Produkt zum Smart Service</h2>
+                </div>
+                <div class="skel-body">
+                  <div class="skel-meta-row">
+                    <span class="skel-badge">Skeleton · Wrap-up &amp; Transfer</span>
+                    <span class="skel-time-badge">~5 min</span>
+                  </div>
+                  <div class="skel-grid">
+                    <div class="skel-card">
+                      <span class="skel-card-label">Tagesbogen (Kennen · Verstehen · Anwenden)</span>
+                      <ul class="skel-list">
+                        <li><strong>01 Strategie:</strong> Servitization &amp; Risikotransfer definieren den Datenbedarf.</li>
+                        <li><strong>02 Pipeline:</strong> Physik, Sensorik, Time Windows &amp; saubere Splits bilden das Fundament.</li>
+                        <li><strong>03 Ökonomie &amp; Betrieb:</strong> CHF-Cost-Matrix, CRISP-ML(Q) &amp; Digital Twin sichern die Service-P&amp;L.</li>
+                      </ul>
+                    </div>
+                    <div class="skel-widget-box">
+                      <div>
+                        <span class="skel-card-label">Plenum &amp; Transfer</span>
+                        <h3 class="skel-widget-title">Transfer auf eigene Industrie-Cases</h3>
+                        <p class="skel-widget-desc">Ruhige Abschluss-Folie für Q&amp;A mit 2–3 Leitfragen für die eigenen Service-Cases der CAS-Teilnehmenden.</p>
+                      </div>
+                      <div class="skel-pills-row">
+                        <span class="skel-pill">Tagesziele</span>
+                        <span class="skel-pill">Transferfragen</span>
+                        <span class="skel-pill">Q&amp;A</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="orig-slide-footer">
+                  <span class="orig-slide-citation"></span>
+                  <span class="orig-slide-num" aria-label="Slide 25">25</span>
                 </div>
               </div>
             </div>
@@ -4638,7 +4737,7 @@ df[["vib", "p2p", "freq", "mag", "press", "temp", "snd"]].corr().round(2)</texta
   <!-- Floating Citation Popover -->
   <div id="citePopover" class="cite-popover" role="dialog" aria-label="Citation details" hidden></div>
 
-  <script src="app.js?v=78"></script>
+  <script src="app.js?v=82"></script>
   <script src="case-deep-dive.js?v=5"></script>
 </body>
 </html>

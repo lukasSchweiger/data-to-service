@@ -8045,6 +8045,205 @@ body.is-beamer-mode .ec-kpi-sub {
   font-size: 0.86rem;
 }
 
+/* --------------------------------------------------------------------------
+   Section 05 · Slide 23: Deployment & CRISP-ML(Q) Drift Monitor (Option A)
+   -------------------------------------------------------------------------- */
+.dr-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.96fr);
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  align-items: stretch;
+  flex: 1 1 auto;
+}
+
+.dr-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.dr-visual-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.dr-card .ml-visual-head strong {
+  font-size: 1.04rem;
+}
+
+.dr-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.32rem;
+  width: 100%;
+}
+
+.dr-pill-grid .btn-pill {
+  font-size: 0.74rem;
+  padding: 0.28rem 0.25rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dr-svg {
+  width: 100%;
+  height: auto;
+  max-height: 348px;
+  display: block;
+  user-select: none;
+}
+
+.dr-dot-hit {
+  cursor: pointer;
+}
+
+.dr-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.dr-gate-card {
+  padding: 0.72rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dr-gate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.dr-gate-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.dr-gate-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: var(--bg);
+}
+
+.dr-gate-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.dr-mini-kpi {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 0.42rem 0.54rem;
+  border-radius: 2px;
+}
+
+.dr-mini-kpi span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.dr-mini-kpi strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin-top: 0.08rem;
+}
+
+.dr-gate-desc {
+  font-size: 0.9rem;
+  line-height: 1.38;
+  color: var(--text);
+  margin: 0;
+}
+
+.dr-loop-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dr-loop-step {
+  padding: 0.52rem 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  opacity: 0.52;
+  transition: opacity 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.dr-loop-step.is-active {
+  opacity: 1;
+  background: var(--bg-subtle);
+  border-color: var(--text-strong);
+  border-left-color: var(--info-accent, var(--c-vib));
+}
+
+.dr-loop-step strong {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--text-strong);
+}
+
+.dr-loop-step span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+body.is-beamer-mode .dr-card .ml-visual-head strong {
+  font-size: 1.16rem;
+}
+
+body.is-beamer-mode .dr-card .btn-pill {
+  font-size: 0.88rem;
+  padding: 0.3rem 0.66rem;
+}
+
+body.is-beamer-mode .dr-svg {
+  max-height: clamp(290px, 52vh, 470px);
+}
+
+body.is-beamer-mode .dr-mini-kpi strong {
+  font-size: 1.28rem;
+}
+
+body.is-beamer-mode .dr-gate-desc {
+  font-size: 1rem;
+}
+
+body.is-beamer-mode .dr-loop-step strong {
+  font-size: 0.96rem;
+}
+
+body.is-beamer-mode .dr-loop-step span {
+  font-size: 0.9rem;
+}
+
 @media (max-width: 860px) {
   .du-d1b-grid,
   .du-pilot-grid,
@@ -8052,6 +8251,7 @@ body.is-beamer-mode .ec-kpi-sub {
   .ml-split2-grid,
   .cm-split-grid,
   .ec-split,
+  .dr-split,
   .ml-b1-3col,
   .ml-lbl-bottom-grid {
     grid-template-columns: 1fr;
